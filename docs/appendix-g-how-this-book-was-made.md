@@ -9,7 +9,7 @@ words: 598
 notes: 0
 ---
 
-This book was written by AI agents working under the direction of the Taogalaxy team, who reviewed it by hand at each stage. This appendix explains how, so that you can judge how far to trust it.
+This book was written by AI agents working under the direction of the taogalaxy team, who reviewed it by hand at each stage. This appendix explains how, so that you can judge how far to trust it.
 
 **The tools.** The research and the writing were done with Claude, Anthropic's AI model, running in Claude Code, a program that lets the model read and write files, run commands and search the web. An AI **agent** here means one copy of the model given a single job: a written role, the files it may read, the file it must write, and a limit on web searches. One coordinating agent handed out the jobs, checked the results and wrote the chapters. A small monitoring program flagged any agent that read or wrote outside its job, or went over its budget, for the coordinator to look at.
 
@@ -19,8 +19,8 @@ This book was written by AI agents working under the direction of the Taogalaxy 
 
 **The sources.** Chain data was read through Taostats, including the chain's raw storage where a figure mattered. Rules were read in Bittensor's source code and documentation. Quotes from Const were checked against an archive of his posts on X.
 
-**The human review.** The Taogalaxy team chose the subject, the readers and the order of the parts, read each part as it was drafted, and sent it back with corrections and requests. That back and forth changed the book: a subnet's description was corrected, a source note was added to every fact, root's 2026 redesign was explained, and the history of rule changes, the account of conflicts and crises (Chapter 11) and the list of resources for newcomers (Appendix F) were added at the team's request.
+**The human review.** The taogalaxy team chose the subject, the readers and the order of the parts, read each part as it was drafted, and sent it back with corrections and requests. That back and forth changed the book: a subnet's description was corrected, a source note was added to every fact, root's 2026 redesign was explained, and the history of rule changes, the account of conflicts and crises (Chapter 11) and the list of resources for newcomers (Appendix F) were added at the team's request.
 
-**The final checks.** Before publication, four more agents reviewed a frozen copy of the book. One was given no background at all and restated what it understood from sample chapters, to find terms used before they were explained. One read every passage about named people and projects for fairness. Two fact-checkers re-checked each chapter against the chain, the code and the reference document, and recomputed every worked example. Together they found 12 errors, 20 misleading statements and 18 smaller issues. All but one rounding point were corrected, and the corrections were reviewed by the Taogalaxy team.
+**The final checks.** Before publication, four more agents reviewed a frozen copy of the book. One was given no background at all and restated what it understood from sample chapters, to find terms used before they were explained. One read every passage about named people and projects for fairness. Two fact-checkers re-checked each chapter against the chain, the code and the reference document, and recomputed every worked example. Together they found 12 errors, 20 misleading statements and 18 smaller issues. All but one rounding point were corrected, and the corrections were reviewed by the taogalaxy team.
 
 **The limits.** AI models can be wrong with confidence, and AI reviewers can share the blind spots of the AI that wrote the text. The studies are not published. This is why every fact carries a note and a date, and why Appendix D shows how to check them yourself. If you find an error, write to allan@taogalaxy.com.

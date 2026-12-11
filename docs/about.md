@@ -13,13 +13,13 @@ notes: 0
 
 **Not advice.** This book explains a technology and its economy. It is not financial, investment, legal or tax advice. Subnet tokens are volatile and can lose most or all of their value, as several examples in this book show. Do your own research, and never put in money you cannot afford to lose.
 
-**Who published it, and their interest.** Taogalaxy builds software for people who invest in Bittensor subnet tokens, including automated trading strategies. This book does not recommend any subnet, token or strategy, and it does not mention Taogalaxy's products.
+**Who published it, and their interest.** taogalaxy builds software for people who invest in Bittensor subnet tokens, including automated trading strategies. This book does not recommend any subnet, token or strategy, and it does not mention taogalaxy's products.
 
 **How it was made.** The book was researched and drafted with the help of AI (Claude, by Anthropic), from the chain's public records, its source code, the official documentation and public statements, and checked against the live chain. Every fact carries a numbered note giving its source, so you can check it yourself. Appendix G describes the method.
 
 **Corrections.** If you find an error, write to allan@taogalaxy.com. Corrections will go into the next edition.
 
-**Licence.** Edition 1, December 2026. © 2026 Taogalaxy, published under the Creative Commons Attribution 4.0 licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). You may copy, share and adapt this book, including for commercial use, as long as you credit Taogalaxy and link to the original. Quotations from third parties remain the property of their authors.
+**Licence.** Edition 1, December 2026. © 2026 taogalaxy, published under the Creative Commons Attribution 4.0 licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). You may copy, share and adapt this book, including for commercial use, as long as you credit taogalaxy and link to the original. Quotations from third parties remain the property of their authors.
 
 ## How to read this book
 

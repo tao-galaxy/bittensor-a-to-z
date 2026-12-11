@@ -82,7 +82,7 @@ Two things have changed. Root's cut has shrunk, so WeatherNet's own validators a
           shared by each subnet's average token price, after the gate
                                   │
                                   ▼  WeatherNet's share (18 TAO a day)
-   ┌──────────────────── WeatherNet's pool ────────────────────┐
+   ┌──────────────────── WeatherNet's pool ─────────────────────┐
    │   TAO drawer  ◄── injection (young) or chain buys (older)  │
    │   token drawer                                             │
    └─────▲───────────────────────────────────────────▲──────────┘
