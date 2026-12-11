@@ -1,12 +1,12 @@
 ---
 title: "Chapter 19. The life of a subnet"
 slug: "chapter-19-the-life-of-a-subnet"
-order: 20
+order: 21
 part: "Part V. Inside a subnet"
 prev: "chapter-18-real-revenue-and-newly-created-tokens"
 next: "chapter-20-slots"
-words: 1045
-notes: 7
+words: 1087
+notes: 8
 ---
 
 **What you will learn:** the stages a subnet goes through, from registration to removal, and what changes for it at each stage.
@@ -41,7 +41,7 @@ If the subnet survives and its token holds value, three things change as it issu
 
 ### Maturity: holders can take over
 
-After one year, a subnet's ownership can change hands without the owner's consent. Holders who lock their tokens behind a hotkey build up **conviction**, which grows over about 43 days and, once a lock is released, fades over about 130 days. If the hotkey with the most conviction exceeds 18% of the eligible tokens, it becomes the new owner. An owner defends by locking tokens too: locks on the owner's own hotkey count in full immediately. In November 2026, 13 owners had set their earnings to be locked automatically.[^docs-conviction]
+After one year, a subnet's ownership can change hands without the owner's consent. Holders who lock their tokens behind a hotkey build up **conviction**, which grows over about 43 days and, once a lock is released, fades over about 130 days. If the hotkey with the most conviction exceeds 18% of the eligible tokens, it becomes the new owner. An owner defends by locking tokens too: locks on the owner's own hotkey count in full immediately. In November 2026, 13 owners had set their earnings to be locked automatically.[^docs-conviction] The rule was Bittensor's answer to Covenant AI's exit in April 2026, when the tokens held under three subnets' owner keys were sold and their team left (Chapter 23); Const presented it as a remedy for "founders who rug their token holders".[^x-20260410b]
 
 ### Death: removal
 
@@ -83,6 +83,8 @@ Between 4 October and 15 November 2026, 12 new subnets were registered, each rep
 [^code-parent]: Subtensor version 490, `AutoParentDelegationEnabled` in `lib.rs` (root validators lend their backing to new owners by default); chain storage read 16 November 2026 (four opt-outs).
 
 [^docs-conviction]: Bittensor documentation, "Conviction" (https://www.bittensor.com/docs/guides/conviction); Taostats documentation, "Conviction"; chain storage read 16 November 2026.
+
+[^x-20260410b]: Const on X, 10 April 2026, 02:20 UTC (lock-based subnet ownership). https://x.com/const_reborn/status/2042427496751063191
 
 [^docs-subnets]: Bittensor documentation, "Subnets" guide (https://www.bittensor.com/docs/guides/subnets) (registration, removal and dissolution, crowdloans and leases, trimming).
 

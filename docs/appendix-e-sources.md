@@ -1,11 +1,11 @@
 ---
 title: "Appendix E. Sources"
 slug: "appendix-e-sources"
-order: 37
+order: 38
 part: "Appendices"
 prev: "appendix-d-how-to-check-facts-yourself"
 next: "appendix-f-key-resources-for-newcomers"
-words: 458
+words: 468
 notes: 0
 ---
 
@@ -31,7 +31,7 @@ The facts in this book come from a reference document on Bittensor compiled duri
 **Press.**
 
 - The Block: the July 2024 wallet drain (2 and 4 July 2024); Covenant AI's exit and Steeves' denial (April 2026).
-- Decrypt (Covenant AI's exit, April 2026), HackerNoon and Our Crypto Talk (the June 2026 switch-offs), SubnetEdge (Tenex, January 2026), GitLab (look-alike software packages, August 2025).
+- Decrypt (Covenant AI's exit, April 2026), CryptoSlate and Intelligence (reactions to it, April and May 2026), HackerNoon and Our Crypto Talk (the June 2026 switch-offs), SubnetEdge (Tenex, January 2026), GitLab (look-alike software packages, August 2025).
 - Crypto Briefing: the decentralisation roadmap (22 June 2026).
 - TAO Daily and other ecosystem press, for individual subnets, used only where marked.
 

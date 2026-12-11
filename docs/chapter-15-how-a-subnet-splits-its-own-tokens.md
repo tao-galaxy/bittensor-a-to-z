@@ -1,7 +1,7 @@
 ---
 title: "Chapter 15. How a subnet splits its own tokens"
 slug: "chapter-15-how-a-subnet-splits-its-own-tokens"
-order: 16
+order: 17
 part: "Part IV. The money"
 prev: "chapter-14-how-the-network-shares-out-new-tao"
 next: "chapter-16-what-staking-earns"

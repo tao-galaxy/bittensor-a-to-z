@@ -1,7 +1,7 @@
 ---
 title: "Chapter 13. Subnet tokens, pools and prices"
 slug: "chapter-13-subnet-tokens-pools-and-prices"
-order: 14
+order: 15
 part: "Part IV. The money"
 prev: "chapter-12-where-tao-comes-from"
 next: "chapter-14-how-the-network-shares-out-new-tao"

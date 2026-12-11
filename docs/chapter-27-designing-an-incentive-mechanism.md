@@ -1,7 +1,7 @@
 ---
 title: "Chapter 27. Designing an incentive mechanism"
 slug: "chapter-27-designing-an-incentive-mechanism"
-order: 28
+order: 29
 part: "Part VII. Building on Bittensor"
 prev: "chapter-26-why-subnets-fail"
 next: "chapter-28-launching-a-subnet"

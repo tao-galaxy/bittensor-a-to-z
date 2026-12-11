@@ -1,7 +1,7 @@
 ---
 title: "Chapter 14. How the network shares out new TAO"
 slug: "chapter-14-how-the-network-shares-out-new-tao"
-order: 15
+order: 16
 part: "Part IV. The money"
 prev: "chapter-13-subnet-tokens-pools-and-prices"
 next: "chapter-15-how-a-subnet-splits-its-own-tokens"

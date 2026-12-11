@@ -1,7 +1,7 @@
 ---
 title: "Chapter 25. What successful subnets have in common"
 slug: "chapter-25-what-successful-subnets-have-in-common"
-order: 26
+order: 27
 part: "Part VI. From theory to reality"
 prev: "chapter-24-a-map-of-todays-subnets"
 next: "chapter-26-why-subnets-fail"

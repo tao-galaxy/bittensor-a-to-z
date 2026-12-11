@@ -1,7 +1,7 @@
 ---
 title: "Chapter 1. Why Bittensor exists"
 slug: "chapter-01-why-bittensor-exists"
-order: 2
+order: 3
 part: "Part I. The big idea"
 prev: "about"
 next: "chapter-02-the-idea-in-one-picture"

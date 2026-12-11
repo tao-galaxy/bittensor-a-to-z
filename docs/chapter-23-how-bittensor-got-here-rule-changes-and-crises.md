@@ -1,12 +1,12 @@
 ---
 title: "Chapter 23. How Bittensor got here: rule changes and crises"
 slug: "chapter-23-how-bittensor-got-here-rule-changes-and-crises"
-order: 24
+order: 25
 part: "Part VI. From theory to reality"
 prev: "chapter-22-the-owners-toolbox"
 next: "chapter-24-a-map-of-todays-subnets"
-words: 2339
-notes: 40
+words: 2717
+notes: 43
 ---
 
 **What you will learn:** how Bittensor's rules have changed since 2020, the main conflicts and crises in its history, and what they have in common.
@@ -51,7 +51,7 @@ Bittensor's short history has had several public crises. The ones below have a d
 | May 2025 | The chain stops producing blocks for two and a half hours; we found no published cause | None found[^ts-turmoil] |
 | November 2025 to January 2026 | Public dispute over TaoFlow, the rule that shared new TAO by net staking | The rule was replaced by sharing by price in June 2026[^x-20251204b] |
 | January 2026 | Tenexium (subnet 67, known as Tenex), which offered leveraged bets on subnet tokens, collapses: its token falls 84% in a day | Its slot passes to a new owner two days later[^subnetedge][^ts-turmoil] |
-| April 2026 | Covenant AI leaves Bittensor, calling its governance "decentralization theatre"; its three subnets' tokens fall 52% to 63% in a day | Ownership by locked commitment announced the next day[^block-covenant] |
+| April 2026 | Covenant AI leaves Bittensor, calling its governance "decentralization theatre"; the tokens held under its three subnets' owner keys are sold for 37,202 TAO, mostly before the announcement, and the three tokens fall 52% to 63% in a day | Const announces ownership by locked commitment hours later, against "founders who rug their token holders"[^x-20260410b] |
 | June 2026 | The administrators switch off new TAO to 57 subnets in one afternoon | Weekly reviews promised; every subnet switched back on in September[^hackernoon][^ts-turmoil] |
 | August 2026 | Ownership of the three former Covenant subnets passes to new wallets | It happens the day conviction goes live[^x-20260814] |
 
@@ -61,22 +61,34 @@ Five of these are worth telling in more detail.
 
 **November 2025: the TaoFlow dispute.** On 4 November 2025, the rule for sharing new TAO between subnets switched from following prices to following net staking, a rule called TaoFlow (Chapter 14).[^x-20251104] Subnets that people were leaving fell to zero new TAO.[^robin] Const listed eleven objections raised against the rule, among them that it "will death spiral low liq subs" and "kills subnet business models", answered each one, and concluded: "Inversely true statements from start to finish."[^x-20251204b] In January 2026 he said that subnets which "had a massive rise before taoflow" had underperformed, and that "this is by design".[^x-20260120] Seven months after it started, TaoFlow was replaced by sharing by price. The episode shows how much money a single rule change can move between teams.
 
-**April 2026: Covenant AI leaves.** Covenant AI ran three subnets, including Templar (subnet 3), which trained AI models across many miners. On 9 April 2026 its founder, Sam Dare, announced that it was leaving Bittensor. As reported by The Block, Covenant called the triumvirate, the small group of key holders who approve upgrades, "decentralization theatre", said Const kept "effective control" over it, and accused him of four things: suspending new TAO to its subnets, removing its moderation rights, deprecating its infrastructure, and "large, visible token sales timed to coincide with operational conflicts".[^block-covenant] Dare wrote on X, as quoted by Decrypt, that it was "centralized control with decentralized branding".[^decrypt-covenant] Const answered point by point. He denied the first charge: "I do not have the ability to suspend emissions." He said he had sold "some of my alpha holdings on his three subnets, because they were not running, and were on near 100% burn code", less than 1% of what he had invested in Covenant's teams, and that this "changed the emission the same way all buys and sells on Bittensor do". He also said he had temporarily stopped Dare from deleting other people's posts in Covenant's Discord channels.[^x-20260410] His posts did not address the charge about the triumvirate. The chain's records show the administrators' switch for stopping a subnet's TAO first being used in June 2026, two months later; under the TaoFlow rule then in force, though, any sale of a subnet's token reduced its share of new TAO.[^ts-switch] The records also show that early that afternoon (UTC) the owner keys of the three subnets passed to new wallets, which then sold tokens for about 47,400 TAO. Who controlled those wallets is not public, and no comment from Covenant on these sales was found. The three tokens fell by 52% to 63% that day, and TAO itself fell about 15%.[^ts-turmoil][^block-covenant]
+**April 2026: Covenant AI sells and leaves.** Covenant AI ran three subnets, including Templar (subnet 3), which trained AI models across many miners. In March 2026 Templar's token nearly tripled in price, peaking on 25 March; on 9 April it was still about twice its early-March level.[^ts-turmoil] The chain's records show what happened next:
+
+- **29 March, 07:53 to 08:02 UTC.** The owner keys of all three subnets, which had owned them since 2024 or 2025, each asked the chain to move ownership to a new wallet. The chain makes such a move wait five days (Chapter 4). The three keys asked again on 4 April.
+- **9 April, 13:17 to 13:22 UTC.** The moves went through, each signed by the old owner key.
+- **22:08 to 22:10 UTC.** The new owner wallets sent their holdings in the three subnets to a single other wallet.
+- **22:55 to 23:21 UTC.** That wallet sold all of them, in 76 sales, for 37,202 TAO.
+- **23:12 UTC.** Covenant announced on X, in a statement from its founder, Sam Dare, that it was leaving Bittensor.[^x-covenant-exit] By then 80% of that TAO had been raised, including everything from Templar.
+
+The three tokens fell by 52% to 63% that day, and TAO itself fell about 15% within two hours.[^ts-turmoil][^block-covenant] The records do not say who held these keys, and no comment from Covenant on the sales was found.
+
+Dare's statement gave Covenant's reasons. As reported by The Block, Covenant called the triumvirate, the small group of key holders who approve upgrades, "decentralization theatre", said Const kept "effective control" over it, and accused him of four things: suspending new TAO to its subnets, removing its moderation rights, deprecating its infrastructure, and "large, visible token sales timed to coincide with operational conflicts".[^block-covenant] Dare wrote on X, as quoted by Decrypt, that it was "centralized control with decentralized branding".[^decrypt-covenant] Const answered point by point. He denied the first charge: "I do not have the ability to suspend emissions." He said he had sold "some of my alpha holdings on his three subnets, because they were not running, and were on near 100% burn code", less than 1% of what he had invested in Covenant's teams, and that this "changed the emission the same way all buys and sells on Bittensor do". He also said he had temporarily stopped Dare from deleting other people's posts in Covenant's Discord channels.[^x-20260410] His posts did not address the charge about the triumvirate. The chain's records show the administrators' switch for stopping a subnet's TAO first being used in June 2026, two months later; under the TaoFlow rule then in force, though, any sale of a subnet's token reduced its share of new TAO.[^ts-switch]
+
+Many in the community read the exit the other way round: a team selling its holdings after a rally and leaving buyers with the loss. CryptoSlate reported that "crypto traders and analysts widely condemned the move as a blatant extraction of value",[^cryptoslate-covenant] and the Bittensor news site Intelligence wrote that "many Bittensor ecosystem participants described the exit as a rug pull",[^intelligence-covenant] crypto slang for founders who sell out and leave buyers holding a token that collapses. Three hours after Covenant's statement, Const announced "lock-based subnet ownership" as the answer to "founders who rug their token holders".[^x-20260410b] Until then nothing in the rules stopped an owner from selling everything and leaving; the only advance sign was the request to move the owner keys, visible on the chain eleven days earlier. By the TAO involved and the fall in prices, it is the largest crisis in Bittensor's history so far.
 
 **June 2026: 57 subnets switched off.** On 22 June 2026, in 78 minutes, the network's administrators used their switch to stop new TAO to 59 subnets, and switched two of them back on the same day.[^ts-turmoil][^hackernoon] According to Our Crypto Talk, the targets were subnets with no miners' pay or no code, and Const promised weekly reviews, "removing dead subnets and bringing back active ones on a case by case basis". Some owners said their subnets were working and that they had not been contacted beforehand.[^ourcryptotalk] The switched-off subnets' own tokens kept being created; only their share of new TAO stopped (Chapter 14).[^code-coinbase] On 9 September the administrators switched every subnet back on, then switched two off again. No reason for any switch is recorded on the chain.[^ts-turmoil]
 
-**August 2026: holders take over a subnet.** Within hours of Covenant's announcement, Const announced that a subnet's ownership would come to depend on "a team's long term economic commitment to the project", so that investors would "see long in advance if an owner has unlocked their tokens".[^x-20260410b] This became conviction (Chapter 19). On 14 August 2026, the day conviction went live, ownership of all three former Covenant subnets passed to new wallets, and Const wrote that subnet 3 "got retaken by holders through vote".[^x-20260814][^ts-turmoil] Subnet 3 now runs as Teutonic.
+**August 2026: holders take over a subnet.** Const's proposal, that a subnet's ownership should depend on "a team's long term economic commitment to the project" so that investors would "see long in advance if an owner has unlocked their tokens", became conviction (Chapter 19): holders who lock enough of a subnet's token can take over its ownership.[^x-20260410b] On 14 August 2026, the day conviction went live, ownership of all three former Covenant subnets passed to new wallets, and Const wrote that subnet 3 "got retaken by holders through vote".[^x-20260814][^ts-turmoil] Subnet 3 now runs as Teutonic.
 
 ### What the conflicts have in common
 
 - **Power used quickly in a crisis, then criticised as centralisation.** The 2024 freeze, the 2026 switch-offs and Covenant's charge are the same argument: a small group can act fast, which limits damage and worries those who want a neutral network. None of these episodes took that power away; the administrators' switches have grown in number.
-- **Holders bearing the cost of owners' choices.** Some owners stop paying miners, which the chain records (Chapter 14): the withheld pay is burned or recycled rather than kept, but holders are left funding a competition that no longer runs. Two other episodes raised the same worry without a settled account: the collapse of Tenexium, whose cause is reported only by one partly paywalled newsletter, and the heavy selling by the Covenant subnets' owner wallets on the day Covenant left, whose controllers are not public. The responses were a smaller share of new TAO for subnets that withhold miners' pay (Chapter 14), the switch-offs, and conviction ownership.
+- **Holders bearing the cost of owners' choices.** The largest case is Covenant's exit: the tokens held under three subnets' owner keys were sold within half an hour, mostly before the announcement, and holders took the fall. Some owners stop paying miners, which the chain records (Chapter 14): the withheld pay is burned or recycled rather than kept, but holders are left funding a competition that no longer runs. The collapse of Tenexium raised the same worry, though its cause is reported only by one partly paywalled newsletter. The responses were conviction ownership, a smaller share of new TAO for subnets that withhold miners' pay (Chapter 14), and the switch-offs.
 - **Changes to how new TAO is shared create losers.** The TaoFlow change was followed by a public argument; the others changed the same balance of winners and losers.
 - **The one large theft came from stolen keys, not from a flaw in the chain's code.** In August 2025, GitLab reported another campaign of look-alike software packages aimed at Bittensor users.[^gitlab]
 
 ### In practice
 
-For anyone choosing a subnet to stake in, work for or build on, these episodes suggest three checks, all visible on Taostats: whether the administrators have ever switched off the subnet's TAO; whether its owner withholds miners' pay; and how much of the subnet's token the owner's wallets hold, and whether they have been selling.
+For anyone choosing a subnet to stake in, work for or build on, these episodes suggest four checks, all visible on Taostats: whether the administrators have ever switched off the subnet's TAO; whether its owner withholds miners' pay; how much of the subnet's token the owner's wallets hold, and whether they have been selling; and whether the owner key has asked to move to a new wallet, as the Covenant subnets' keys did eleven days before their tokens were sold.
 
 ### A misconception to avoid
 
@@ -87,7 +99,8 @@ For anyone choosing a subnet to stake in, work for or build on, these episodes s
 - The biggest rule changes since 2023: open subnet registration (2023), subnet tokens (2025), the halving (2025), sharing by price and the gate, Root Reborn, conviction and the owner-set split (2026).
 - The rules kept moving after November 2026: the limit on subnets rose to 160, gamma credits became transferable, and a lending module was added, switched off for now.
 - Bittensor's crises, from the 2024 key theft to Covenant's exit and the mass switch-offs of 2026, mostly turned on who holds power over the rules and the money.
-- Before staking in, working for or building on a subnet, check whether its TAO has ever been switched off, whether its owner withholds miners' pay, and what the owner's wallets hold and sell.
+- The largest, Covenant's exit in April 2026, showed that an owner could sell out and leave; conviction ownership was the answer.
+- Before staking in, working for or building on a subnet, check whether its TAO has ever been switched off, whether its owner withholds miners' pay, what the owner's wallets hold and sell, and whether the owner key has asked to move.
 
 [^ts-runtime-hist]: Taostats, chain runtime-version history (`/v1/network/runtime-version/history`): 192 software versions from block 0 (20 March 2023) to block 9,695,241, read 11 December 2026. https://taostats.io
 
@@ -133,13 +146,13 @@ For anyone choosing a subnet to stake in, work for or build on, these episodes s
 
 [^block-2024b]: The Block, report on the July 2024 exploit (citing ZachXBT: about 32,000 TAO taken; the package `bittensor` 6.12.2 on PyPI, 22 to 29 May 2024), 4 July 2024. https://www.theblock.co/post/303547/bittensor-exploit
 
-[^ts-turmoil]: Taostats chain records read 11 December 2026: events (`/v1/events`: balance transfers in July 2024; block times around block 5,611,658 on 20 May 2025; the administrators' subnet emission switch, 287 uses from 7 June to 6 December 2026, including 59 switch-offs between 15:05 and 16:23 UTC on 22 June 2026 and a general switch-on on 9 September 2026), subnet ownership history (`/v1/subnets/owners`: subnets 3, 39 and 81 on 9 April and 14 August 2026; subnet 67 on 3 January 2026), stake events (`/v1/subnets/stake-events`: 47,409 TAO of sales by the owner wallets of subnets 3, 39 and 81 on 9 April 2026) and pool histories (`/v1/subnets/pools/history`).
+[^ts-turmoil]: Taostats chain records read 11 December 2026: events (`/v1/events`: balance transfers in July 2024; block times around block 5,611,658 on 20 May 2025; the administrators' subnet emission switch, 287 uses from 7 June to 6 December 2026, including 59 switch-offs between 15:05 and 16:23 UTC on 22 June 2026 and a general switch-on on 9 September 2026), subnet ownership history (`/v1/subnets/owners`: subnets 3, 39 and 81 on 9 April and 14 August 2026; subnet 67 on 3 January 2026), signed transactions and stake events (`/v1/extrinsics`, `/v1/subnets/stake-events`: the owner keys of subnets 3, 39 and 81 asking to move on 29 March and 4 April 2026 and moving on 9 April; their tokens sent to one wallet at 22:08–22:10 UTC and sold there between 22:55 and 23:21 UTC for 37,202 TAO) and pool histories (`/v1/subnets/pools/history`).
 
 [^x-20251204b]: Const on X, 4 December 2025 (reply to eleven objections to TaoFlow). https://x.com/const_reborn/status/1996627976813678853
 
 [^subnetedge]: SubnetEdge newsletter on the Tenex (subnet 67) collapse, 2 January 2026 (partly paywalled). https://subnetedge.substack.com/p/exploit
 
-[^block-covenant]: The Block, "Covenant AI exits Bittensor", 9 April 2026, https://www.theblock.co/news/ecosystems/2026-04-09-covenant-ai-exits-bittensor-tao-396959; and Steeves' denial, https://theblock.co/post/397028/bittensor-co-founder-denies-suspending-subnet-emissions-after-covenant-ai-exit
+[^x-20260410b]: Const on X, 10 April 2026, 02:20 UTC (lock-based subnet ownership). https://x.com/const_reborn/status/2042427496751063191
 
 [^hackernoon]: HackerNoon, "Bittensor Cleans House: Inactive Subnets To No Longer Get Weekly Emissions Says Const", 8 July 2026. https://hackernoon.com/bittensor-cleans-house-inactive-subnets-to-no-longer-get-weekly-emissions-says-const
 
@@ -155,16 +168,22 @@ For anyone choosing a subnet to stake in, work for or build on, these episodes s
 
 [^x-20260120]: Const on X, 20 January 2026. https://x.com/const_reborn/status/2013424282970263854
 
+[^x-covenant-exit]: Covenant AI on X, statement by Sam Dare, 9 April 2026, 23:12 UTC (the time is encoded in the post's ID). https://x.com/covenant_ai/status/2042380152831951300
+
+[^block-covenant]: The Block, "Covenant AI exits Bittensor", 9 April 2026, https://www.theblock.co/news/ecosystems/2026-04-09-covenant-ai-exits-bittensor-tao-396959; and Steeves' denial, https://theblock.co/post/397028/bittensor-co-founder-denies-suspending-subnet-emissions-after-covenant-ai-exit
+
 [^decrypt-covenant]: Decrypt, "BitTensor AI Token Plunges as Top Builder Departs Over Decentralization Doubts", 10 April 2026. https://decrypt.co/363926
 
 [^x-20260410]: Const on X, 10 April 2026. https://x.com/const_reborn/status/2042508660723581079
 
 [^ts-switch]: Taostats event index, root's per-subnet TAO switch (284 `SubnetEmissionEnabledSet` events, 7 June to 16 November 2026), and chain storage read 16 November 2026.
 
+[^cryptoslate-covenant]: CryptoSlate, "Bittensor sheds $900 million in market value as key AI developer exits amid in-fighting", 10 April 2026. https://cryptoslate.com/bittensors-tao-plunges-27-after-top-ai-builder-exit/
+
+[^intelligence-covenant]: Intelligence (tao.media), "Covenant AI's Bittensor Exit: What Happened, How Bittensor Responded, and What's Next for the Network", 14 May 2026. https://www.tao.media/covenant-ais-bittensor-exit-what-happened-how-bittensor-responded-and-whats-next-for-the-network/
+
 [^ourcryptotalk]: Our Crypto Talk, "Bittensor Subnet Emissions Halted for 57 Subnets", 23 June 2026 (quotes Const's Discord message). https://ourcryptotalk.com/news/bittensor-subnet-emissions-halted-57-subnets
 
 [^code-coinbase]: Subtensor (Bittensor's chain software), version 490, emission code: `coinbase/run_coinbase.rs`, `coinbase/subnet_emissions.rs`, `coinbase/block_emission.rs`. https://github.com/RaoFoundation/subtensor/tree/v490
-
-[^x-20260410b]: Const on X, 10 April 2026 (lock-based subnet ownership). https://x.com/const_reborn/status/2042427496751063191
 
 [^gitlab]: GitLab, "GitLab uncovers Bittensor theft campaign via PyPI", 6 August 2025. https://about.gitlab.com/blog/gitlab-uncovers-bittensor-theft-campaign-via-pypi

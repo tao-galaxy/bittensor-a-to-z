@@ -1,7 +1,7 @@
 ---
 title: "Chapter 30. Where Bittensor is heading"
 slug: "chapter-30-where-bittensor-is-heading"
-order: 31
+order: 32
 part: "Conclusion"
 prev: "chapter-29-how-experienced-people-judge-a-subnet"
 next: "chapter-31-what-bittensor-still-has-to-prove"

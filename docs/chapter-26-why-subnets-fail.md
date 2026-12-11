@@ -1,12 +1,12 @@
 ---
 title: "Chapter 26. Why subnets fail"
 slug: "chapter-26-why-subnets-fail"
-order: 27
+order: 28
 part: "Part VI. From theory to reality"
 prev: "chapter-25-what-successful-subnets-have-in-common"
 next: "chapter-27-designing-an-incentive-mechanism"
-words: 1157
-notes: 10
+words: 1224
+notes: 12
 ---
 
 **What you will learn:** the common ways subnets lose their value or their place, with real cases.
@@ -22,11 +22,11 @@ The most common pattern among the declines studied: a working mechanism and a go
 - **Ridges (subnet 62)** pays miners for coding agents that improve on real use. Its token value fell from about 238,000 TAO at its peak in October 2025 to about 42,000 in November 2026, down 82%. No revenue for its product could be found.[^success] Its peak came a week before the TaoFlow rule took effect (Chapter 23), and Const later named Ridges among the subnets that "had a massive rise before taoflow" and then underperformed, which he said was "by design".[^x-20260120]
 - **Numinous (subnet 6)** runs a forecasting competition that Const called "perfect".[^x-20260209] Its token value fell from about 42,000 TAO in March 2026 to about 13,000, down 69%. Its forecasts are offered through its own product, Eversight, and through a feed for the OpenBB investment platform, but no revenue figure has been published.[^success]
 
-### 2. Everything rests on one person or team
+### 2. The owner sells out and leaves
 
-- **Templar (subnet 3)** trained AI models across many miners, a technical achievement. In April 2026 its team, Covenant AI, left Bittensor after a public dispute with Const (Chapter 23).[^block-covenant] That day the three subnets' owner accounts, by then under new keys, sold about 47,400 TAO of tokens, and Templar's token fell 52%; who controlled those accounts has not been made public.[^ts-turmoil] By November 2026 it was 71% below its March peak, a period that also saw a change of owner, two changes in how new TAO is shared, and a fall in TAO's own price.[^success] The subnet has since passed to new hands and is now called Teutonic.[^success]
+- **Templar (subnet 3)** trained AI models across many miners, a technical achievement, and its token nearly tripled in price in March 2026. On 9 April the tokens held under its owner key and those of Covenant AI's two other subnets were sold within half an hour for 37,202 TAO, most of it before Covenant announced that it was leaving Bittensor (Chapter 23).[^ts-turmoil][^x-covenant-exit] Templar's token fell 52% that day, and many in the community called the exit a rug pull: founders selling out and leaving buyers with a collapsing token.[^intelligence-covenant] By November 2026 it was 71% below its March peak, a period that also saw a change of owner, two changes in how new TAO is shared, and a fall in TAO's own price.[^success] Holders took the subnet over in August, and it is now called Teutonic.[^success][^x-20260814]
 
-When a token's value depends on trust in one team, that team's departure can take much of the value with it.
+Until conviction, nothing in the rules stopped an owner from selling everything and leaving holders with a token whose value rested on trust in that team. Conviction (Chapter 19) was the answer: it ties ownership to tokens locked for the long term, and lets holders take over a subnet its owner has abandoned.
 
 ### 3. A commodity in a crowded market
 
@@ -73,7 +73,7 @@ The census of 18 November 2026 found 13 dormant subnets and 11 empty shells, abo
 ### Summary
 
 - The commonest pattern: a working mechanism with **no customer revenue that can be found**; the token holds while the story holds (Ridges −82%, Numinous −69% from their peaks).
-- **Dependence on one team** (Templar fell 52% the day its team left), **a commodity in a crowded market** (Polaris lost its place) and **withholding miners' pay** (25 subnets at 100%) are the next most visible.
+- **An owner selling out and leaving** (Templar fell 52% the day the tokens held under its owner key were sold), **a commodity in a crowded market** (Polaris lost its place) and **withholding miners' pay** (25 subnets at 100%) are the next most visible.
 - Gamed tests, copying validators, the gate and removal finish off weak subnets.
 - Rule changes and TAO's own price explain part of every decline.
 
@@ -87,9 +87,13 @@ Part VI showed Bittensor as it was in November 2026, not as it was designed. Par
 
 [^x-20260209]: Const on X, 9 February 2026. https://x.com/const_reborn/status/2020941921578094970
 
-[^block-covenant]: The Block, "Covenant AI exits Bittensor", 9 April 2026, https://www.theblock.co/news/ecosystems/2026-04-09-covenant-ai-exits-bittensor-tao-396959; and Steeves' denial, https://theblock.co/post/397028/bittensor-co-founder-denies-suspending-subnet-emissions-after-covenant-ai-exit
+[^ts-turmoil]: Taostats chain records read 11 December 2026: events (`/v1/events`: balance transfers in July 2024; block times around block 5,611,658 on 20 May 2025; the administrators' subnet emission switch, 287 uses from 7 June to 6 December 2026, including 59 switch-offs between 15:05 and 16:23 UTC on 22 June 2026 and a general switch-on on 9 September 2026), subnet ownership history (`/v1/subnets/owners`: subnets 3, 39 and 81 on 9 April and 14 August 2026; subnet 67 on 3 January 2026), signed transactions and stake events (`/v1/extrinsics`, `/v1/subnets/stake-events`: the owner keys of subnets 3, 39 and 81 asking to move on 29 March and 4 April 2026 and moving on 9 April; their tokens sent to one wallet at 22:08–22:10 UTC and sold there between 22:55 and 23:21 UTC for 37,202 TAO) and pool histories (`/v1/subnets/pools/history`).
 
-[^ts-turmoil]: Taostats chain records read 11 December 2026: events (`/v1/events`: balance transfers in July 2024; block times around block 5,611,658 on 20 May 2025; the administrators' subnet emission switch, 287 uses from 7 June to 6 December 2026, including 59 switch-offs between 15:05 and 16:23 UTC on 22 June 2026 and a general switch-on on 9 September 2026), subnet ownership history (`/v1/subnets/owners`: subnets 3, 39 and 81 on 9 April and 14 August 2026; subnet 67 on 3 January 2026), stake events (`/v1/subnets/stake-events`: 47,409 TAO of sales by the owner wallets of subnets 3, 39 and 81 on 9 April 2026) and pool histories (`/v1/subnets/pools/history`).
+[^x-covenant-exit]: Covenant AI on X, statement by Sam Dare, 9 April 2026, 23:12 UTC (the time is encoded in the post's ID). https://x.com/covenant_ai/status/2042380152831951300
+
+[^intelligence-covenant]: Intelligence (tao.media), "Covenant AI's Bittensor Exit: What Happened, How Bittensor Responded, and What's Next for the Network", 14 May 2026. https://www.tao.media/covenant-ais-bittensor-exit-what-happened-how-bittensor-responded-and-whats-next-for-the-network/
+
+[^x-20260814]: Const on X, 14 August 2026 ("Subnet 3 ... got retaken by holders through vote"). https://x.com/const_reborn/status/2088349997645312205
 
 [^polaris]: TAO Daily, reports on Polaris (subnet 49), cited in this book's success study; their dates could not be established.
 

@@ -1,7 +1,7 @@
 ---
 title: "Chapter 8. Subnet owners"
 slug: "chapter-08-subnet-owners"
-order: 9
+order: 10
 part: "Part III. The participants"
 prev: "chapter-07-stakers"
 next: "chapter-09-root"

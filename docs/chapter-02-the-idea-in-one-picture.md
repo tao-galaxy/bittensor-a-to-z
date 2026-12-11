@@ -1,7 +1,7 @@
 ---
 title: "Chapter 2. The idea in one picture"
 slug: "chapter-02-the-idea-in-one-picture"
-order: 3
+order: 4
 part: "Part I. The big idea"
 prev: "chapter-01-why-bittensor-exists"
 next: "chapter-03-a-day-in-the-life-of-one-subnet"

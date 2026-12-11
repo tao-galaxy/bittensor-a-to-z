@@ -1,9 +1,9 @@
 ---
 title: "About this book"
 slug: "about"
-order: 1
+order: 2
 part: null
-prev: null
+prev: "preface"
 next: "chapter-01-why-bittensor-exists"
 words: 666
 notes: 0

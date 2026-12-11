@@ -1,7 +1,7 @@
 ---
 title: "Chapter 10. Customers"
 slug: "chapter-10-customers"
-order: 11
+order: 12
 part: "Part III. The participants"
 prev: "chapter-09-root"
 next: "chapter-11-who-sets-the-rules"

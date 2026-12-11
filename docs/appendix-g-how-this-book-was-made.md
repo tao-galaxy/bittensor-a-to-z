@@ -1,7 +1,7 @@
 ---
 title: "Appendix G. How this book was made"
 slug: "appendix-g-how-this-book-was-made"
-order: 39
+order: 40
 part: "Appendices"
 prev: "appendix-f-key-resources-for-newcomers"
 next: null

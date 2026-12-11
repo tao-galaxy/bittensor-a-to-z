@@ -1,11 +1,11 @@
 ---
 title: "Appendix A. Glossary"
 slug: "appendix-a-glossary"
-order: 33
+order: 34
 part: "Appendices"
 prev: "chapter-31-what-bittensor-still-has-to-prove"
 next: "appendix-b-key-numbers-with-dates"
-words: 1196
+words: 1221
 notes: 0
 ---
 
@@ -64,6 +64,7 @@ Each term is followed by the chapter where it is explained.
 | Root's cut | Root's share of each subnet's new tokens: 41% × x ÷ (x + A) | 15 |
 | Root Reborn | The August 2026 update after which root's earnings are kept as subnet tokens in baskets instead of being sold for TAO | 9, 23 |
 | Round (tempo) | The period after which pay is calculated, usually 360 blocks | 21 |
+| Rug pull | Crypto slang for founders who sell their tokens and leave buyers holding a token that collapses | 19, 23, 26 |
 | Safe mode | A restricted state in which the chain keeps producing blocks but refuses ordinary transactions; used during the July 2024 theft | 4, 23 |
 | Sandbox | A sealed environment in which validators run miners' code | 27 |
 | Slippage | The price moving against you while you trade | 13 |

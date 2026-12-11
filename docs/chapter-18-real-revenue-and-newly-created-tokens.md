@@ -1,7 +1,7 @@
 ---
 title: "Chapter 18. Real revenue and newly created tokens"
 slug: "chapter-18-real-revenue-and-newly-created-tokens"
-order: 19
+order: 20
 part: "Part IV. The money"
 prev: "chapter-17-following-the-money-weathernet-in-numbers"
 next: "chapter-19-the-life-of-a-subnet"
