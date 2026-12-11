@@ -6,7 +6,7 @@
  "licence": "CC BY 4.0",
  "subtitle": "A book for readers who know nothing about Bittensor, and nothing about crypto",
  "part_intros": {
-  "Part I. The big idea": "Part I has three chapters. The first explains the problem in artificial intelligence that Bittensor was built to solve, the bet it makes to solve it, and why that bet is interesting. The second gives the whole idea in one picture. The third follows one imaginary competition through a single day. By the end of Part I you will know what Bittensor is, what happens inside it, and why people take part, without any technical vocabulary beyond five words: *subnet*, *miner*, *validator*, *owner* and *token*.",
+  "Part I. The big idea": "Part I has three chapters. The first explains the problem in artificial intelligence that Bittensor was built to solve, the bet it makes to solve it, and why that bet is interesting. The second explains what a subnet is and gives the whole idea in one picture. The third follows one imaginary competition through a single day. By the end of Part I you will know what Bittensor is, what happens inside it, and why people take part, without any technical vocabulary beyond five words: *subnet*, *miner*, *validator*, *owner* and *token*.",
   "Part II. The crypto you need": "Part I ended on a question: how can a network pay strangers all over the world, automatically, under rules that anyone can check? Bittensor's answer is a currency kept on a blockchain. Part II has a single chapter. It explains the few blockchain ideas the rest of the book relies on: what a blockchain is, who writes it, what a token and a wallet are, and why Bittensor gives every participant two different keys. Readers who already know how blockchains and wallets work can skip to the section \"Two keys: why Bittensor splits your identity in two\", which is specific to Bittensor.",
   "Part III. The participants": "Every economy is made of people who want different things. Part III introduces the seven groups that make up Bittensor's economy, one chapter each: the miners who do the work, the validators who judge it, the stakers who back the validators, the owners who create subnets, the root stakers who invest across all subnets at once, the customers who pay for what subnets produce, and the people who set the rules of the whole system.\n\nEach chapter explains what the group does, what it wants, what it risks, and what it can and cannot do. How exactly each group is paid is the subject of Part IV; here the aim is to know who is who.",
   "Part IV. The money": "Part III introduced the people. Part IV follows the money between them. It answers five questions, one or two chapters each: where TAO comes from (Chapter 12); how each subnet's token is priced (Chapter 13); how the network decides each subnet's share of new TAO, and what that TAO does when it arrives (Chapter 14); how a subnet splits its own new tokens (Chapter 15); and what staking earns (Chapter 16). Chapter 17 puts it all together for WeatherNet, in numbers, and Chapter 18 compares the newly created tokens with the money real customers pay.\n\nThis is the part where the numbers matter most and change most often. Every figure is dated, and most come from mid-November 2026.",
@@ -45,8 +45,8 @@
    "part": "Part I. The big idea",
    "prev": "chapter-01-why-bittensor-exists",
    "next": "chapter-03-a-day-in-the-life-of-one-subnet",
-   "words": 1364,
-   "notes": 3,
+   "words": 1827,
+   "notes": 4,
    "file": "pages/03-chapter-02-the-idea-in-one-picture.md"
   },
   {
