@@ -1,0 +1,163 @@
+/* Bittensor from A to Z: the site's look.
+ *
+ * Colours come from the cover. Text uses the reader's system fonts. Code and
+ * the text diagrams (Chapters 2, 3 and 17) use DejaVu Sans Mono, served by this
+ * site: it has every sign the diagrams use (box lines and the arrows
+ * ► ◄ ▲ ▼) at one width, so their columns line up on every device. */
+
+@font-face {
+  font-family: "DejaVu Sans Mono Web";
+  src: url("../assets/fonts/DejaVuSansMono.woff") format("woff");
+  font-display: swap;
+}
+
+:root > * {
+  --md-primary-fg-color: #143953;
+  --md-primary-fg-color--light: #1d5881;
+  --md-primary-fg-color--dark: #113046;
+  --md-accent-fg-color: #1d5881;
+  --md-typeset-a-color: #1d5881;
+  --md-code-font: "DejaVu Sans Mono Web";
+}
+
+/* Reading: body text at 18 px or more, about 70 characters a line. */
+.md-typeset {
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+/* Paragraphs, lists and headings keep a reading width. Diagrams and tables
+ * may use the whole column, so on a laptop they show without scrolling. */
+.md-content__inner > * {
+  max-width: 36em;
+}
+
+.md-content__inner > pre,
+.md-content__inner > .highlight,
+.md-content__inner > table,
+.md-content__inner > .md-typeset__scrollwrap {
+  max-width: none;
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+}
+
+/* Diagrams never wrap: they scroll sideways inside their own box. */
+.md-typeset pre > code {
+  white-space: pre;
+  overflow-x: auto;
+  line-height: 1.35;
+  font-size: 0.8em;
+}
+
+/* Notes: readable, and the link back to the text always shown (the theme
+ * shows it only when a mouse hovers, which a phone cannot do). */
+.md-typeset .footnote {
+  font-size: 0.8em;
+}
+
+.md-typeset .footnote-backref {
+  opacity: 1;
+  transform: none;
+}
+
+/* The publisher bar at the top. */
+.md-banner {
+  background-color: var(--md-primary-fg-color--dark);
+}
+
+.md-banner a,
+.md-banner a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .book-banner-more {
+    display: none;
+  }
+}
+
+/* Landing page: centred on wide screens, the cover beside the text. On a
+ * phone the theme's own side margins stay. */
+@media screen and (min-width: 60em) {
+  .md-content__inner:has(.book-hero) {
+    max-width: 46em;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.md-content__inner:has(.book-hero) > * {
+  max-width: none;
+}
+
+.book-hero {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.md-typeset .book-hero > p:first-child {
+  flex: 0 0 13rem;
+  margin: 0;
+}
+
+.md-typeset .book-hero .book-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.md-typeset .book-hero__text h1 {
+  margin: 0 0 0.4em;
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+}
+
+.md-typeset .book-subtitle {
+  font-size: 1.15em;
+  margin: 0 0 0.6em;
+}
+
+.md-typeset .book-edition {
+  color: var(--md-default-fg-color--light);
+  margin: 0 0 1em;
+}
+
+.md-typeset .book-disclosure {
+  font-size: 0.85em;
+  color: var(--md-default-fg-color--light);
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  padding: 0.4em 0;
+  margin: 1.5em 0 2em;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .book-hero {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .md-typeset .book-hero > p:first-child {
+    flex: 0 0 auto;
+    width: 9rem;
+  }
+}
+
+/* Under each book page: the PDF and "Report an error". */
+.md-typeset .book-after {
+  margin-top: 2.5em;
+  font-size: 0.85em;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Tables: the theme sets them at 12.8 px; the book's tables are read, not
+ * scanned, so they get 16 px. On a phone they scroll inside their box. */
+.md-typeset table:not([class]) {
+  font-size: 0.8rem;
+}

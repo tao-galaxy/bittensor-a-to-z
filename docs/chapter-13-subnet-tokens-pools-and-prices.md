@@ -1,0 +1,94 @@
+---
+title: "Chapter 13. Subnet tokens, pools and prices"
+slug: "chapter-13-subnet-tokens-pools-and-prices"
+order: 14
+part: "Part IV. The money"
+prev: "chapter-12-where-tao-comes-from"
+next: "chapter-14-how-the-network-shares-out-new-tao"
+words: 1085
+notes: 3
+---
+
+**What you will learn:** what a subnet's token is for, how its market works, how its price is set, and what happens when people stake and unstake.
+
+### Why each subnet has its own token
+
+Each subnet has its own token, its **alpha**. Bittensor calls this system *dynamic TAO*, or **dTAO**.[^docs-pools]
+
+The idea is to give every subnet a price. A single shared token could not tell the network which subnets people value. With one token per subnet, anyone who believes WeatherNet will be useful can buy WeatherNet's token, and anyone who doubts it can sell. The price that results is the market's running opinion of WeatherNet, and, as Chapter 14 shows, it decides how much new TAO WeatherNet receives.
+
+### The pool: a market with two drawers
+
+Each subnet's token is traded in a single market run by the chain itself, called a **pool**. Picture an exchange booth with two drawers:
+
+- one holds TAO;
+- the other holds the subnet's tokens.
+
+Anyone can come to the booth at any time. To buy subnet tokens, you put TAO into the TAO drawer and take tokens out of the other. To sell, you do the reverse. There is no person on the other side of the trade, no order book and no opening hours: the booth follows a fixed formula.
+
+### How a price is set
+
+In its simplest form, the price of a subnet token is the ratio between the two drawers:
+
+> price = TAO in the pool ÷ subnet tokens in the pool
+
+If WeatherNet's pool holds 1,000 TAO and 10,000 WeatherNet tokens, one WeatherNet token costs 0.1 TAO.
+
+Bittensor's pools use a more general version of this formula, in which the two drawers can carry different weights, but the intuition is the same, and it is all you need: **prices move when people trade, because trades change what is in the drawers.**
+
+### Buying moves the price
+
+Suppose you put 100 TAO into that pool. The formula keeps the product of the two drawers constant (1,000 × 10,000 = 10 million), so after your trade the pool holds 1,100 TAO and about 9,091 tokens. You receive the difference: about 909 tokens.
+
+Two things happened:
+
+1. You paid an average of 0.11 TAO per token, not 0.1. The larger your trade compared with the pool, the more the price moves against you while you trade. This is called **slippage**.
+2. The price for the next buyer is now 1,100 ÷ 9,091, about 0.121 TAO, 21% higher than before.
+
+Selling works the same way in reverse: each sale lowers the price. A small pool is therefore easy to move, in both directions; a large pool is hard to move.
+
+### Staking and unstaking are trades
+
+Chapter 7 said that staking in a subnet means exchanging TAO for its token. Now it is clear what that means: staking is a purchase from the pool, and unstaking is a sale back to it. Every stake raises the subnet's price a little, and every unstake lowers it.
+
+Each trade pays a small fee, about 0.05% in November 2026, which goes to the approved operator that produced the block (Chapter 4).[^docs-pools] Moving stake between validators within the same subnet is not a trade and pays no such fee. Large traders can set a worst acceptable price, so that a trade fails rather than fills at a bad price, and can hide a pending trade from others until it is included in a block.[^docs-pools]
+
+### Where a pool's first funds come from
+
+When an owner registers a subnet, the TAO they pay becomes the starting content of the pool's TAO drawer (Chapter 8). The owner does not receive tokens in exchange. From then on the pool changes in only two ways:
+
+- **trades**, as people buy and sell;
+- **the network's own additions**, as new TAO and new tokens arrive (Chapter 14).
+
+No outside party can deposit funds to deepen a pool, as is common on other crypto exchanges.[^docs-pools]
+
+### What happens to the pool if the subnet is removed
+
+When a subnet is removed to make room for a new one (Chapter 8), its pool is closed. The TAO in the pool is shared among all holders of its tokens, in proportion to how many they hold. Most of a subnet's tokens are not in the pool: they are held by the miners, validators, owner and stakers who earned or bought them. The rate is the pool's TAO divided by all the subnet's tokens in existence, inside the pool and out, so holders can receive far less than the token's last price suggested.[^docs-subnets]
+
+### WeatherNet
+
+Clara paid about 100 TAO to register WeatherNet, and that TAO became the first content of its pool. A few months later, WeatherNet's pool holds 10,000 TAO and 500,000 WeatherNet tokens, so one token costs 0.02 TAO. That is the price at which Ben's earnings are valued, the price at which Lena (Chapter 16) will buy when she stakes, and the price the network watches when it decides WeatherNet's share of new TAO. Chapter 17 continues from these numbers.
+
+### In practice
+
+On 16 November 2026, the tokens of all 128 subnets were worth a combined 4.87 million TAO at their pools' prices, about 107,600 TAO worth of subnet tokens changed hands in 24 hours, and the largest subnet by token value, Lium (subnet 51), was valued at about 586,000 TAO.[^ts-pools]
+
+### A misconception to avoid
+
+*"A subnet's market value is money that holders could take out."* It is not. Market value is the number of tokens multiplied by the last price. Because every sale lowers the price, holders trying to sell a large share of the tokens would receive far less than that value.
+
+### Summary
+
+- Every subnet has its own token (**alpha**), so that the market can put a price on each subnet. The system is called **dTAO**.
+- Each token trades in one **pool** run by the chain, holding TAO and the subnet's tokens. The price is, in essence, the ratio between them.
+- Every purchase raises the price and every sale lowers it; large trades in small pools suffer **slippage**.
+- Staking is a purchase from the pool; unstaking is a sale. Each trade pays about 0.05%.
+- A pool starts with the owner's registration TAO and changes only through trades and the network's own additions.
+- If a subnet is removed, its pool's TAO is shared among its holders, often at well below the last price.
+
+[^docs-pools]: Bittensor documentation, "Money" (https://www.bittensor.com/docs/concepts/money), "Staking pools" (https://www.bittensor.com/docs/concepts/staking-pools) and "Advanced" (https://www.bittensor.com/docs/concepts/advanced); the 0.05% fee was confirmed by simulating a swap on the chain on 17 November 2026.
+
+[^docs-subnets]: Bittensor documentation, "Subnets" guide (https://www.bittensor.com/docs/guides/subnets) (registration, removal and dissolution, crowdloans and leases, trimming).
+
+[^ts-pools]: Taostats, subnet pool data (token prices, market values, trading volume), read 16 November 2026, block about 9,520,300.

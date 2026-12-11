@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{#- Page titles: "Chapter 11. Who sets the rules · Bittensor from A to Z". -#}
+{% block htmltitle %}
+  {% if page.is_homepage %}
+    <title>{{ config.site_name }} · Edition 1</title>
+  {% else %}
+    <title>{{ page.title | striptags }} · {{ config.site_name }}</title>
+  {% endif %}
+{% endblock %}
+
+{#- Shared links (X, LinkedIn, messaging apps) and search engines. One share
+    image for the whole book; the canonical address is written by MkDocs. -#}
+{% block extrahead %}
+  {% if page.is_homepage %}
+    {% set share_title = config.site_name ~ " · Edition 1" %}
+  {% else %}
+    {% set share_title = (page.title | striptags) ~ " · " ~ config.site_name %}
+  {% endif %}
+  {% if page.meta and page.meta.description %}
+    {% set share_description = page.meta.description %}
+  {% else %}
+    {% set share_description = config.site_description %}
+  {% endif %}
+  {% set share_image = config.site_url ~ "assets/social-card.png" %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name | e }}">
+  <meta property="og:title" content="{{ share_title | e }}">
+  <meta property="og:description" content="{{ share_description | e }}">
+  <meta property="og:url" content="{{ page.canonical_url | e }}">
+  <meta property="og:image" content="{{ share_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bittensor from A to Z, Edition 1, published by taogalaxy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ share_title | e }}">
+  <meta name="twitter:description" content="{{ share_description | e }}">
+  <meta name="twitter:image" content="{{ share_image }}">
+  {% if page.is_homepage %}
+    {% set book = {
+      "@context": "https://schema.org",
+      "@type": "Book",
+      "name": config.site_name,
+      "alternativeHeadline": "A book for readers who know nothing about Bittensor, and nothing about crypto",
+      "bookEdition": "1",
+      "datePublished": "2026-12",
+      "inLanguage": "en",
+      "url": config.site_url,
+      "image": config.site_url ~ "assets/cover.png",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publisher": {"@type": "Organization", "name": "taogalaxy", "url": "https://taogalaxy.com"}
+    } %}
+    <script type="application/ld+json">{{ book | tojson }}</script>
+  {% endif %}
+{% endblock %}
+
+{#- A thin bar above the header on every page: who publishes the book, with a
+    link to taogalaxy.com. No product banner: the About page says the book
+    does not mention taogalaxy's products. -#}
+{% block announce %}
+  Published by <a href="https://taogalaxy.com">taogalaxy</a><span class="book-banner-more">, which builds software for investors in Bittensor subnet tokens</span>.
+{% endblock %}
+
+{#- Under every book page, after its notes: the PDF and a way to report an
+    error, with the page's title as the email's subject. -#}
+{% block content %}
+  {{ super() }}
+  {% if not page.is_homepage %}
+    <p class="book-after">
+      <a href="{{ ('assets/' ~ config.extra.pdf) | url }}">Download the PDF</a>
+      ·
+      <a href="mailto:allan@taogalaxy.com?subject={{ ('Book Edition 1: ' ~ (page.title | striptags)) | urlencode }}">Report an error</a>
+    </p>
+  {% endif %}
+{% endblock %}

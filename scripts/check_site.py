@@ -1,0 +1,155 @@
+"""Check the built site before it is published.
+
+Run after `mkdocs build`, from the root of this repository:
+
+    python3 scripts/check_site.py
+
+It fails (exit code 1) and lists every problem if any of these is wrong:
+  - each of the 37 pages and the landing page was built, and the sitemap lists
+    them all;
+  - every note is on its page, with a link back to its place in the text, and
+    no raw "[^" is left;
+  - every table, list item and diagram of the Markdown is in the page, so no
+    construct was left as plain text;
+  - every bare web address in the notes became a link;
+  - every page carries the licence, "Not financial advice", the canonical
+    address, a description and the share image;
+  - every link inside the site leads to a page that exists, and the landing
+    page has no slot left unfilled.
+"""
+import html as html_text
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+DOCS = ROOT / "docs"
+SITE_URL = "https://book.taogalaxy.com/"
+MANIFEST = json.loads((ROOT / "book" / "manifest.json").read_text(encoding="utf-8"))
+
+FENCE = re.compile(r"^```.*?^```", re.M | re.S)
+BARE_URL = re.compile(r"(?<!\]\()https?://[^\s)]+")
+
+
+def article_of(html: str) -> str:
+    match = re.search(r"<article[^>]*>(.*)</article>", html, re.S)
+    return match.group(1) if match else ""
+
+
+def source_counts(markdown: str) -> dict:
+    body = re.sub(r"\A---\n.*?\n---\n", "", markdown, flags=re.S)
+    diagrams = len(FENCE.findall(body))
+    prose = FENCE.sub("", body)
+    lines = prose.split("\n")
+    tables = sum(
+        1 for i, line in enumerate(lines)
+        if line.startswith("|") and (i == 0 or not lines[i - 1].startswith("|"))
+    )
+    items = sum(1 for line in lines if re.match(r"^\s*([-*+]|\d+\.)\s", line))
+    urls = len(BARE_URL.findall(prose))
+    return {"diagrams": diagrams, "tables": tables, "items": items, "urls": urls}
+
+
+def check_page(slug: str, notes: int, problems: list[str]) -> None:
+    path = SITE / slug / "index.html"
+    if not path.is_file():
+        problems.append(f"{slug}: not built")
+        return
+    html = path.read_text(encoding="utf-8")
+    article = article_of(html)
+    want = source_counts((DOCS / f"{slug}.md").read_text(encoding="utf-8"))
+
+    note_items = len(re.findall(r'<li id="fn:', article))
+    back_links = len(re.findall(r'class="footnote-backref"', article))
+    if note_items != notes:
+        problems.append(f"{slug}: {note_items} notes shown, {notes} expected")
+    if back_links < notes:
+        problems.append(f"{slug}: {back_links} links back from notes, {notes} expected")
+    if "[^" in article:
+        problems.append(f"{slug}: a raw [^ is left in the page")
+
+    tables = article.count("<table")
+    if tables != want["tables"]:
+        problems.append(f"{slug}: {tables} tables, {want['tables']} in the Markdown")
+    diagrams = len(re.findall(r"<pre[ >]", article))
+    if diagrams != want["diagrams"]:
+        problems.append(f"{slug}: {diagrams} diagrams, {want['diagrams']} in the Markdown")
+    # Notes are list items too: the page's own items are the rest.
+    items = article.count("<li") - note_items
+    if items != want["items"]:
+        problems.append(f"{slug}: {items} list items, {want['items']} in the Markdown")
+    links = len(re.findall(r'<a [^>]*href="https?://(?!book\.taogalaxy\.com)', article))
+    if links < want["urls"]:
+        problems.append(f"{slug}: {links} web links, {want['urls']} bare addresses in the Markdown")
+
+
+def check_every_page(path: Path, problems: list[str]) -> None:
+    html = path.read_text(encoding="utf-8")
+    name = path.relative_to(SITE).as_posix()
+    required = {
+        "licence link": 'rel="license" href="https://creativecommons.org/licenses/by/4.0/"',
+        "not financial advice": "Not financial advice",
+        "canonical address": '<link rel="canonical"',
+        "description": '<meta name="description"',
+        "share image": f'<meta property="og:image" content="{SITE_URL}assets/social-card.png"',
+        "large share card": '<meta name="twitter:card" content="summary_large_image"',
+        "link to taogalaxy.com": 'href="https://taogalaxy.com"',
+    }
+    for label, text in required.items():
+        if text not in html:
+            problems.append(f"{name}: no {label}")
+    if "%%" in article_of(html):
+        problems.append(f"{name}: a %%slot%% was left unfilled")
+
+    # Links inside the site must lead to a file that was built.
+    for raw in re.findall(r'href="([^"]+)"', html):
+        href = html_text.unescape(raw).split("#")[0].split("?")[0]
+        if not href or urlparse(href).scheme or href.startswith(("mailto:", "//")):
+            continue
+        target = (path.parent / unquote(href)).resolve()
+        if target.is_dir():
+            target = target / "index.html"
+        if not target.exists():
+            problems.append(f"{name}: broken link to {href}")
+
+
+def main() -> int:
+    problems: list[str] = []
+    pages = MANIFEST["pages"]
+
+    for page in pages:
+        check_page(page["slug"], page["notes"], problems)
+    for path in [SITE / "index.html"] + [SITE / p["slug"] / "index.html" for p in pages]:
+        if path.is_file():
+            check_every_page(path, problems)
+
+    landing = (SITE / "index.html").read_text(encoding="utf-8")
+    if '"@type": "Book"' not in landing:
+        problems.append("index.html: no schema.org Book data")
+    for page in pages:
+        if f'href="{page["slug"]}/"' not in landing:
+            problems.append(f"index.html: the contents do not link to {page['slug']}")
+
+    sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+    expected = {SITE_URL} | {urljoin(SITE_URL, f"{p['slug']}/") for p in pages}
+    listed = set(re.findall(r"<loc>([^<]+)</loc>", sitemap))
+    if listed != expected:
+        problems.append(
+            f"sitemap: missing {sorted(expected - listed)}, unexpected {sorted(listed - expected)}"
+        )
+
+    total_notes = sum(p["notes"] for p in pages)
+    if problems:
+        print(f"{len(problems)} problems:")
+        for problem in problems:
+            print(f"  - {problem}")
+        return 1
+    print(f"Site checked: {len(pages) + 1} pages, {total_notes} notes, sitemap complete.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

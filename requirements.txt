@@ -1,0 +1,7 @@
+# Pinned so a rebuild gives the same site. Update together, then rebuild and check.
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+pymdown-extensions==13.1.2
+Markdown==3.11.4
+Jinja2==3.1.6
+Pygments==2.21.0

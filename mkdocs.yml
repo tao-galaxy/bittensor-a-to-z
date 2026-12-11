@@ -1,0 +1,63 @@
+site_name: Bittensor from A to Z
+site_url: https://book.taogalaxy.com/
+site_description: A book for readers who know nothing about Bittensor, and nothing about crypto. Edition 1, December 2026. Published by taogalaxy.
+site_author: taogalaxy
+copyright: >-
+  Bittensor from A to Z · Edition 1, December 2026 · Facts as of 16–18 November 2026 ·
+  Published by <a href="https://taogalaxy.com">taogalaxy</a> ·
+  © 2026 taogalaxy, <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+  Not financial advice
+
+# The menu is built from book/manifest.json by hooks.py.
+hooks:
+  - hooks.py
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  # No Google Fonts: the site makes no request to a third party. The text uses
+  # the reader's system fonts; the diagrams use DejaVu Sans Mono, served from
+  # this site (docs/stylesheets/book.css).
+  font: false
+  icon:
+    logo: material/book-open-page-variant
+  favicon: assets/favicon.png
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+  features:
+    - navigation.footer
+    # The page's sections sit in the left menu, leaving room for diagrams.
+    - toc.integrate
+    - navigation.top
+    - search.highlight
+
+extra:
+  # The PDF in docs/assets/ that the site links to.
+  pdf: Bittensor-A-to-Z-Edition-1.pdf
+  generator: false
+
+extra_css:
+  - stylesheets/book.css
+
+plugins:
+  - search
+
+markdown_extensions:
+  - tables
+  - footnotes
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: false
+  - pymdownx.superfences
+  - pymdownx.magiclink
+
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    not_found: warn
+    anchors: warn
