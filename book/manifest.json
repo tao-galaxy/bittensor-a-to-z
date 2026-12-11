@@ -232,8 +232,8 @@
    "part": "Part V. Inside a subnet",
    "prev": "chapter-18-real-revenue-and-newly-created-tokens",
    "next": "chapter-20-slots",
-   "words": 1045,
-   "notes": 7,
+   "words": 1087,
+   "notes": 8,
    "file": "pages/20-chapter-19-the-life-of-a-subnet.md"
   },
   {
@@ -276,8 +276,8 @@
    "part": "Part VI. From theory to reality",
    "prev": "chapter-22-the-owners-toolbox",
    "next": "chapter-24-a-map-of-todays-subnets",
-   "words": 2339,
-   "notes": 40,
+   "words": 2717,
+   "notes": 43,
    "file": "pages/24-chapter-23-how-bittensor-got-here-rule-changes-and-crises.md"
   },
   {
@@ -309,8 +309,8 @@
    "part": "Part VI. From theory to reality",
    "prev": "chapter-25-what-successful-subnets-have-in-common",
    "next": "chapter-27-designing-an-incentive-mechanism",
-   "words": 1157,
-   "notes": 10,
+   "words": 1224,
+   "notes": 12,
    "file": "pages/27-chapter-26-why-subnets-fail.md"
   },
   {
@@ -375,7 +375,7 @@
    "part": "Appendices",
    "prev": "chapter-31-what-bittensor-still-has-to-prove",
    "next": "appendix-b-key-numbers-with-dates",
-   "words": 1196,
+   "words": 1221,
    "notes": 0,
    "file": "pages/33-appendix-a-glossary.md"
   },
@@ -419,7 +419,7 @@
    "part": "Appendices",
    "prev": "appendix-d-how-to-check-facts-yourself",
    "next": "appendix-f-key-resources-for-newcomers",
-   "words": 458,
+   "words": 468,
    "notes": 0,
    "file": "pages/37-appendix-e-sources.md"
   },
