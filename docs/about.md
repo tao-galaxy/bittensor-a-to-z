@@ -5,7 +5,7 @@ order: 1
 part: null
 prev: null
 next: "chapter-01-why-bittensor-exists"
-words: 670
+words: 666
 notes: 0
 ---
 
@@ -13,7 +13,7 @@ notes: 0
 
 **Not advice.** This book explains a technology and its economy. It is not financial, investment, legal or tax advice. Subnet tokens are volatile and can lose most or all of their value, as several examples in this book show. Do your own research, and never put in money you cannot afford to lose.
 
-**Who published it, and their interest.** taogalaxy builds software for people who invest in Bittensor subnet tokens, including automated trading strategies. This book does not recommend any subnet, token or strategy, and it does not mention taogalaxy's products.
+**Who published it, and their interest.** taogalaxy builds software for people who invest in Bittensor subnet tokens. This book does not recommend any subnet, token or strategy, and it does not mention taogalaxy's products.
 
 **How it was made.** The book was researched and drafted with the help of AI (Claude, by Anthropic), from the chain's public records, its source code, the official documentation and public statements, and checked against the live chain. Every fact carries a numbered note giving its source, so you can check it yourself. Appendix G describes the method.
 
