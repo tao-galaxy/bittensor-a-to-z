@@ -22,7 +22,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "docs" / "assets"
-LANDING = Path("/home/allan/Bureau/taogalaxy-landing-page")
+# The landing page's repository, cloned next to this one.
+LANDING = ROOT.parent / "taogalaxy-landing-page"
 GEIST = LANDING / "node_modules/geist/dist/fonts"
 SANS = GEIST / "geist-sans/Geist-Regular.ttf"
 SANS_SEMIBOLD = GEIST / "geist-sans/Geist-SemiBold.ttf"

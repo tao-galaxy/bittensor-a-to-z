@@ -29,7 +29,7 @@ project, which generates a new package.
 1. In the research project, generate the package:
    `python3 tools/book/split_web.py work/19-book/book.md report/book/web`
 2. Here, import it:
-   `python3 scripts/import_book.py /home/allan/Bureau/subnet-research/report/book/web`
+   `python3 scripts/import_book.py ../subnet-research/report/book/web`
    It refuses a package whose pages, order or notes do not agree with its manifest.
 3. If the PDF has a new name, set `extra.pdf` in `mkdocs.yml` to it. Older PDFs
    stay in `docs/assets/`, so links people already shared keep working.

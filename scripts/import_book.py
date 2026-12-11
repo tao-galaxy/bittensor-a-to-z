@@ -2,7 +2,7 @@
 
 Usage, from the root of this repository:
 
-    python3 scripts/import_book.py /home/allan/Bureau/subnet-research/report/book/web
+    python3 scripts/import_book.py ../subnet-research/report/book/web
 
 The page texts are copied byte for byte. Corrections are made in the research
 project and a new package is generated there; nothing is edited here.
