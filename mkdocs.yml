@@ -1,5 +1,8 @@
 site_name: Bittensor from A to Z
-site_url: https://book.taogalaxy.com/
+# The site's one address: share cards, canonical links, the sitemap and
+# robots.txt all come from it. To move to book.taogalaxy.com, change it here
+# and set the custom domain in the repository's Pages settings.
+site_url: https://tao-galaxy.github.io/bittensor-a-to-z/
 site_description: A book for readers who know nothing about Bittensor, and nothing about crypto. Edition 1, December 2026. Published by taogalaxy.
 site_author: taogalaxy
 copyright: >-

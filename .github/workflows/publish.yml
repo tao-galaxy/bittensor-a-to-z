@@ -1,5 +1,5 @@
 # Builds the site, checks it, and publishes it to GitHub Pages
-# (book.taogalaxy.com) on every push to main. A failed check publishes nothing.
+# (the address in mkdocs.yml) on every push to main. A failed check publishes nothing.
 name: Publish
 
 on:

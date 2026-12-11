@@ -28,7 +28,8 @@ from urllib.parse import unquote, urljoin, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 DOCS = ROOT / "docs"
-SITE_URL = "https://book.taogalaxy.com/"
+# The address in mkdocs.yml, which the share tags and the sitemap must use.
+SITE_URL = re.search(r"^site_url:\s*(\S+)", (ROOT / "mkdocs.yml").read_text(encoding="utf-8"), re.M).group(1)
 MANIFEST = json.loads((ROOT / "book" / "manifest.json").read_text(encoding="utf-8"))
 
 FENCE = re.compile(r"^```.*?^```", re.M | re.S)
@@ -86,7 +87,7 @@ def check_page(slug: str, notes: int, problems: list[str]) -> None:
     items = article.count("<li") - note_items
     if items != want["items"]:
         problems.append(f"{slug}: {items} list items, {want['items']} in the Markdown")
-    links = len(re.findall(r'<a [^>]*href="https?://(?!book\.taogalaxy\.com)', article))
+    links = len(re.findall(rf'<a [^>]*href="(?!{re.escape(SITE_URL)})https?://', article))
     if links < want["urls"]:
         problems.append(f"{slug}: {links} web links, {want['urls']} bare addresses in the Markdown")
 
@@ -145,6 +146,10 @@ def main() -> int:
         problems.append(
             f"sitemap: missing {sorted(expected - listed)}, unexpected {sorted(listed - expected)}"
         )
+
+    robots = SITE / "robots.txt"
+    if not robots.exists() or f"Sitemap: {SITE_URL}sitemap.xml" not in robots.read_text(encoding="utf-8"):
+        problems.append(f"robots.txt: does not name {SITE_URL}sitemap.xml")
 
     total_notes = sum(p["notes"] for p in pages)
     if problems:

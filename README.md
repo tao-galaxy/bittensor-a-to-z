@@ -1,7 +1,7 @@
 # Bittensor from A to Z
 
 The website of the book *Bittensor from A to Z*, published by taogalaxy:
-**https://book.taogalaxy.com**
+**https://tao-galaxy.github.io/bittensor-a-to-z/**
 
 Anyone can read the whole book online, with no sign-up, or download the PDF.
 
@@ -51,8 +51,12 @@ python3 -m venv .venv
 
 ## Hosting
 
-GitHub Pages serves the site from this repository, at `book.taogalaxy.com`
-(a CNAME record in the taogalaxy.com DNS zone points to `tao-galaxy.github.io`).
+GitHub Pages serves the site from this repository, at
+`https://tao-galaxy.github.io/bittensor-a-to-z/`, the address set as `site_url`
+in `mkdocs.yml`. To move it to `book.taogalaxy.com`: add a CNAME record
+`book` → `tao-galaxy.github.io` in the taogalaxy.com DNS zone, set the custom
+domain in the repository's Pages settings, and change `site_url`. GitHub then
+redirects the old addresses to the new one.
 The site sets no cookies, has no analytics and loads nothing from other
 websites. It collects no personal data.
 

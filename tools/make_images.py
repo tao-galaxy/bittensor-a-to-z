@@ -78,7 +78,7 @@ def card():
     subtitle = font(SANS, 30)
     draw.text((left, 428), "A book for readers who know nothing", font=subtitle, fill=GREY)
     draw.text((left, 470), "about Bittensor, and nothing about crypto", font=subtitle, fill=GREY)
-    draw.text((left, 540), "Read it free at book.taogalaxy.com", font=font(SANS, 24), fill=GREY)
+    draw.text((left, 540), "Free to read online, or as a PDF", font=font(SANS, 24), fill=GREY)
 
     cover = Image.open(ASSETS / "cover.png").convert("RGBA")
     height = 486

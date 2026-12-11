@@ -8,6 +8,7 @@
   will learn" line, or its first paragraph when it has none (About, appendices).
 - Tables with long text: each cell is given its column's name, so that on a
   phone book.css can show each row as a card instead of narrow columns.
+- robots.txt, pointing to the sitemap at the site's address (site_url).
 
 The book's words are never changed: only metadata and markup are added.
 """
@@ -149,3 +150,10 @@ def stackable(match):
 
 def on_page_content(content, page, config, files):
     return TABLE.sub(stackable, content)
+
+
+def on_post_build(config):
+    """robots.txt, naming the sitemap at the site's address (site_url)."""
+    robots = f"User-agent: *\nAllow: /\n\nSitemap: {config['site_url']}sitemap.xml\n"
+    (Path(config["site_dir"]) / "robots.txt").write_text(robots, encoding="utf-8")
+
