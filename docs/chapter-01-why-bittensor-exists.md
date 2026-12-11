@@ -5,17 +5,11 @@ order: 2
 part: "Part I. The big idea"
 prev: "about"
 next: "chapter-02-the-idea-in-one-picture"
-words: 1015
+words: 1005
 notes: 0
 ---
 
-**What you will learn:** why Bittensor is interesting, what problem it tries to solve, and the bet it makes to solve it.
-
-### Paid for the work, not for permission
-
-In most of the economy, being paid for work starts with permission: a diploma that says you are competent, an employer who agrees to hire you, or investors who agree to fund you. The checking happens before the work, and many capable people never get past it.
-
-Bittensor turns that order around. Anyone can join one of its competitions by paying a small fee, do the work, and be judged on the result. If the work is good, the network pays for it; the better the work, the larger the pay; and the payment is made by the network's own rules, automatically. In that sense Bittensor is a labour market that asks nobody's permission. This chapter explains why that matters for artificial intelligence in particular, and what makes it hard.
+**What you will learn:** what problem Bittensor tries to solve, the bet it makes to solve it, and why that bet is interesting.
 
 ### Who builds artificial intelligence today
 
@@ -37,6 +31,10 @@ Bittensor's answer has three parts.
 
 None of these parts is new on its own. Competitions with prizes have existed for centuries, and new currency has been created on blockchains since Bitcoin. What Bittensor adds is the combination: participants competing in more than a hundred different tasks at the same time, scored by each other, and paid automatically, every day, without a company deciding the outcome.
 
+### Paid for the work, not for permission
+
+The bet also turns around the usual order of being paid for work. In most of the economy, it starts with permission: a diploma that says you are competent, an employer who agrees to hire you, or investors who agree to fund you. In Bittensor, anyone can join a competition by paying a small fee, do the work and be judged on the result: other participants score it, and the network pays by its own public rules, automatically, more for a higher score. In that sense Bittensor is a labour market that asks nobody's permission. But the pay follows the score, not the work itself, so everything depends on how well the work can be scored.
+
 ### What makes this hard
 
 The bet is easy to state and hard to win. Three problems come back again and again in this book.
@@ -57,9 +55,9 @@ Bittensor sits where four fields meet, which is part of what makes it interestin
 
 ### Summary
 
-- Bittensor reverses the usual order of permission and work: anyone can compete, the work is judged on its results, and the network pays by its own rules.
 - Leading AI is built by a few companies because it needs money, data and talent at scale.
 - Open source shares freely but struggles to pay contributors.
 - Bittensor's bet: turn useful work into open competitions, let participants score each other under public rules, and pay winners with newly created tokens.
+- The bet reverses the usual order of permission and work: anyone can compete for a small fee, other participants score the work, and the network pays by its own rules.
 - The hard parts are measuring the work, stopping cheats, and making the tokens worth something in the end.
 - Bittensor is a marketplace of competitions, not one big AI, and understanding it takes a little economics, computing, AI and finance.
