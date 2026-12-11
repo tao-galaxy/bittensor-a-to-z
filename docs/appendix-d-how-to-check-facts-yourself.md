@@ -1,7 +1,7 @@
 ---
 title: "Appendix D. How to check facts yourself"
 slug: "appendix-d-how-to-check-facts-yourself"
-order: 34
+order: 36
 part: "Appendices"
 prev: "appendix-c-common-misconceptions"
 next: "appendix-e-sources"

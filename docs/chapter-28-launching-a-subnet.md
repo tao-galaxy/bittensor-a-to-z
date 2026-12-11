@@ -1,10 +1,10 @@
 ---
-title: "Chapter 27. Launching a subnet"
-slug: "chapter-27-launching-a-subnet"
-order: 28
-part: "Part VI. Building on Bittensor"
-prev: "chapter-26-designing-an-incentive-mechanism"
-next: "chapter-28-how-experienced-people-judge-a-subnet"
+title: "Chapter 28. Launching a subnet"
+slug: "chapter-28-launching-a-subnet"
+order: 29
+part: "Part VII. Building on Bittensor"
+prev: "chapter-27-designing-an-incentive-mechanism"
+next: "chapter-29-how-experienced-people-judge-a-subnet"
 words: 1010
 notes: 5
 ---
@@ -48,7 +48,7 @@ Three things decide whether a subnet survives its protected period.
 ### The first year
 
 - **Hand over control gradually.** An owner who keeps all the influence makes the subnet look like a company with a token attached. Publishing code, using commit-reveal and attracting independent validators make it more credible.
-- **Make revenue visible.** Name the wallet that buys back tokens, publish a gamma service, report usage. Chapter 24 showed that visible buybacks separate the credible revenue claims from the rest.
+- **Make revenue visible.** Name the wallet that buys back tokens, publish a gamma service, report usage. Chapter 25 showed that visible buybacks separate the credible revenue claims from the rest.
 - **Prepare for the first birthday.** After one year, holders with enough conviction can take ownership (Chapter 19). Owners who lock their own tokens defend against this; 13 owners had set their share to lock automatically in November 2026.[^docs-conviction]
 
 ### WeatherNet's launch, as a timeline

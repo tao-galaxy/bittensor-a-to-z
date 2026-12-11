@@ -2,7 +2,7 @@
 title: "Chapter 21. Yuma Consensus, step by step"
 slug: "chapter-21-yuma-consensus-step-by-step"
 order: 22
-part: "Part V. Subnets in depth"
+part: "Part V. Inside a subnet"
 prev: "chapter-20-slots"
 next: "chapter-22-the-owners-toolbox"
 words: 1072

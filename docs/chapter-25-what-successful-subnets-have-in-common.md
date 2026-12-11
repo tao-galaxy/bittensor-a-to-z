@@ -1,10 +1,10 @@
 ---
-title: "Chapter 24. What successful subnets have in common"
-slug: "chapter-24-what-successful-subnets-have-in-common"
-order: 25
-part: "Part V. Subnets in depth"
-prev: "chapter-23-a-map-of-todays-subnets"
-next: "chapter-25-why-subnets-fail"
+title: "Chapter 25. What successful subnets have in common"
+slug: "chapter-25-what-successful-subnets-have-in-common"
+order: 26
+part: "Part VI. From theory to reality"
+prev: "chapter-24-a-map-of-todays-subnets"
+next: "chapter-26-why-subnets-fail"
 words: 1065
 notes: 4
 ---
@@ -47,7 +47,7 @@ Self-reported revenue is not audited.[^taopill] Even so, the pattern is consiste
 
 **3. A company in front.** Every revenue figure in the table is a company's: the subnet is its supply chain, and the company provides the website, the billing and the customer support. Customers rarely touch Bittensor.
 
-**4. Something a central provider cannot easily promise.** Several winners sell privacy or proof, not only a lower price: sealed computers (Targon), private routing (SayGM), proof of which model answered (Engy). A pure commodity with no such edge struggled (Chapter 25).
+**4. Something a central provider cannot easily promise.** Several winners sell privacy or proof, not only a lower price: sealed computers (Targon), private routing (SayGM), proof of which model answered (Engy). A pure commodity with no such edge struggled (Chapter 26).
 
 **5. Revenue that reaches the token visibly.** Lium and Targon buy back their tokens from identifiable accounts, and the purchases can be read on the chain. For Engy and Almanac, burns of the same value were found; whether those tokens were bought in the period was not checked. Stakers can see the outside money arriving.
 
@@ -64,7 +64,7 @@ For most subnets in the table, the network's new TAO was worth far more than rep
 
 ### The intelligence subnets
 
-Subnets that produce trained models, forecasts or research agents, the work closest to Bittensor's original promise, had no verified customer revenue in November 2026. Some still held large token values on expectations about their results: Affine, Const's own subnet, was valued at about 185,000 TAO.[^ts-pools] Their tokens rest on expectations, and Chapter 25 shows what happens when expectations change.
+Subnets that produce trained models, forecasts or research agents, the work closest to Bittensor's original promise, had no verified customer revenue in November 2026. Some still held large token values on expectations about their results: Affine, Const's own subnet, was valued at about 185,000 TAO.[^ts-pools] Their tokens rest on expectations, and Chapter 26 shows what happens when expectations change.
 
 ### WeatherNet
 

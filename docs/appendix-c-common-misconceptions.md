@@ -1,7 +1,7 @@
 ---
 title: "Appendix C. Common misconceptions"
 slug: "appendix-c-common-misconceptions"
-order: 33
+order: 35
 part: "Appendices"
 prev: "appendix-b-key-numbers-with-dates"
 next: "appendix-d-how-to-check-facts-yourself"
@@ -33,10 +33,10 @@ notes: 0
 | A subnet has 256 miners. | Slots vary, validators use slots, one person can hold many. | 20 |
 | Yuma Consensus finds the truth. | It finds what the stake majority agrees on. | 21 |
 | The chain checks that miners do good work. | Validators' software does; the chain checks only weights. | 22 |
-| Subnets are mostly about AI research. | Most new TAO goes to computing power and AI answers. | 23 |
-| The best subnets have the cleverest mechanisms. | The ones with revenue sell simple things customers already buy. | 24 |
-| Subnets fail because of bad mechanisms. | More often: no buyers, one-team dependence, no edge. | 25 |
-| A hidden test set protects a subnet. | Only for a while; fresh tasks protect better. | 26 |
-| Registering a subnet is the expensive part. | It is the easy part; keeping it is the hard part. | 27 |
-| If Const praises a subnet, it will succeed. | Praise signals attention, not revenue. | 28 |
-| Announced changes will happen as announced. | Check the live rules and the date of each announcement. | 29 |
+| Subnets are mostly about AI research. | Most new TAO goes to computing power and AI answers. | 24 |
+| The best subnets have the cleverest mechanisms. | The ones with revenue sell simple things customers already buy. | 25 |
+| Subnets fail because of bad mechanisms. | More often: no buyers, one-team dependence, no edge. | 26 |
+| A hidden test set protects a subnet. | Only for a while; fresh tasks protect better. | 27 |
+| Registering a subnet is the expensive part. | It is the easy part; keeping it is the hard part. | 28 |
+| If Const praises a subnet, it will succeed. | Praise signals attention, not revenue. | 29 |
+| Announced changes will happen as announced. | Check the live rules and the date of each announcement. | 30 |

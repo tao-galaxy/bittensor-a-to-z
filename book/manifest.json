@@ -6,12 +6,14 @@
  "licence": "CC BY 4.0",
  "subtitle": "A book for readers who know nothing about Bittensor, and nothing about crypto",
  "part_intros": {
-  "Part I. The big idea": "Part I has three chapters. The first explains the problem Bittensor was built to solve. The second gives the whole idea in one picture. The third follows one imaginary competition through a single day. By the end of Part I you will know what Bittensor is, what happens inside it, and why people take part, without any technical vocabulary beyond five words: *token*, *subnet*, *miner*, *validator* and *owner*.",
-  "Part II. The crypto you need": "Part II has a single chapter. It explains the few blockchain ideas the rest of the book relies on: what a blockchain is, who writes it, what a token and a wallet are, and why Bittensor gives every participant two different keys. Readers who already know how blockchains and wallets work can skip to the section \"Two keys: why Bittensor splits your identity in two\", which is specific to Bittensor.",
+  "Part I. The big idea": "Part I has three chapters. The first explains why Bittensor is interesting, as a way to be paid for work without asking anyone's permission, and the problem in artificial intelligence it was built to solve. The second gives the whole idea in one picture. The third follows one imaginary competition through a single day. By the end of Part I you will know what Bittensor is, what happens inside it, and why people take part, without any technical vocabulary beyond five words: *subnet*, *miner*, *validator*, *owner* and *token*.",
+  "Part II. The crypto you need": "Part I ended on a question: how can a network pay strangers all over the world, automatically, under rules that anyone can check? Bittensor's answer is a currency kept on a blockchain. Part II has a single chapter. It explains the few blockchain ideas the rest of the book relies on: what a blockchain is, who writes it, what a token and a wallet are, and why Bittensor gives every participant two different keys. Readers who already know how blockchains and wallets work can skip to the section \"Two keys: why Bittensor splits your identity in two\", which is specific to Bittensor.",
   "Part III. The participants": "Every economy is made of people who want different things. Part III introduces the seven groups that make up Bittensor's economy, one chapter each: the miners who do the work, the validators who judge it, the stakers who back the validators, the owners who create subnets, the root stakers who invest across all subnets at once, the customers who pay for what subnets produce, and the people who set the rules of the whole system.\n\nEach chapter explains what the group does, what it wants, what it risks, and what it can and cannot do. How exactly each group is paid is the subject of Part IV; here the aim is to know who is who.",
   "Part IV. The money": "Part III introduced the people. Part IV follows the money between them. It answers five questions, one or two chapters each: where TAO comes from (Chapter 12); how each subnet's token is priced (Chapter 13); how the network decides each subnet's share of new TAO, and what that TAO does when it arrives (Chapter 14); how a subnet splits its own new tokens (Chapter 15); and what staking earns (Chapter 16). Chapter 17 puts it all together for WeatherNet, in numbers, and Chapter 18 compares the newly created tokens with the money real customers pay.\n\nThis is the part where the numbers matter most and change most often. Every figure is dated, and most come from mid-November 2026.",
-  "Part V. Subnets in depth": "Parts III and IV described the people and the money. Part V looks at subnets themselves: how a subnet is born, lives and dies (Chapter 19); how its slots work (Chapter 20); how the network turns validators' scores into pay, step by step (Chapter 21); the tools an owner has (Chapter 22); what today's 128 subnets actually do (Chapter 23); what the successful ones have in common (Chapter 24); and why most of the others struggle (Chapter 25).",
-  "Part VI. Building on Bittensor": "The first five parts explained how Bittensor works. Part VI is for readers who want to build on it: how to design the rules of a competition (Chapter 26), how to launch a subnet (Chapter 27), how experienced people judge a subnet, including Bittensor's co-founder (Chapter 28), and where the network seems to be heading (Chapter 29)."
+  "Part V. Inside a subnet": "Parts III and IV described the people and the money. Part V opens up a single competition: how a subnet is born, lives and dies (Chapter 19); how its slots work (Chapter 20); how the network turns validators' scores into pay, step by step (Chapter 21); and the tools an owner has (Chapter 22).",
+  "Part VI. From theory to reality": "Parts IV and V explained how Bittensor is meant to work: how the money is created and shared, and how a subnet turns scores into pay. Part VI asks how it has worked in practice, which is what anyone deciding whether to take part, or to build a subnet in Part VII, needs to know first. It looks back at how Bittensor's rules changed and the crises along the way (Chapter 23), maps what today's 128 subnets actually do (Chapter 24), and asks what the successful ones have in common (Chapter 25) and why most of the others struggle (Chapter 26).",
+  "Part VII. Building on Bittensor": "Part VII is for readers who want to build on Bittensor: how to design the rules of a competition (Chapter 27), how to launch a subnet (Chapter 28), and how experienced people judge a subnet, including Bittensor's co-founder (Chapter 29).",
+  "Conclusion": "The conclusion looks forward and back: at what has been announced and the trends to watch (Chapter 30), and at how far Bittensor's bet had got by November 2026, measured against the three problems set out in Chapter 1 (Chapter 31)."
  },
  "pages": [
   {
@@ -21,7 +23,7 @@
    "part": null,
    "prev": null,
    "next": "chapter-01-why-bittensor-exists",
-   "words": 587,
+   "words": 670,
    "notes": 0,
    "file": "pages/01-about.md"
   },
@@ -32,7 +34,7 @@
    "part": "Part I. The big idea",
    "prev": "about",
    "next": "chapter-02-the-idea-in-one-picture",
-   "words": 701,
+   "words": 1015,
    "notes": 0,
    "file": "pages/02-chapter-01-why-bittensor-exists.md"
   },
@@ -43,7 +45,7 @@
    "part": "Part I. The big idea",
    "prev": "chapter-01-why-bittensor-exists",
    "next": "chapter-03-a-day-in-the-life-of-one-subnet",
-   "words": 1002,
+   "words": 1364,
    "notes": 3,
    "file": "pages/03-chapter-02-the-idea-in-one-picture.md"
   },
@@ -54,7 +56,7 @@
    "part": "Part I. The big idea",
    "prev": "chapter-02-the-idea-in-one-picture",
    "next": "chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes",
-   "words": 1506,
+   "words": 1542,
    "notes": 4,
    "file": "pages/04-chapter-03-a-day-in-the-life-of-one-subnet.md"
   },
@@ -142,8 +144,8 @@
    "part": "Part III. The participants",
    "prev": "chapter-10-customers",
    "next": "chapter-12-where-tao-comes-from",
-   "words": 2782,
-   "notes": 44,
+   "words": 751,
+   "notes": 8,
    "file": "pages/12-chapter-11-who-sets-the-rules.md"
   },
   {
@@ -219,7 +221,7 @@
    "part": "Part IV. The money",
    "prev": "chapter-17-following-the-money-weathernet-in-numbers",
    "next": "chapter-19-the-life-of-a-subnet",
-   "words": 1365,
+   "words": 1359,
    "notes": 7,
    "file": "pages/19-chapter-18-real-revenue-and-newly-created-tokens.md"
   },
@@ -227,7 +229,7 @@
    "title": "Chapter 19. The life of a subnet",
    "slug": "chapter-19-the-life-of-a-subnet",
    "order": 20,
-   "part": "Part V. Subnets in depth",
+   "part": "Part V. Inside a subnet",
    "prev": "chapter-18-real-revenue-and-newly-created-tokens",
    "next": "chapter-20-slots",
    "words": 1045,
@@ -238,7 +240,7 @@
    "title": "Chapter 20. Slots",
    "slug": "chapter-20-slots",
    "order": 21,
-   "part": "Part V. Subnets in depth",
+   "part": "Part V. Inside a subnet",
    "prev": "chapter-19-the-life-of-a-subnet",
    "next": "chapter-21-yuma-consensus-step-by-step",
    "words": 868,
@@ -249,7 +251,7 @@
    "title": "Chapter 21. Yuma Consensus, step by step",
    "slug": "chapter-21-yuma-consensus-step-by-step",
    "order": 22,
-   "part": "Part V. Subnets in depth",
+   "part": "Part V. Inside a subnet",
    "prev": "chapter-20-slots",
    "next": "chapter-22-the-owners-toolbox",
    "words": 1072,
@@ -260,166 +262,188 @@
    "title": "Chapter 22. The owner's toolbox",
    "slug": "chapter-22-the-owners-toolbox",
    "order": 23,
-   "part": "Part V. Subnets in depth",
+   "part": "Part V. Inside a subnet",
    "prev": "chapter-21-yuma-consensus-step-by-step",
-   "next": "chapter-23-a-map-of-todays-subnets",
-   "words": 1189,
+   "next": "chapter-23-how-bittensor-got-here-rule-changes-and-crises",
+   "words": 1243,
    "notes": 6,
    "file": "pages/23-chapter-22-the-owners-toolbox.md"
   },
   {
-   "title": "Chapter 23. A map of today's subnets",
-   "slug": "chapter-23-a-map-of-todays-subnets",
+   "title": "Chapter 23. How Bittensor got here: rule changes and crises",
+   "slug": "chapter-23-how-bittensor-got-here-rule-changes-and-crises",
    "order": 24,
-   "part": "Part V. Subnets in depth",
+   "part": "Part VI. From theory to reality",
    "prev": "chapter-22-the-owners-toolbox",
-   "next": "chapter-24-what-successful-subnets-have-in-common",
+   "next": "chapter-24-a-map-of-todays-subnets",
+   "words": 2339,
+   "notes": 40,
+   "file": "pages/24-chapter-23-how-bittensor-got-here-rule-changes-and-crises.md"
+  },
+  {
+   "title": "Chapter 24. A map of today's subnets",
+   "slug": "chapter-24-a-map-of-todays-subnets",
+   "order": 25,
+   "part": "Part VI. From theory to reality",
+   "prev": "chapter-23-how-bittensor-got-here-rule-changes-and-crises",
+   "next": "chapter-25-what-successful-subnets-have-in-common",
    "words": 1018,
    "notes": 2,
-   "file": "pages/24-chapter-23-a-map-of-todays-subnets.md"
+   "file": "pages/25-chapter-24-a-map-of-todays-subnets.md"
   },
   {
-   "title": "Chapter 24. What successful subnets have in common",
-   "slug": "chapter-24-what-successful-subnets-have-in-common",
-   "order": 25,
-   "part": "Part V. Subnets in depth",
-   "prev": "chapter-23-a-map-of-todays-subnets",
-   "next": "chapter-25-why-subnets-fail",
+   "title": "Chapter 25. What successful subnets have in common",
+   "slug": "chapter-25-what-successful-subnets-have-in-common",
+   "order": 26,
+   "part": "Part VI. From theory to reality",
+   "prev": "chapter-24-a-map-of-todays-subnets",
+   "next": "chapter-26-why-subnets-fail",
    "words": 1065,
    "notes": 4,
-   "file": "pages/25-chapter-24-what-successful-subnets-have-in-common.md"
+   "file": "pages/26-chapter-25-what-successful-subnets-have-in-common.md"
   },
   {
-   "title": "Chapter 25. Why subnets fail",
-   "slug": "chapter-25-why-subnets-fail",
-   "order": 26,
-   "part": "Part V. Subnets in depth",
-   "prev": "chapter-24-what-successful-subnets-have-in-common",
-   "next": "chapter-26-designing-an-incentive-mechanism",
-   "words": 1155,
-   "notes": 10,
-   "file": "pages/26-chapter-25-why-subnets-fail.md"
-  },
-  {
-   "title": "Chapter 26. Designing an incentive mechanism",
-   "slug": "chapter-26-designing-an-incentive-mechanism",
+   "title": "Chapter 26. Why subnets fail",
+   "slug": "chapter-26-why-subnets-fail",
    "order": 27,
-   "part": "Part VI. Building on Bittensor",
-   "prev": "chapter-25-why-subnets-fail",
-   "next": "chapter-27-launching-a-subnet",
+   "part": "Part VI. From theory to reality",
+   "prev": "chapter-25-what-successful-subnets-have-in-common",
+   "next": "chapter-27-designing-an-incentive-mechanism",
+   "words": 1157,
+   "notes": 10,
+   "file": "pages/27-chapter-26-why-subnets-fail.md"
+  },
+  {
+   "title": "Chapter 27. Designing an incentive mechanism",
+   "slug": "chapter-27-designing-an-incentive-mechanism",
+   "order": 28,
+   "part": "Part VII. Building on Bittensor",
+   "prev": "chapter-26-why-subnets-fail",
+   "next": "chapter-28-launching-a-subnet",
    "words": 1649,
    "notes": 5,
-   "file": "pages/27-chapter-26-designing-an-incentive-mechanism.md"
+   "file": "pages/28-chapter-27-designing-an-incentive-mechanism.md"
   },
   {
-   "title": "Chapter 27. Launching a subnet",
-   "slug": "chapter-27-launching-a-subnet",
-   "order": 28,
-   "part": "Part VI. Building on Bittensor",
-   "prev": "chapter-26-designing-an-incentive-mechanism",
-   "next": "chapter-28-how-experienced-people-judge-a-subnet",
+   "title": "Chapter 28. Launching a subnet",
+   "slug": "chapter-28-launching-a-subnet",
+   "order": 29,
+   "part": "Part VII. Building on Bittensor",
+   "prev": "chapter-27-designing-an-incentive-mechanism",
+   "next": "chapter-29-how-experienced-people-judge-a-subnet",
    "words": 1010,
    "notes": 5,
-   "file": "pages/28-chapter-27-launching-a-subnet.md"
+   "file": "pages/29-chapter-28-launching-a-subnet.md"
   },
   {
-   "title": "Chapter 28. How experienced people judge a subnet",
-   "slug": "chapter-28-how-experienced-people-judge-a-subnet",
-   "order": 29,
-   "part": "Part VI. Building on Bittensor",
-   "prev": "chapter-27-launching-a-subnet",
-   "next": "chapter-29-where-bittensor-is-heading",
-   "words": 1173,
-   "notes": 16,
-   "file": "pages/29-chapter-28-how-experienced-people-judge-a-subnet.md"
-  },
-  {
-   "title": "Chapter 29. Where Bittensor is heading",
-   "slug": "chapter-29-where-bittensor-is-heading",
+   "title": "Chapter 29. How experienced people judge a subnet",
+   "slug": "chapter-29-how-experienced-people-judge-a-subnet",
    "order": 30,
-   "part": "Part VI. Building on Bittensor",
-   "prev": "chapter-28-how-experienced-people-judge-a-subnet",
-   "next": "appendix-a-glossary",
-   "words": 861,
+   "part": "Part VII. Building on Bittensor",
+   "prev": "chapter-28-launching-a-subnet",
+   "next": "chapter-30-where-bittensor-is-heading",
+   "words": 1207,
+   "notes": 16,
+   "file": "pages/30-chapter-29-how-experienced-people-judge-a-subnet.md"
+  },
+  {
+   "title": "Chapter 30. Where Bittensor is heading",
+   "slug": "chapter-30-where-bittensor-is-heading",
+   "order": 31,
+   "part": "Conclusion",
+   "prev": "chapter-29-how-experienced-people-judge-a-subnet",
+   "next": "chapter-31-what-bittensor-still-has-to-prove",
+   "words": 827,
    "notes": 9,
-   "file": "pages/30-chapter-29-where-bittensor-is-heading.md"
+   "file": "pages/31-chapter-30-where-bittensor-is-heading.md"
+  },
+  {
+   "title": "Chapter 31. What Bittensor still has to prove",
+   "slug": "chapter-31-what-bittensor-still-has-to-prove",
+   "order": 32,
+   "part": "Conclusion",
+   "prev": "chapter-30-where-bittensor-is-heading",
+   "next": "appendix-a-glossary",
+   "words": 1155,
+   "notes": 11,
+   "file": "pages/32-chapter-31-what-bittensor-still-has-to-prove.md"
   },
   {
    "title": "Appendix A. Glossary",
    "slug": "appendix-a-glossary",
-   "order": 31,
+   "order": 33,
    "part": "Appendices",
-   "prev": "chapter-29-where-bittensor-is-heading",
+   "prev": "chapter-31-what-bittensor-still-has-to-prove",
    "next": "appendix-b-key-numbers-with-dates",
-   "words": 1195,
+   "words": 1196,
    "notes": 0,
-   "file": "pages/31-appendix-a-glossary.md"
+   "file": "pages/33-appendix-a-glossary.md"
   },
   {
    "title": "Appendix B. Key numbers, with dates",
    "slug": "appendix-b-key-numbers-with-dates",
-   "order": 32,
+   "order": 34,
    "part": "Appendices",
    "prev": "appendix-a-glossary",
    "next": "appendix-c-common-misconceptions",
    "words": 565,
    "notes": 0,
-   "file": "pages/32-appendix-b-key-numbers-with-dates.md"
+   "file": "pages/34-appendix-b-key-numbers-with-dates.md"
   },
   {
    "title": "Appendix C. Common misconceptions",
    "slug": "appendix-c-common-misconceptions",
-   "order": 33,
+   "order": 35,
    "part": "Appendices",
    "prev": "appendix-b-key-numbers-with-dates",
    "next": "appendix-d-how-to-check-facts-yourself",
    "words": 602,
    "notes": 0,
-   "file": "pages/33-appendix-c-common-misconceptions.md"
+   "file": "pages/35-appendix-c-common-misconceptions.md"
   },
   {
    "title": "Appendix D. How to check facts yourself",
    "slug": "appendix-d-how-to-check-facts-yourself",
-   "order": 34,
+   "order": 36,
    "part": "Appendices",
    "prev": "appendix-c-common-misconceptions",
    "next": "appendix-e-sources",
    "words": 333,
    "notes": 0,
-   "file": "pages/34-appendix-d-how-to-check-facts-yourself.md"
+   "file": "pages/36-appendix-d-how-to-check-facts-yourself.md"
   },
   {
    "title": "Appendix E. Sources",
    "slug": "appendix-e-sources",
-   "order": 35,
+   "order": 37,
    "part": "Appendices",
    "prev": "appendix-d-how-to-check-facts-yourself",
    "next": "appendix-f-key-resources-for-newcomers",
    "words": 458,
    "notes": 0,
-   "file": "pages/35-appendix-e-sources.md"
+   "file": "pages/37-appendix-e-sources.md"
   },
   {
    "title": "Appendix F. Key resources for newcomers",
    "slug": "appendix-f-key-resources-for-newcomers",
-   "order": 36,
+   "order": 38,
    "part": "Appendices",
    "prev": "appendix-e-sources",
    "next": "appendix-g-how-this-book-was-made",
    "words": 826,
    "notes": 0,
-   "file": "pages/36-appendix-f-key-resources-for-newcomers.md"
+   "file": "pages/38-appendix-f-key-resources-for-newcomers.md"
   },
   {
    "title": "Appendix G. How this book was made",
    "slug": "appendix-g-how-this-book-was-made",
-   "order": 37,
+   "order": 39,
    "part": "Appendices",
    "prev": "appendix-f-key-resources-for-newcomers",
    "next": null,
-   "words": 598,
+   "words": 668,
    "notes": 0,
-   "file": "pages/37-appendix-g-how-this-book-was-made.md"
+   "file": "pages/39-appendix-g-how-this-book-was-made.md"
   }
  ]
 }

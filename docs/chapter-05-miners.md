@@ -35,7 +35,7 @@ In WeatherNet, a newcomer, Diego, registers with a new forecasting model. For hi
 
 A miner's decision is economic. They compare what they expect to earn, which depends on their score and on the value of the subnet's token, with what the work costs them: hardware, electricity, cloud fees, AI model costs, and their own time. Part IV explains why the token's value matters as much as the score.
 
-This creates healthy pressure: a miner who improves earns more, and a miner who stops improving is eventually pushed out. It also creates temptations. A miner who can earn the same score without doing the work, by copying another miner's answers, by registering many slots with the same answer, or by exploiting a flaw in the scoring, will be tempted to. Much of subnet design (Part VI) is about making the honest path the most profitable one.
+This creates healthy pressure: a miner who improves earns more, and a miner who stops improving is eventually pushed out. It also creates temptations. A miner who can earn the same score without doing the work, by copying another miner's answers, by registering many slots with the same answer, or by exploiting a flaw in the scoring, will be tempted to. Much of subnet design (Part VII) is about making the honest path the most profitable one.
 
 ### In practice
 

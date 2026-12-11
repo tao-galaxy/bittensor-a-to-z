@@ -1,11 +1,11 @@
 ---
 title: "Appendix G. How this book was made"
 slug: "appendix-g-how-this-book-was-made"
-order: 37
+order: 39
 part: "Appendices"
 prev: "appendix-f-key-resources-for-newcomers"
 next: null
-words: 598
+words: 668
 notes: 0
 ---
 
@@ -19,8 +19,8 @@ This book was written by AI agents working under the direction of the taogalaxy 
 
 **The sources.** Chain data was read through Taostats, including the chain's raw storage where a figure mattered. Rules were read in Bittensor's source code and documentation. Quotes from Const were checked against an archive of his posts on X.
 
-**The human review.** The taogalaxy team chose the subject, the readers and the order of the parts, read each part as it was drafted, and sent it back with corrections and requests. That back and forth changed the book: a subnet's description was corrected, a source note was added to every fact, root's 2026 redesign was explained, and the history of rule changes, the account of conflicts and crises (Chapter 11) and the list of resources for newcomers (Appendix F) were added at the team's request.
+**The human review.** The taogalaxy team chose the subject, the readers and the order of the parts, read each part as it was drafted, and sent it back with corrections and requests. That back and forth changed the book: a subnet's description was corrected, a source note was added to every fact, root's 2026 redesign was explained, and the history of rule changes, the account of conflicts and crises (Chapter 23) and the list of resources for newcomers (Appendix F) were added at the team's request. Late in the process the team also asked for the book to be reorganised, so that it opens with why Bittensor is interesting and closes by weighing what it still has to prove (Chapter 31).
 
-**The final checks.** Before publication, four more agents reviewed a frozen copy of the book. One was given no background at all and restated what it understood from sample chapters, to find terms used before they were explained. One read every passage about named people and projects for fairness. Two fact-checkers re-checked each chapter against the chain, the code and the reference document, and recomputed every worked example. Together they found 12 errors, 20 misleading statements and 18 smaller issues. All but one rounding point were corrected, and the corrections were reviewed by the taogalaxy team.
+**The final checks.** Before publication, four more agents reviewed a frozen copy of the book. One was given no background at all and restated what it understood from sample chapters, to find terms used before they were explained. One read every passage about named people and projects for fairness. Two fact-checkers re-checked each chapter against the chain, the code and the reference document, and recomputed every worked example. Together they found 12 errors, 20 misleading statements and 18 smaller issues. All but one rounding point were corrected, and the corrections were reviewed by the taogalaxy team. After the reorganisation, another agent with no background read the new and moved sections; its points led to plainer wording on how participants are paid (Chapter 2) and more carefully supported verdicts in Chapter 31.
 
 **The limits.** AI models can be wrong with confidence, and AI reviewers can share the blind spots of the AI that wrote the text. The studies are not published. This is why every fact carries a note and a date, and why Appendix D shows how to check them yourself. If you find an error, write to allan@taogalaxy.com.

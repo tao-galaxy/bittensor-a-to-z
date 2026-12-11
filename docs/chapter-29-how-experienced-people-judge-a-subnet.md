@@ -1,17 +1,17 @@
 ---
-title: "Chapter 28. How experienced people judge a subnet"
-slug: "chapter-28-how-experienced-people-judge-a-subnet"
-order: 29
-part: "Part VI. Building on Bittensor"
-prev: "chapter-27-launching-a-subnet"
-next: "chapter-29-where-bittensor-is-heading"
-words: 1173
+title: "Chapter 29. How experienced people judge a subnet"
+slug: "chapter-29-how-experienced-people-judge-a-subnet"
+order: 30
+part: "Part VII. Building on Bittensor"
+prev: "chapter-28-launching-a-subnet"
+next: "chapter-30-where-bittensor-is-heading"
+words: 1207
 notes: 16
 ---
 
 **What you will learn:** the questions that Bittensor's co-founder and experienced stakers ask of a subnet, and a checklist that combines them.
 
-This chapter is a reading of public statements, mostly Const's talks, posts and published templates up to 16 November 2026, and of the evidence in Chapters 23 to 25. It is our interpretation, not an official standard, and Const's views have changed over time.
+This chapter is a reading of public statements, mostly Const's talks, posts and published templates up to 16 November 2026, and of the evidence in Chapters 24 to 26. It is our interpretation, not an official standard, and Const's views have changed over time.
 
 ### Const's six questions
 
@@ -25,7 +25,7 @@ A **digital commodity** here means a standard, interchangeable unit of digital w
 
 From his talks and posts, five positions come up repeatedly:
 
-1. **Measure one thing, precisely.** "What am I actually measuring?" in one sentence (Chapter 26).
+1. **Measure one thing, precisely.** "What am I actually measuring?" in one sentence (Chapter 27).
 2. **Fresh tasks, not fixed tests.** "Each needs to be synthetically generated in real time or the miners overfit" (2026).[^x-20260723] To **overfit** is to become good at the test without becoming good at the task.
 3. **The test should match the real use.** Best of all is scoring on real use itself; he praised Ridges in 2025 because "the subnet improves against direct real world usage, not benchmarks."[^x-20251123]
 4. **Exploitation is the raw material.** "Miners are a pure chaos swarm trying to evade the incentive structure ... They will exploit all angles and all niches until they are contained."[^x-20250409] The owner's job is to contain attackers, since nobody can be banned on a permissionless network.
@@ -56,22 +56,22 @@ His statements on revenue have moved quickly. In December 2025 he wrote that no 
 
 ### What experienced stakers look at
 
-Stakers who have watched many subnets rise and fall tend to look beyond the mechanism, at the measures of Chapter 24: revenue, kept apart from buybacks visible on the chain; the token's trend; real usage; and how dependent the subnet is on one person.
+Stakers who have watched many subnets rise and fall tend to look beyond the mechanism, at the measures of Chapter 25: revenue, kept apart from buybacks visible on the chain; the token's trend; real usage; and how dependent the subnet is on one person.
 
 ### A combined checklist
 
 | Question | Why it matters | Where in this book |
 |---|---|---|
-| Can the owner say what is measured in one sentence? | Vague measures get gamed | Chapter 26 |
-| Could a miner have seen the task before? | Fixed tests get memorised | Chapter 26 |
-| Does the test have the shape of the real use? | Otherwise the output is unusable | Chapter 26 |
-| What is the cheapest way to cheat, and what stops it? | Miners will find it | Chapters 22, 26 |
-| Does a copy only tie? | Otherwise copying beats innovating | Chapter 26 |
+| Can the owner say what is measured in one sentence? | Vague measures get gamed | Chapter 27 |
+| Could a miner have seen the task before? | Fixed tests get memorised | Chapter 27 |
+| Does the test have the shape of the real use? | Otherwise the output is unusable | Chapter 27 |
+| What is the cheapest way to cheat, and what stops it? | Miners will find it | Chapters 22, 27 |
+| Does a copy only tie? | Otherwise copying beats innovating | Chapter 27 |
 | Who pays, from outside Bittensor? | New tokens alone cannot hold the price | Chapters 17, 18 |
-| How does that money reach the token, visibly? | Stakers need to see it | Chapters 18, 24 |
-| Does the unit have a price outside Bittensor? | Buyers can compare; the subnet can price | Chapter 24 |
+| How does that money reach the token, visibly? | Stakers need to see it | Chapters 18, 25 |
+| Does the unit have a price outside Bittensor? | Buyers can compare; the subnet can price | Chapter 25 |
 | Who controls scoring today, and how will that change? | On day one the owner does | Chapters 19, 22 |
-| What happens if the founding team leaves? | A subnet that depends on one team can lose much of its value if that team leaves | Chapter 25 |
+| What happens if the founding team leaves? | A subnet that depends on one team can lose much of its value if that team leaves | Chapter 26 |
 
 ### WeatherNet
 
@@ -79,7 +79,7 @@ Run through Const's six questions, WeatherNet passes most of them: a digital com
 
 ### In practice
 
-Const's own subnet illustrates the difference between these lenses. Affine scored well on his: anonymous miners, an open method, a public measure. On the stakers' lens of Chapter 24, no outside customer could be found, and its token price fell by about a third over the six months to November 2026.[^success]
+Const's own subnet illustrates the difference between these lenses. Affine scored well on his: anonymous miners, an open method, a public measure. On the stakers' lens of Chapter 25, no outside customer could be found, and its token price fell by about a third over the six months to November 2026.[^success]
 
 ### A misconception to avoid
 
@@ -92,6 +92,10 @@ Const's own subnet illustrates the difference between these lenses. Affine score
 - On money: value must reach holders (dividend, buyback, gamma), buyers should come from outside, and commodity margins are thin.
 - Experienced stakers add revenue, visible buybacks, real usage and dependence on one team.
 - Use the combined checklist, and date every quote.
+
+### What comes next
+
+Part VII closes the practical part of the book. The conclusion steps back: what has been announced for Bittensor's future, and how far its bet had got by November 2026.
 
 [^x-20260109]: Const on X, 9 January 2026. https://x.com/const_reborn/status/2009598183920583002
 

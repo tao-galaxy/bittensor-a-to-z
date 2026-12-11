@@ -5,7 +5,7 @@ order: 4
 part: "Part I. The big idea"
 prev: "chapter-02-the-idea-in-one-picture"
 next: "chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes"
-words: 1506
+words: 1542
 notes: 4
 ---
 
@@ -106,7 +106,7 @@ Finally, Clara wants WeatherNet to earn real money, not only tokens. She signs u
 
 A real subnet does something close to WeatherNet. **Zeus (subnet 18)** pays miners to forecast weather variables hours ahead, and its validators score the forecasts against the weather data that follows.[^census] It shows that WeatherNet is not far-fetched: weather forecasting is a natural fit, because the truth arrives on its own and can be measured exactly.
 
-Most real subnets do something quite different. In November 2026 the subnet receiving the largest share of new TAO, 16.4%, was **Lium (subnet 51)**, whose miners rent out computers with graphics cards (GPUs) to people who need computing power.[^ts-subnets] Its validators check that the machines exist and perform as claimed. Renting computers is far from "AI research", but it is easy to measure and people already pay for it, which, as Part V shows, is exactly why it works.
+Most real subnets do something quite different. In November 2026 the subnet receiving the largest share of new TAO, 16.4%, was **Lium (subnet 51)**, whose miners rent out computers with graphics cards (GPUs) to people who need computing power.[^ts-subnets] Its validators check that the machines exist and perform as claimed. Renting computers is far from "AI research", but it is easy to measure and people already pay for it, which, as Part VI shows, is exactly why it works.
 
 ### A misconception to avoid
 
@@ -122,7 +122,7 @@ Most real subnets do something quite different. In November 2026 the subnet rece
 
 ### What comes next
 
-Part I has shown what Bittensor does without explaining how it keeps track of who owns what, or why anyone should trust the scores and payments. That requires a few ideas from the world of blockchains: what a blockchain is, what a wallet and a key are, and why Bittensor gives each participant two different keys. Part II covers exactly those ideas, and nothing more, before Part III introduces each participant in depth.
+Part I has shown what Bittensor does without explaining how it keeps track of who owns what, or how it can pay strangers all over the world, automatically, under rules that anyone can check. Ordinary money is not built for this: opening a bank account and sending money abroad both go through institutions that can refuse or delay them. A currency kept on a blockchain is built for it. Part II covers exactly the blockchain ideas this requires (what a blockchain is, what a wallet and a key are, and why Bittensor gives each participant two different keys), and nothing more, before Part III introduces each participant in depth.
 
 [^code-coinbase]: Subtensor (Bittensor's chain software), version 490, emission code: `coinbase/run_coinbase.rs`, `coinbase/subnet_emissions.rs`, `coinbase/block_emission.rs`. https://github.com/RaoFoundation/subtensor/tree/v490
 

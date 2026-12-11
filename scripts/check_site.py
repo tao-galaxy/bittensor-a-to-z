@@ -5,12 +5,13 @@ Run after `mkdocs build`, from the root of this repository:
     python3 scripts/check_site.py
 
 It fails (exit code 1) and lists every problem if any of these is wrong:
-  - each of the 37 pages and the landing page was built, and the sitemap lists
+  - each page of the book and the landing page was built, and the sitemap lists
     them all;
   - every note is on its page, with a link back to its place in the text, and
     no raw "[^" is left;
   - every table, list item and diagram of the Markdown is in the page, so no
-    construct was left as plain text;
+    construct was left as plain text, and every cell of a table shown as cards
+    on a phone carries its column's name;
   - every bare web address in the notes became a link;
   - every page carries the licence, "Not financial advice", the canonical
     address, a description and the share image;
@@ -74,6 +75,10 @@ def check_page(slug: str, notes: int, problems: list[str]) -> None:
     tables = article.count("<table")
     if tables != want["tables"]:
         problems.append(f"{slug}: {tables} tables, {want['tables']} in the Markdown")
+    for table in re.findall(r"<table data-stack>(.*?)</table>", article, re.S):
+        unnamed = len(re.findall(r"<td(?![^>]*data-label=)", table))
+        if unnamed:
+            problems.append(f"{slug}: {unnamed} cells of a card table have no column name")
     diagrams = len(re.findall(r"<pre[ >]", article))
     if diagrams != want["diagrams"]:
         problems.append(f"{slug}: {diagrams} diagrams, {want['diagrams']} in the Markdown")

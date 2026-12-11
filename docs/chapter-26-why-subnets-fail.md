@@ -1,11 +1,11 @@
 ---
-title: "Chapter 25. Why subnets fail"
-slug: "chapter-25-why-subnets-fail"
-order: 26
-part: "Part V. Subnets in depth"
-prev: "chapter-24-what-successful-subnets-have-in-common"
-next: "chapter-26-designing-an-incentive-mechanism"
-words: 1155
+title: "Chapter 26. Why subnets fail"
+slug: "chapter-26-why-subnets-fail"
+order: 27
+part: "Part VI. From theory to reality"
+prev: "chapter-25-what-successful-subnets-have-in-common"
+next: "chapter-27-designing-an-incentive-mechanism"
+words: 1157
 notes: 10
 ---
 
@@ -19,12 +19,12 @@ A subnet can fail by being removed, by being starved of new TAO, by losing its t
 
 The most common pattern among the declines studied: a working mechanism and a good story, but no customer. While the story holds, stakers buy the token on expectations; when the story fades, nothing else supports the price.
 
-- **Ridges (subnet 62)** pays miners for coding agents that improve on real use. Its token value fell from about 238,000 TAO at its peak in October 2025 to about 42,000 in November 2026, down 82%. No revenue for its product could be found.[^success] Its peak came a week before the TaoFlow rule took effect (Chapter 11), and Const later named Ridges among the subnets that "had a massive rise before taoflow" and then underperformed, which he said was "by design".[^x-20260120]
+- **Ridges (subnet 62)** pays miners for coding agents that improve on real use. Its token value fell from about 238,000 TAO at its peak in October 2025 to about 42,000 in November 2026, down 82%. No revenue for its product could be found.[^success] Its peak came a week before the TaoFlow rule took effect (Chapter 23), and Const later named Ridges among the subnets that "had a massive rise before taoflow" and then underperformed, which he said was "by design".[^x-20260120]
 - **Numinous (subnet 6)** runs a forecasting competition that Const called "perfect".[^x-20260209] Its token value fell from about 42,000 TAO in March 2026 to about 13,000, down 69%. Its forecasts are offered through its own product, Eversight, and through a feed for the OpenBB investment platform, but no revenue figure has been published.[^success]
 
 ### 2. Everything rests on one person or team
 
-- **Templar (subnet 3)** trained AI models across many miners, a technical achievement. In April 2026 its team, Covenant AI, left Bittensor after a public dispute with Const (Chapter 11).[^block-covenant] That day the three subnets' owner accounts, by then under new keys, sold about 47,400 TAO of tokens, and Templar's token fell 52%; who controlled those accounts has not been made public.[^ts-turmoil] By November 2026 it was 71% below its March peak, a period that also saw a change of owner, two changes in how new TAO is shared, and a fall in TAO's own price.[^success] The subnet has since passed to new hands and is now called Teutonic.[^success]
+- **Templar (subnet 3)** trained AI models across many miners, a technical achievement. In April 2026 its team, Covenant AI, left Bittensor after a public dispute with Const (Chapter 23).[^block-covenant] That day the three subnets' owner accounts, by then under new keys, sold about 47,400 TAO of tokens, and Templar's token fell 52%; who controlled those accounts has not been made public.[^ts-turmoil] By November 2026 it was 71% below its March peak, a period that also saw a change of owner, two changes in how new TAO is shared, and a fall in TAO's own price.[^success] The subnet has since passed to new hands and is now called Teutonic.[^success]
 
 When a token's value depends on trust in one team, that team's departure can take much of the value with it.
 
@@ -36,7 +36,7 @@ The same product carries Lium. What differed, as far as public figures show, was
 
 ### 4. Withholding miners' pay
 
-An owner who routes miners' pay to their own keys, where it is burned or recycled, stops the competition, and since June 2026 also loses the subnet's share of new TAO. In November 2026, 25 subnets were doing this with all of their miners' pay. Some do it deliberately while rebuilding; others have simply stopped. During his dispute with Covenant AI in April 2026 (Chapter 11), Const said he had sold "some of my alpha holdings" in its three subnets "because they were not running, and were on near 100% burn code".[^x-20260410]
+An owner who routes miners' pay to their own keys, where it is burned or recycled, stops the competition, and since June 2026 also loses the subnet's share of new TAO. In November 2026, 25 subnets were doing this with all of their miners' pay. Some do it deliberately while rebuilding; others have simply stopped. During his dispute with Covenant AI in April 2026 (Chapter 23), Const said he had sold "some of my alpha holdings" in its three subnets "because they were not running, and were on near 100% burn code".[^x-20260410]
 
 ### 5. Miners who game the test
 
@@ -48,7 +48,7 @@ Validators who copy others' weights, or test carelessly, make scores meaningless
 
 ### 7. Too small for the gate
 
-Since July 2026, subnets whose claim on new TAO falls below the gate's threshold receive little or nothing (Chapter 14). Small subnets with good mechanisms can be starved of TAO, which leaves them unable to pay miners much, which keeps them small. The forecasting subnets of Chapter 23 show the effect.
+Since July 2026, subnets whose claim on new TAO falls below the gate's threshold receive little or nothing (Chapter 14). Small subnets with good mechanisms can be starved of TAO, which leaves them unable to pay miners much, which keeps them small. The forecasting subnets of Chapter 24 show the effect.
 
 ### 8. Removal
 
@@ -64,7 +64,7 @@ WeatherNet's main risks are the first and seventh: forecasts without a paying cu
 
 ### In practice
 
-The census of 18 November 2026 found 13 dormant subnets and 11 empty shells, about a fifth of the total, together receiving almost no new TAO (Chapter 23). The declines studied had one thing in common: no paying customer could be found for any of them.
+The census of 18 November 2026 found 13 dormant subnets and 11 empty shells, about a fifth of the total, together receiving almost no new TAO (Chapter 24). The declines studied had one thing in common: no paying customer could be found for any of them.
 
 ### A misconception to avoid
 
@@ -79,7 +79,7 @@ The census of 18 November 2026 found 13 dormant subnets and 11 empty shells, abo
 
 ### What comes next
 
-Part V looked at subnets from the inside and across the whole ecosystem. Part VI turns to building one: how to design an incentive mechanism, how to launch, how experienced founders and Const judge a subnet, and where Bittensor seems to be heading.
+Part VI showed Bittensor as it was in November 2026, not as it was designed. Part VII is for readers who want to build on it: how to design the rules of a competition, how to launch a subnet, and how experienced people judge one.
 
 [^success]: Study of successful and failed subnets, made during the research for this book on 17 November 2026 from Taostats pool histories (from March 2025), taopill, Const's posts and ecosystem press. Not published.
 

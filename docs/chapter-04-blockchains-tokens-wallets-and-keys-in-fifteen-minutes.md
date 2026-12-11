@@ -100,7 +100,7 @@ You do not need to write code to use Bittensor, but most participants use one of
 
 ### In practice
 
-Key security is not theoretical. In July 2024, about $8 million was drained from Bittensor users' wallets. The Opentensor Foundation, then the organisation behind Bittensor's development, attributed it to a malicious software package that stole private keys, and the chain was run in a restricted "safe mode" during the response.[^block-2024][^block-2024b] Chapter 11 tells the story in more detail. The lesson is the one this chapter started with: whoever holds the key holds the tokens, which is why coldkeys belong offline and why the two-key design exists.
+Key security is not theoretical. In July 2024, about $8 million was drained from Bittensor users' wallets. The Opentensor Foundation, then the organisation behind Bittensor's development, attributed it to a malicious software package that stole private keys, and the chain was run in a restricted "safe mode" during the response.[^block-2024][^block-2024b] Chapter 23 tells the story in more detail. The lesson is the one this chapter started with: whoever holds the key holds the tokens, which is why coldkeys belong offline and why the two-key design exists.
 
 ### A misconception to avoid
 

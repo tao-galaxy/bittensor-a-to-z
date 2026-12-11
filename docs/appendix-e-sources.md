@@ -1,7 +1,7 @@
 ---
 title: "Appendix E. Sources"
 slug: "appendix-e-sources"
-order: 35
+order: 37
 part: "Appendices"
 prev: "appendix-d-how-to-check-facts-yourself"
 next: "appendix-f-key-resources-for-newcomers"
@@ -16,7 +16,7 @@ The facts in this book come from a reference document on Bittensor compiled duri
 - Bittensor's chain, read through Taostats' data service and by direct queries, 16–18 November 2026.
 - The chain's source code (subtensor), version 490, github.com/RaoFoundation/subtensor.
 - Bittensor's official documentation and release notes, the subtensor release history on GitHub, and Taostats' documentation.
-- The chain's record of its software versions since its first block (20 March 2023), read 11 December 2026, for the dates in Chapter 11's history.
+- The chain's record of its software versions since its first block (20 March 2023), read 11 December 2026, for the dates in Chapter 23's history.
 
 **Market and revenue data.**
 

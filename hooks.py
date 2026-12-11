@@ -6,9 +6,12 @@
   manifest and the About page, so a new edition updates them with no edit.
 - Each page's description for search engines and shared links: its "What you
   will learn" line, or its first paragraph when it has none (About, appendices).
+- Tables with long text: each cell is given its column's name, so that on a
+  phone book.css can show each row as a card instead of narrow columns.
 
-Book pages are never changed: only their metadata is set.
+The book's words are never changed: only metadata and markup are added.
 """
+import html
 import json
 import re
 from pathlib import Path
@@ -19,6 +22,11 @@ PAGES = MANIFEST["pages"]
 
 LEARN_LINE = re.compile(r"^\*\*What you will learn:\*\*\s*(.+)$", re.M)
 DESCRIPTION_LIMIT = 300
+
+TABLE = re.compile(r"<table>(.*?)</table>", re.S)
+# A table with a cell longer than this is shown as cards on a phone. Shorter
+# ones, mostly figures, fit a phone's width and keep their grid.
+STACK_ABOVE = 40
 
 
 def on_config(config):
@@ -113,3 +121,31 @@ def on_page_markdown(markdown, page, config, files):
 
     page.meta["description"] = description_of(markdown)
     return markdown
+
+
+def cell_text(cell: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", cell)).strip()
+
+
+def stackable(match):
+    """The table, marked data-stack with each cell named, if it has long text."""
+    head, _, body = match.group(1).partition("</thead>")
+    labels = [cell_text(c) for c in re.findall(r"<th[^>]*>(.*?)</th>", head, re.S)]
+    cells = [cell_text(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", body, re.S)]
+    if not labels or max(map(len, cells), default=0) <= STACK_ABOVE:
+        return match.group(0)
+
+    def named(row):
+        names = iter(labels)
+        return re.sub(
+            r"<td(\s[^>]*)?>",
+            lambda td: f'<td data-label="{html.escape(next(names, ""), quote=True)}"{td.group(1) or ""}>',
+            row.group(0),
+        )
+
+    body = re.sub(r"<tr>.*?</tr>", named, body, flags=re.S)
+    return f"<table data-stack>{head}</thead>{body}</table>"
+
+
+def on_page_content(content, page, config, files):
+    return TABLE.sub(stackable, content)

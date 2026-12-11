@@ -5,7 +5,7 @@ order: 19
 part: "Part IV. The money"
 prev: "chapter-17-following-the-money-weathernet-in-numbers"
 next: "chapter-19-the-life-of-a-subnet"
-words: 1365
+words: 1359
 notes: 7
 ---
 
@@ -69,7 +69,7 @@ Clara's company signs the insurer for $20,000 a month. She chooses to spend half
 
 ### In practice
 
-The largest subnets by reported revenue in November 2026 (Lium, Targon, Engy) were also among the largest by token value and share of new TAO (Chapter 23). The reverse does not always hold: several of the ten largest subnets by token value did not appear in taopill's company-revenue list at all.
+The largest subnets by reported revenue in November 2026 (Lium, Targon, Engy) were also among the largest by token value and share of new TAO (Chapter 24). The reverse does not always hold: several of the ten largest subnets by token value did not appear in taopill's company-revenue list at all.
 
 ### A misconception to avoid
 
@@ -86,7 +86,7 @@ The largest subnets by reported revenue in November 2026 (Lium, Targon, Engy) we
 
 ### What comes next
 
-Part IV followed the money. Part V looks at subnets as a whole: the life of a subnet from registration to removal, how slots work, Yuma Consensus step by step, the tools an owner has, a map of today's subnets, and what separates the subnets that succeed from those that fail.
+Part IV followed the money. The next question is what happens inside the competitions that receive it. Part V opens up a single subnet: its life from registration to removal, how its slots work, Yuma Consensus step by step, and the tools its owner has.
 
 [^taopill]: taopill.ai (Unsupervised Capital), company revenue (self-reported by teams, not verified) and subnet revenue (buybacks), data through 15 November 2026, read 16 November 2026. https://taopill.ai
 

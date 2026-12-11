@@ -1,7 +1,7 @@
 ---
 title: "Appendix F. Key resources for newcomers"
 slug: "appendix-f-key-resources-for-newcomers"
-order: 36
+order: 38
 part: "Appendices"
 prev: "appendix-e-sources"
 next: "appendix-g-how-this-book-was-made"
@@ -20,7 +20,7 @@ These are the places worth knowing when you start. Each was checked and working 
 | Bittensor documentation | bittensor.com/docs | The official reference: concepts, guides, every setting and transaction. Start with the "Concepts" pages. | Some pages lag the chain; in November 2026 one still gave new subnets about six months of protection, against 60 days on the chain. |
 | Learn Bittensor | learnbittensor.org | A beginner site that assumes no prior knowledge, with guides and a subnet directory. | Not checked for accuracy for this book. |
 | Learn Bittensor developer guides | guides.learnbittensor.org | Gentler explanations of how new tokens are created and shared, Yuma Consensus, weight copying and fees. | Older than the official documentation; where figures differ, prefer bittensor.com/docs. |
-| The whitepaper | bittensor.com/whitepaper (original: arxiv.org/abs/2003.03917) | The founding idea: AI models rating each other and being paid in a token for being useful. | Written in 2020, before subnets, subnet tokens and almost everything in Chapter 11's history table. |
+| The whitepaper | bittensor.com/whitepaper (original: arxiv.org/abs/2003.03917) | The founding idea: AI models rating each other and being paid in a token for being useful. | Written in 2020, before subnets, subnet tokens and almost everything in Chapter 23's history table. |
 
 ### To look at the chain
 
@@ -54,6 +54,6 @@ These are the places worth knowing when you start. Each was checked and working 
 
 ### Staying safe
 
-- **Install software only from official links** (the documentation and the code repository above). In July 2024, about $8 million was stolen from users who had installed a tampered copy of Bittensor's own software package (Chapter 11).
+- **Install software only from official links** (the documentation and the code repository above). In July 2024, about $8 million was stolen from users who had installed a tampered copy of Bittensor's own software package (Chapter 23).
 - **Never share your coldkey's private key**, or the list of words most wallets use to back it up, with anyone, and never type them into a website. No genuine support person will ask for them (Chapter 4).
 - **Check before you trust a figure.** Any number in a post, an article or this book can be checked on the chain; note its date.

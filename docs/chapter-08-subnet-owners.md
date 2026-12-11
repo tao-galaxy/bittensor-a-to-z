@@ -19,7 +19,7 @@ The owner then writes the subnet's rules, usually as software that miners and va
 
 ### The 128-place limit
 
-In mid-November 2026 Bittensor allowed at most 128 subnets, and all 128 places were taken. So every new subnet had to replace an existing one. (At the end of November the limit was raised to 160, so for a while new subnets could be added without removing any; Chapter 11.) When someone registers a new subnet, the network removes the existing subnet whose token has had the lowest price, among those not currently protected.
+In mid-November 2026 Bittensor allowed at most 128 subnets, and all 128 places were taken. So every new subnet had to replace an existing one. (At the end of November the limit was raised to 160, so for a while new subnets could be added without removing any; Chapter 23.) When someone registers a new subnet, the network removes the existing subnet whose token has had the lowest price, among those not currently protected.
 
 New subnets are protected for 60 days (432,000 blocks).[^ts-net] After that, a subnet whose token sinks to the bottom of the rankings can be removed the next time anyone registers. Between early October and mid-November 2026, twelve new subnets were registered, each replacing a removed one.[^ts-reg]
 

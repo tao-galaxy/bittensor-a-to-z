@@ -5,11 +5,17 @@ order: 2
 part: "Part I. The big idea"
 prev: "about"
 next: "chapter-02-the-idea-in-one-picture"
-words: 701
+words: 1015
 notes: 0
 ---
 
-**What you will learn:** what problem Bittensor tries to solve, and the bet it makes to solve it.
+**What you will learn:** why Bittensor is interesting, what problem it tries to solve, and the bet it makes to solve it.
+
+### Paid for the work, not for permission
+
+In most of the economy, being paid for work starts with permission: a diploma that says you are competent, an employer who agrees to hire you, or investors who agree to fund you. The checking happens before the work, and many capable people never get past it.
+
+Bittensor turns that order around. Anyone can join one of its competitions by paying a small fee, do the work, and be judged on the result. If the work is good, the network pays for it; the better the work, the larger the pay; and the payment is made by the network's own rules, automatically. In that sense Bittensor is a labour market that asks nobody's permission. This chapter explains why that matters for artificial intelligence in particular, and what makes it hard.
 
 ### Who builds artificial intelligence today
 
@@ -39,7 +45,11 @@ The bet is easy to state and hard to win. Three problems come back again and aga
 - **Stopping cheats.** If people are paid by a scoring rule, some will try to fool the rule rather than do the work: copying others, submitting the same answer under many names, or exploiting a flaw in the test.
 - **Paying with real money in the end.** New tokens are only worth something if someone values them. A competition that produces nothing anyone outside wants to buy is, in the long run, paying its participants with tokens that may lose their value.
 
-These three problems are the thread of the whole book. Every rule, every mechanism and every success or failure described later is an attempt to solve one of them.
+These three problems are the thread of the whole book. Every rule, every mechanism and every success or failure described later is an attempt to solve one of them, and the book's last chapter returns to how far each has been solved.
+
+### Why Bittensor touches so many fields
+
+Bittensor sits where four fields meet, which is part of what makes it interesting and part of what makes it hard to learn. It is a matter of **economics**, because everything depends on how competitions and rewards are designed; of **computer science**, because it is a network of computers keeping a shared public record; of **artificial intelligence**, because much of the work it pays for is producing and testing AI; and of **finance**, because the market prices of its tokens decide where the money goes. This book takes them one at a time: the computing in Part II, the competitions in Parts III and V, the money and the markets in Part IV.
 
 ### A misconception to avoid
 
@@ -47,8 +57,9 @@ These three problems are the thread of the whole book. Every rule, every mechani
 
 ### Summary
 
+- Bittensor reverses the usual order of permission and work: anyone can compete, the work is judged on its results, and the network pays by its own rules.
 - Leading AI is built by a few companies because it needs money, data and talent at scale.
 - Open source shares freely but struggles to pay contributors.
 - Bittensor's bet: turn useful work into open competitions, let participants score each other under public rules, and pay winners with newly created tokens.
 - The hard parts are measuring the work, stopping cheats, and making the tokens worth something in the end.
-- Bittensor is a marketplace of competitions, not one big AI.
+- Bittensor is a marketplace of competitions, not one big AI, and understanding it takes a little economics, computing, AI and finance.

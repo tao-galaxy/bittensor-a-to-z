@@ -9,11 +9,11 @@ Anyone can read the whole book online, with no sign-up, or download the PDF.
 
 | Path | What it is |
 |---|---|
-| `docs/<slug>.md` | The 37 pages of the book, copied unchanged from the book package |
+| `docs/<slug>.md` | The pages of the book, one per chapter or appendix, copied unchanged from the book package |
 | `book/manifest.json` | The book's metadata: edition, Parts and their introductions, page order |
 | `docs/index.md` | The landing page. Its `%%slots%%` are filled from the manifest by `hooks.py` |
 | `docs/assets/` | The cover, the PDF, the share card, the favicon, taogalaxy's symbol and the fonts |
-| `hooks.py` | Builds the menu, the landing page's contents and each page's description from the manifest |
+| `hooks.py` | Builds the menu, the landing page's contents and each page's description from the manifest, and names the cells of long tables so a phone shows them as cards |
 | `overrides/main.html` | Page titles, share tags, the publisher bar, the part's name above each title, and the links under each page |
 | `overrides/partials/header.html` | The theme's top bar with taogalaxy's logo, linking to taogalaxy.com |
 | `docs/stylesheets/book.css` | The look: taogalaxy.com's colours and fonts, reading width and size, diagrams |

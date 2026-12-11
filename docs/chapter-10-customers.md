@@ -34,7 +34,7 @@ The new TAO the network creates is worth far more than the revenue subnets repor
 
 ### In practice
 
-The subnets with the largest reported revenue in November 2026 all sell something easy to price and easy to check: computing power, AI model answers, or routing requests between AI providers. Part V explores why.
+The subnets with the largest reported revenue in November 2026 all sell something easy to price and easy to check: computing power, AI model answers, or routing requests between AI providers. Part VI explores why.
 
 ### A misconception to avoid
 

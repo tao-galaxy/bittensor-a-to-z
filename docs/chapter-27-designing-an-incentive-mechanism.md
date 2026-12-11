@@ -1,10 +1,10 @@
 ---
-title: "Chapter 26. Designing an incentive mechanism"
-slug: "chapter-26-designing-an-incentive-mechanism"
-order: 27
-part: "Part VI. Building on Bittensor"
-prev: "chapter-25-why-subnets-fail"
-next: "chapter-27-launching-a-subnet"
+title: "Chapter 27. Designing an incentive mechanism"
+slug: "chapter-27-designing-an-incentive-mechanism"
+order: 28
+part: "Part VII. Building on Bittensor"
+prev: "chapter-26-why-subnets-fail"
+next: "chapter-28-launching-a-subnet"
 words: 1649
 notes: 5
 ---
@@ -30,7 +30,7 @@ For WeatherNet: *the error of a 24-hour temperature forecast against the measure
 
 ### Decision 2: choose a check that cannot be faked cheaply
 
-Chapter 23 listed the checks subnets use. Each has strengths and a typical weakness:
+Chapter 24 listed the checks subnets use. Each has strengths and a typical weakness:
 
 | Check | Strength | Typical weakness |
 |---|---|---|

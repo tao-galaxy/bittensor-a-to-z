@@ -2,10 +2,10 @@
 title: "Chapter 22. The owner's toolbox"
 slug: "chapter-22-the-owners-toolbox"
 order: 23
-part: "Part V. Subnets in depth"
+part: "Part V. Inside a subnet"
 prev: "chapter-21-yuma-consensus-step-by-step"
-next: "chapter-23-a-map-of-todays-subnets"
-words: 1189
+next: "chapter-23-how-bittensor-got-here-rule-changes-and-crises"
+words: 1243
 notes: 6
 ---
 
@@ -66,8 +66,8 @@ Most of the judges were not AI models but exact rules: does the answer match, do
 
 The settings and software leave an owner with a handful of decisions that shape everything else:
 
-1. **What miners produce,** and whether someone outside Bittensor will pay for it (Chapters 24 and 25).
-2. **How a validator checks it** without trusting the miner: by measuring hardware, recomputing, waiting for reality, running an exact test, setting fresh tasks, or asking a judge (Chapter 23).
+1. **What miners produce,** and whether someone outside Bittensor will pay for it (Chapters 25 and 26).
+2. **How a validator checks it** without trusting the miner: by measuring hardware, recomputing, waiting for reality, running an exact test, setting fresh tasks, or asking a judge (Chapter 24).
 3. **How hard the task is to fake.** Miners will try every shortcut that earns. The owner's job is to make cheating cost more than honest work.
 4. **How the token split is set,** including the owner's own share.
 5. **How the owner's own power is limited.** On day one the owner largely controls the scores (Chapter 19). Owners who publish their code, use commit-reveal and let independent validators gain weight make their subnet more credible to stakers.
@@ -91,11 +91,15 @@ Owners have gained tools quickly. Between June and November 2026 the chain added
 ### Summary
 
 - An owner works with **settings on the chain** (slots, slot price, immunity, round length, commit-reveal, Yuma version, token split, competitions) and the **subnet's software**, which defines and tests the task.
-- Root reserves three settings; owner changes are rate-limited, frozen near the end of each round, and public.
+- The administrators reserve some settings; owner changes are rate-limited, frozen near the end of each round, and public.
 - Up to 8 **competitions** can share a subnet's slots; a validator that skips one loses its share.
 - **Commitments** let participants seal data until a set time; **services** and gamma let a subnet sell on the chain.
 - The real defence against cheating is in the software: hidden tasks, judges and anti-cheating checks.
 - Routing miners' pay to the owner costs the subnet its new TAO.
+
+### What comes next
+
+Parts I to V explained how Bittensor is designed to work. The next question is whether it does. Part VI looks back at how the rules changed and the crises they caused, maps what today's subnets actually do, and asks what separates those that succeed from those that fail.
 
 [^code-admin]: Subtensor version 490, `pallets/admin-utils/src/lib.rs` (which settings owners and root may change, rate limits, freeze window).
 

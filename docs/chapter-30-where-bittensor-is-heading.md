@@ -1,11 +1,11 @@
 ---
-title: "Chapter 29. Where Bittensor is heading"
-slug: "chapter-29-where-bittensor-is-heading"
-order: 30
-part: "Part VI. Building on Bittensor"
-prev: "chapter-28-how-experienced-people-judge-a-subnet"
-next: "appendix-a-glossary"
-words: 861
+title: "Chapter 30. Where Bittensor is heading"
+slug: "chapter-30-where-bittensor-is-heading"
+order: 31
+part: "Conclusion"
+prev: "chapter-29-how-experienced-people-judge-a-subnet"
+next: "chapter-31-what-bittensor-still-has-to-prove"
+words: 827
 notes: 9
 ---
 
@@ -62,10 +62,6 @@ A year after launch, Clara's WeatherNet faces the same questions in miniature. H
 - Proposed, not live in November 2026: TAO shared partly by outside money (early 2027), full decentralisation within about 18 months, staker-run block production, lending on subnet tokens.
 - 2026 trends: more levers for owners, more price-driven and concentrated sharing of TAO, more administrator switches.
 - Five questions to watch: revenue against new tokens, gamma growth, independent validators, decentralised control, and customers for intelligence subnets.
-
-### What comes next
-
-The appendices collect what a reader needs to keep at hand: a glossary, the key numbers with their dates, the common misconceptions, how to check facts yourself, and the sources.
 
 [^keynote]: Jacob Steeves (Const), "Harness the Exploit, Fight the Cabal", keynote at Exploit 26, Montreal, 28 September 2026. Recording: https://stream.vidaio.io/vod.html?talk=agenda-50eab18502bea516b3b4422dcea635fa
 

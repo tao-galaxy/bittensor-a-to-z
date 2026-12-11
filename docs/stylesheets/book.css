@@ -191,6 +191,75 @@
   background-color: var(--tg-surface-hover);
 }
 
+/* On a phone, a table with long text (marked data-stack by hooks.py) shows
+ * each row as a card: each cell on its own line under its column's name, the
+ * first cell in semibold. Squeezed into a phone's width, its columns would
+ * hold one or two words a line. Tables of short figures keep their grid. */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset__table:has(> table[data-stack]) {
+    display: block;
+  }
+
+  .md-typeset table:not([class])[data-stack] {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  /* The column names are on each cell; the header row stays for screen
+   * readers only. */
+  .md-typeset table:not([class])[data-stack] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .md-typeset table:not([class])[data-stack] tbody,
+  .md-typeset table:not([class])[data-stack] tr,
+  .md-typeset table:not([class])[data-stack] td {
+    display: block;
+  }
+
+  .md-typeset table:not([class])[data-stack] tr {
+    margin: 0 0 0.6rem;
+    padding: 0.7em 1em;
+    background-color: var(--tg-surface);
+    border: 1px solid var(--tg-border);
+    border-radius: 10px;
+  }
+
+  .md-typeset table:not([class])[data-stack] tbody tr:hover {
+    background-color: var(--tg-surface);
+    box-shadow: none;
+  }
+
+  .md-typeset table:not([class])[data-stack] td {
+    padding: 0.3em 0;
+    border-top: 0;
+  }
+
+  .md-typeset table:not([class])[data-stack] td:first-child {
+    font-weight: 600;
+  }
+
+  .md-typeset table:not([class])[data-stack] td:not([data-label=""])::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.15em;
+    font-family: var(--md-code-font-family);
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tg-subtle);
+  }
+}
+
 /* === The bar at the top === */
 .md-header,
 .md-header--shadow {
