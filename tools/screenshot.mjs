@@ -56,7 +56,7 @@ if (selector) {
 const info = await evaluate(`(async () => { await document.fonts.ready; return {
   scrollWidth: document.documentElement.scrollWidth,
   windowWidth: window.innerWidth,
-  bodyText: getComputedStyle(document.querySelector('.md-typeset')).fontSize,
+  bodyText: getComputedStyle(document.querySelector('.md-content .md-typeset')).fontSize,
   diagramFont: document.fonts.check('12px "DejaVu Sans Mono Web"') } })()`);
 console.log(out.split('/').pop(), JSON.stringify(info));
 const shot = await send('Page.captureScreenshot', { format: 'png' });

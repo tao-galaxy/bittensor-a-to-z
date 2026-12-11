@@ -12,13 +12,14 @@ Anyone can read the whole book online, with no sign-up, or download the PDF.
 | `docs/<slug>.md` | The 37 pages of the book, copied unchanged from the book package |
 | `book/manifest.json` | The book's metadata: edition, Parts and their introductions, page order |
 | `docs/index.md` | The landing page. Its `%%slots%%` are filled from the manifest by `hooks.py` |
-| `docs/assets/` | The cover, the PDF, the share card, the favicon and the diagram font |
+| `docs/assets/` | The cover, the PDF, the share card, the favicon, taogalaxy's symbol and the fonts |
 | `hooks.py` | Builds the menu, the landing page's contents and each page's description from the manifest |
-| `overrides/main.html` | Page titles, share tags, the publisher bar, and the links under each page |
-| `docs/stylesheets/book.css` | The look: the cover's colours, reading width and size, diagrams |
+| `overrides/main.html` | Page titles, share tags, the publisher bar, the part's name above each title, and the links under each page |
+| `overrides/partials/header.html` | The theme's top bar with taogalaxy's logo, linking to taogalaxy.com |
+| `docs/stylesheets/book.css` | The look: taogalaxy.com's colours and fonts, reading width and size, diagrams |
 | `scripts/import_book.py` | Copies a new book package in, after checking it |
 | `scripts/check_site.py` | Checks the built site; publishing stops if it fails |
-| `tools/make_images.py` | Makes the share card, the favicon and the diagram font |
+| `tools/make_images.py` | Makes the share card, the favicon, the bar's symbol and the arrow font, from the landing page's repository (read only) |
 
 The book's text is never edited here. Corrections are made in the research
 project, which generates a new package.
@@ -60,5 +61,7 @@ websites. It collects no personal data.
 The book, its text and the PDF are © 2026 taogalaxy, published under the
 [Creative Commons Attribution 4.0 licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 Quotations from third parties remain the property of their authors.
-The diagram font is DejaVu Sans Mono, under its own free licence
+The fonts are Geist and Geist Mono, taogalaxy.com's, under the SIL Open Font
+Licence (`docs/assets/fonts/LICENSE-Geist.txt`), and, for two diagram arrows
+Geist Mono lacks, part of DejaVu Sans Mono, under its own free licence
 (`docs/assets/fonts/LICENSE-DejaVu.txt`).

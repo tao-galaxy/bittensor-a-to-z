@@ -1,23 +1,91 @@
-/* Bittensor from A to Z: the site's look.
+/* Bittensor from A to Z: the site's look, taogalaxy's.
  *
- * Colours come from the cover. Text uses the reader's system fonts. Code and
- * the text diagrams (Chapters 2, 3 and 17) use DejaVu Sans Mono, served by this
- * site: it has every sign the diagrams use (box lines and the arrows
- * ► ◄ ▲ ▼) at one width, so their columns line up on every device. */
+ * Colours and fonts are taogalaxy.com's, read from the landing page's
+ * repository (app/globals.css): the page #fafaf8, white cards, ink #111111,
+ * greys #525252 and #737373, borders #ececea and #d6d6d2, and one orange,
+ * #c2410c. Light only, as taogalaxy.com. Words are in Geist, code and the text
+ * diagrams (Chapters 2, 3 and 17) in Geist Mono, both served by this site.
+ *
+ * Geist Mono has every sign the diagrams use but two arrows, ► and ◄. Those
+ * come from DejaVu Sans Mono, cut down to arrows, box lines and shapes and
+ * called only for them (unicode-range). Both fonts are 0.6 em wide, so the
+ * diagrams' columns line up on every device. */
 
 @font-face {
-  font-family: "DejaVu Sans Mono Web";
-  src: url("../assets/fonts/DejaVuSansMono.woff") format("woff");
+  font-family: "Geist";
+  src: url("../assets/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/Geist-Italic-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DejaVu Sans Mono Arrows";
+  src: url("../assets/fonts/DejaVuSansMono-arrows.woff") format("woff");
+  unicode-range: U+2190-21FF, U+2500-25FF;
   font-display: swap;
 }
 
 :root > * {
-  --md-primary-fg-color: #143953;
-  --md-primary-fg-color--light: #1d5881;
-  --md-primary-fg-color--dark: #113046;
-  --md-accent-fg-color: #1d5881;
-  --md-typeset-a-color: #1d5881;
-  --md-code-font: "DejaVu Sans Mono Web";
+  --tg-page: #fafaf8;
+  --tg-surface: #ffffff;
+  --tg-surface-hover: #f5f5f3;
+  --tg-border: #ececea;
+  --tg-border-strong: #d6d6d2;
+  --tg-ink: #111111;
+  --tg-muted: #525252;
+  --tg-subtle: #737373;
+  --tg-accent: #c2410c;
+  --tg-accent-soft: rgba(194, 65, 12, 0.08);
+
+  --md-text-font: "Geist";
+  --md-code-font: "Geist Mono", "DejaVu Sans Mono Arrows";
+
+  --md-default-bg-color: var(--tg-page);
+  --md-default-fg-color: var(--tg-ink);
+  --md-default-fg-color--light: var(--tg-muted);
+  --md-default-fg-color--lighter: var(--tg-subtle);
+  --md-default-fg-color--lightest: var(--tg-border);
+  --md-typeset-color: var(--tg-ink);
+
+  /* The bar: the page's colour, ink words, as taogalaxy.com's. */
+  --md-primary-fg-color: var(--tg-page);
+  --md-primary-fg-color--light: var(--tg-surface);
+  --md-primary-fg-color--dark: var(--tg-surface-hover);
+  --md-primary-bg-color: var(--tg-ink);
+  --md-primary-bg-color--light: var(--tg-subtle);
+
+  --md-accent-fg-color: var(--tg-accent);
+  --md-accent-fg-color--transparent: var(--tg-accent-soft);
+  --md-accent-bg-color: #ffffff;
+  --md-typeset-a-color: var(--tg-accent);
+  --md-typeset-mark-color: rgba(194, 65, 12, 0.16);
+
+  --md-code-bg-color: var(--tg-surface);
+  --md-code-fg-color: var(--tg-ink);
+  --md-typeset-table-color: var(--tg-border);
+
+  --md-footer-bg-color: var(--tg-page);
+  --md-footer-bg-color--dark: var(--tg-page);
+  --md-footer-fg-color: var(--tg-ink);
+  --md-footer-fg-color--light: var(--tg-muted);
+  --md-footer-fg-color--lighter: var(--tg-subtle);
 }
 
 /* Reading: body text at 18 px or more, about 70 characters a line. */
@@ -39,22 +107,67 @@
   max-width: none;
 }
 
-.md-typeset h1 {
-  color: var(--md-default-fg-color);
+/* Titles in ink, set close, as taogalaxy.com's. */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--tg-ink);
+  font-weight: 600;
 }
 
-/* Diagrams never wrap: they scroll sideways inside their own box. */
+.md-typeset h1 {
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.md-typeset h2 {
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h3 {
+  letter-spacing: -0.01em;
+}
+
+/* The part of the book, in orange above the page's title: taogalaxy.com's
+ * way of naming a section above its title. */
+.md-typeset .book-part {
+  margin: 0 0 0.6em;
+  font-family: var(--md-code-font-family);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tg-accent);
+}
+
+/* Links: the orange, underlined under the pointer. */
+.md-typeset a:hover,
+.md-typeset a:focus {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Diagrams: on a white card with a thin border. They never wrap: they
+ * scroll sideways inside their own box. */
 .md-typeset pre > code {
   white-space: pre;
   overflow-x: auto;
   line-height: 1.35;
   font-size: 0.8em;
+  border: 1px solid var(--tg-border);
+  border-radius: 10px;
+}
+
+/* Words in code inside a sentence: a light grey, no card. */
+.md-typeset :not(pre) > code {
+  background-color: var(--tg-surface-hover);
+  border-radius: 4px;
 }
 
 /* Notes: readable, and the link back to the text always shown (the theme
  * shows it only when a mouse hovers, which a phone cannot do). */
 .md-typeset .footnote {
   font-size: 0.8em;
+  color: var(--tg-muted);
 }
 
 .md-typeset .footnote-backref {
@@ -62,14 +175,137 @@
   transform: none;
 }
 
-/* The publisher bar at the top. */
-.md-banner {
-  background-color: var(--md-primary-fg-color--dark);
+/* Tables: white, thin borders, headings in ink. The theme sets them at
+ * 12.8 px; the book's tables are read, not scanned, so they get 16 px. On a
+ * phone they scroll inside their box. */
+.md-typeset table:not([class]) {
+  font-size: 0.8rem;
+  background-color: var(--tg-surface);
+  border: 1px solid var(--tg-border);
+  border-radius: 10px;
 }
 
-.md-banner a,
+.md-typeset table:not([class]) th {
+  font-weight: 600;
+  color: var(--tg-ink);
+  background-color: var(--tg-surface-hover);
+}
+
+/* === The bar at the top === */
+.md-header,
+.md-header--shadow {
+  box-shadow: none;
+  border-bottom: 1px solid var(--tg-border);
+}
+
+/* taogalaxy's logo, as on taogalaxy.com: the symbol, then the word in
+ * Geist at 600, letters a little closer. */
+.book-brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0.4rem;
+  color: var(--tg-ink);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.book-brand img {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.book-brand:hover,
+.book-brand:focus-visible {
+  color: var(--tg-ink);
+}
+
+/* Between the logo and the book's name: a thin upright line. */
+.book-brand__rule {
+  flex-shrink: 0;
+  width: 1px;
+  height: 20px;
+  margin-left: 0.8rem;
+  background-color: var(--tg-border-strong);
+}
+
+.md-header__title,
+.md-header__topic {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+[dir="ltr"] .md-header__title {
+  margin-left: 0.8rem;
+}
+
+.md-header__title .book-brand__book {
+  color: var(--tg-muted);
+}
+
+.md-header__title .book-brand__book:hover {
+  color: var(--tg-ink);
+}
+
+/* On a phone: the symbol alone, the book's name beside it. */
+@media screen and (max-width: 44.9375em) {
+  .book-brand__word,
+  .book-brand__rule {
+    display: none;
+  }
+
+  [dir="ltr"] .md-header__title {
+    margin-left: 0.4rem;
+  }
+}
+
+/* The search box: a white field with a thin border, grey words. */
+@media screen and (min-width: 60em) {
+  .md-search__form {
+    background-color: var(--tg-surface);
+    border: 1px solid var(--tg-border);
+    border-radius: 10px;
+  }
+
+  .md-search__form:hover {
+    background-color: var(--tg-surface);
+    border-color: var(--tg-border-strong);
+  }
+
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .md-search__input::placeholder,
+  .md-search__input + .md-search__icon {
+    color: var(--tg-subtle);
+  }
+}
+
+/* The publisher line above the bar: grey on the page's colour, the link in
+ * orange. */
+.md-banner {
+  color: var(--tg-muted);
+  background-color: var(--tg-surface-hover);
+  border-bottom: 1px solid var(--tg-border);
+}
+
+.md-banner .md-banner__inner.md-typeset {
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+  font-size: 14px;
+}
+
+.md-banner a {
+  color: var(--tg-accent);
+  font-weight: 500;
+}
+
 .md-banner a:hover {
-  color: #ffffff;
   text-decoration: underline;
 }
 
@@ -79,8 +315,89 @@
   }
 }
 
-/* Landing page: centred on wide screens, the cover beside the text. On a
- * phone the theme's own side margins stay. */
+/* The menu on the left: ink, the current page in orange. */
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--tg-accent);
+  font-weight: 500;
+}
+
+.md-nav__title {
+  color: var(--tg-ink);
+}
+
+/* === The foot of the page: Previous and Next, then the licence line ===
+ * On the page's colour, under a thin rule, as taogalaxy.com's footer. */
+.md-footer {
+  border-top: 1px solid var(--tg-border);
+}
+
+.md-footer__link:hover {
+  color: var(--tg-accent);
+  opacity: 1;
+}
+
+.md-footer-meta {
+  border-top: 1px solid var(--tg-border);
+}
+
+.md-footer-meta.md-typeset a {
+  color: var(--tg-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.md-footer-meta.md-typeset a:hover {
+  color: var(--tg-accent);
+}
+
+/* === Buttons: taogalaxy.com's ===
+ * The main one solid orange, white words in semibold, corners of 10 px, a
+ * little lighter under the pointer. The other white with a thin border. */
+.md-typeset .md-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--tg-border-strong);
+  border-radius: 10px;
+  background-color: var(--tg-surface);
+  color: var(--tg-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  border-color: var(--tg-ink);
+  background-color: var(--tg-surface);
+  color: var(--tg-ink);
+  text-decoration: none;
+}
+
+.md-typeset .md-button--primary,
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  border-color: var(--tg-accent);
+  background-color: var(--tg-accent);
+  color: #ffffff;
+}
+
+.md-typeset .md-button--primary:hover {
+  opacity: 0.9;
+}
+
+.md-typeset .md-button:focus-visible {
+  outline: 2px solid var(--tg-accent);
+  outline-offset: 3px;
+}
+
+/* === Landing page ===
+ * Centred on wide screens, the cover beside the text. On a phone the
+ * theme's own side margins stay. */
 @media screen and (min-width: 60em) {
   .md-content__inner:has(.book-hero) {
     max-width: 46em;
@@ -109,31 +426,35 @@
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--tg-border-strong);
+  box-shadow: 0 10px 28px rgba(17, 17, 17, 0.12);
 }
 
 .md-typeset .book-hero__text h1 {
   margin: 0 0 0.4em;
-  color: var(--md-default-fg-color);
-  font-weight: 700;
 }
 
 .md-typeset .book-subtitle {
   font-size: 1.15em;
   margin: 0 0 0.6em;
+  color: var(--tg-muted);
 }
 
 .md-typeset .book-edition {
-  color: var(--md-default-fg-color--light);
+  color: var(--tg-subtle);
   margin: 0 0 1em;
+}
+
+.md-typeset .book-hero__text .md-button {
+  margin: 0.3em 0.5em 0.3em 0;
 }
 
 .md-typeset .book-disclosure {
   font-size: 0.85em;
-  color: var(--md-default-fg-color--light);
-  border-top: 1px solid var(--md-default-fg-color--lightest);
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
-  padding: 0.4em 0;
+  color: var(--tg-muted);
+  border-top: 1px solid var(--tg-border);
+  border-bottom: 1px solid var(--tg-border);
+  padding: 0.6em 0;
   margin: 1.5em 0 2em;
 }
 
@@ -152,12 +473,8 @@
 /* Under each book page: the PDF and "Report an error". */
 .md-typeset .book-after {
   margin-top: 2.5em;
+  padding-top: 1em;
+  border-top: 1px solid var(--tg-border);
   font-size: 0.85em;
-  color: var(--md-default-fg-color--light);
-}
-
-/* Tables: the theme sets them at 12.8 px; the book's tables are read, not
- * scanned, so they get 16 px. On a phone they scroll inside their box. */
-.md-typeset table:not([class]) {
-  font-size: 0.8rem;
+  color: var(--tg-muted);
 }

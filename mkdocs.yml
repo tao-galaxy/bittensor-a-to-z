@@ -16,12 +16,12 @@ theme:
   name: material
   custom_dir: overrides
   language: en
-  # No Google Fonts: the site makes no request to a third party. The text uses
-  # the reader's system fonts; the diagrams use DejaVu Sans Mono, served from
-  # this site (docs/stylesheets/book.css).
+  # No Google Fonts: the site makes no request to a third party. It uses
+  # taogalaxy's fonts, Geist and Geist Mono, served from this site
+  # (docs/stylesheets/book.css).
   font: false
-  icon:
-    logo: material/book-open-page-variant
+  # taogalaxy's symbol, in the menu on a phone and in the tab.
+  logo: assets/taogalaxy-icon.png
   favicon: assets/favicon.png
   palette:
     scheme: default

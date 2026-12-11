@@ -61,9 +61,14 @@
   Published by <a href="https://taogalaxy.com">taogalaxy</a><span class="book-banner-more">, which builds software for investors in Bittensor subnet tokens</span>.
 {% endblock %}
 
-{#- Under every book page, after its notes: the PDF and a way to report an
-    error, with the page's title as the email's subject. -#}
+{#- Above each page's title, in orange, the part of the book it belongs to,
+    as taogalaxy.com names a section above its title. Under every book page,
+    after its notes: the PDF and a way to report an error, with the page's
+    title as the email's subject. -#}
 {% block content %}
+  {% if page.parent %}
+    <p class="book-part">{{ page.parent.title }}</p>
+  {% endif %}
   {{ super() }}
   {% if not page.is_homepage %}
     <p class="book-after">
