@@ -1,7 +1,7 @@
 ---
 title: "Appendix A. Glossary"
 slug: "appendix-a-glossary"
-order: 33
+order: 34
 part: "Appendices"
 prev: "chapter-31-what-bittensor-still-has-to-prove"
 next: "appendix-b-key-numbers-with-dates"

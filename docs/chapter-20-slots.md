@@ -1,7 +1,7 @@
 ---
 title: "Chapter 20. Slots"
 slug: "chapter-20-slots"
-order: 21
+order: 22
 part: "Part V. Inside a subnet"
 prev: "chapter-19-the-life-of-a-subnet"
 next: "chapter-21-yuma-consensus-step-by-step"

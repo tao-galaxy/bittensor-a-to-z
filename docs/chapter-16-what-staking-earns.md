@@ -1,7 +1,7 @@
 ---
 title: "Chapter 16. What staking earns"
 slug: "chapter-16-what-staking-earns"
-order: 17
+order: 18
 part: "Part IV. The money"
 prev: "chapter-15-how-a-subnet-splits-its-own-tokens"
 next: "chapter-17-following-the-money-weathernet-in-numbers"

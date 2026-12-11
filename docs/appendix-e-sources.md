@@ -1,7 +1,7 @@
 ---
 title: "Appendix E. Sources"
 slug: "appendix-e-sources"
-order: 37
+order: 38
 part: "Appendices"
 prev: "appendix-d-how-to-check-facts-yourself"
 next: "appendix-f-key-resources-for-newcomers"

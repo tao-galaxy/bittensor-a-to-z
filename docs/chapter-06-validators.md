@@ -1,7 +1,7 @@
 ---
 title: "Chapter 6. Validators"
 slug: "chapter-06-validators"
-order: 7
+order: 8
 part: "Part III. The participants"
 prev: "chapter-05-miners"
 next: "chapter-07-stakers"

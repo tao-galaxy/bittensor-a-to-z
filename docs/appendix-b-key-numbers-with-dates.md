@@ -1,7 +1,7 @@
 ---
 title: "Appendix B. Key numbers, with dates"
 slug: "appendix-b-key-numbers-with-dates"
-order: 34
+order: 35
 part: "Appendices"
 prev: "appendix-a-glossary"
 next: "appendix-c-common-misconceptions"

@@ -1,7 +1,7 @@
 ---
 title: "Chapter 26. Why subnets fail"
 slug: "chapter-26-why-subnets-fail"
-order: 27
+order: 28
 part: "Part VI. From theory to reality"
 prev: "chapter-25-what-successful-subnets-have-in-common"
 next: "chapter-27-designing-an-incentive-mechanism"

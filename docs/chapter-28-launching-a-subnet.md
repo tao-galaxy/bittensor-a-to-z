@@ -1,7 +1,7 @@
 ---
 title: "Chapter 28. Launching a subnet"
 slug: "chapter-28-launching-a-subnet"
-order: 29
+order: 30
 part: "Part VII. Building on Bittensor"
 prev: "chapter-27-designing-an-incentive-mechanism"
 next: "chapter-29-how-experienced-people-judge-a-subnet"

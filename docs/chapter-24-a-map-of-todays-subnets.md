@@ -1,7 +1,7 @@
 ---
 title: "Chapter 24. A map of today's subnets"
 slug: "chapter-24-a-map-of-todays-subnets"
-order: 25
+order: 26
 part: "Part VI. From theory to reality"
 prev: "chapter-23-how-bittensor-got-here-rule-changes-and-crises"
 next: "chapter-25-what-successful-subnets-have-in-common"

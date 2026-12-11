@@ -1,7 +1,7 @@
 ---
 title: "Chapter 23. How Bittensor got here: rule changes and crises"
 slug: "chapter-23-how-bittensor-got-here-rule-changes-and-crises"
-order: 24
+order: 25
 part: "Part VI. From theory to reality"
 prev: "chapter-22-the-owners-toolbox"
 next: "chapter-24-a-map-of-todays-subnets"

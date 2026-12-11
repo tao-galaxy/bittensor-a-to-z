@@ -1,7 +1,7 @@
 ---
 title: "Chapter 11. Who sets the rules"
 slug: "chapter-11-who-sets-the-rules"
-order: 12
+order: 13
 part: "Part III. The participants"
 prev: "chapter-10-customers"
 next: "chapter-12-where-tao-comes-from"

@@ -1,7 +1,7 @@
 ---
 title: "Chapter 12. Where TAO comes from"
 slug: "chapter-12-where-tao-comes-from"
-order: 13
+order: 14
 part: "Part IV. The money"
 prev: "chapter-11-who-sets-the-rules"
 next: "chapter-13-subnet-tokens-pools-and-prices"

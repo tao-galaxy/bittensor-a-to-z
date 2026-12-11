@@ -1,7 +1,7 @@
 ---
 title: "Chapter 19. The life of a subnet"
 slug: "chapter-19-the-life-of-a-subnet"
-order: 20
+order: 21
 part: "Part V. Inside a subnet"
 prev: "chapter-18-real-revenue-and-newly-created-tokens"
 next: "chapter-20-slots"

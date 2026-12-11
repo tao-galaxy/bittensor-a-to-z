@@ -1,7 +1,7 @@
 ---
 title: "Appendix F. Key resources for newcomers"
 slug: "appendix-f-key-resources-for-newcomers"
-order: 38
+order: 39
 part: "Appendices"
 prev: "appendix-e-sources"
 next: "appendix-g-how-this-book-was-made"

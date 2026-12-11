@@ -1,7 +1,7 @@
 ---
 title: "Chapter 17. Following the money: WeatherNet in numbers"
 slug: "chapter-17-following-the-money-weathernet-in-numbers"
-order: 18
+order: 19
 part: "Part IV. The money"
 prev: "chapter-16-what-staking-earns"
 next: "chapter-18-real-revenue-and-newly-created-tokens"

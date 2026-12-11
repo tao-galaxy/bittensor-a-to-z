@@ -1,7 +1,7 @@
 ---
 title: "Chapter 22. The owner's toolbox"
 slug: "chapter-22-the-owners-toolbox"
-order: 23
+order: 24
 part: "Part V. Inside a subnet"
 prev: "chapter-21-yuma-consensus-step-by-step"
 next: "chapter-23-how-bittensor-got-here-rule-changes-and-crises"

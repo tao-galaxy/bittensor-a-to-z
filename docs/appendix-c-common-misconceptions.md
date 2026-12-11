@@ -1,7 +1,7 @@
 ---
 title: "Appendix C. Common misconceptions"
 slug: "appendix-c-common-misconceptions"
-order: 35
+order: 36
 part: "Appendices"
 prev: "appendix-b-key-numbers-with-dates"
 next: "appendix-d-how-to-check-facts-yourself"

@@ -1,7 +1,7 @@
 ---
 title: "Chapter 4. Blockchains, tokens, wallets and keys in fifteen minutes"
 slug: "chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes"
-order: 5
+order: 6
 part: "Part II. The crypto you need"
 prev: "chapter-03-a-day-in-the-life-of-one-subnet"
 next: "chapter-05-miners"

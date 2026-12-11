@@ -1,7 +1,7 @@
 ---
 title: "Chapter 3. A day in the life of one subnet"
 slug: "chapter-03-a-day-in-the-life-of-one-subnet"
-order: 4
+order: 5
 part: "Part I. The big idea"
 prev: "chapter-02-the-idea-in-one-picture"
 next: "chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes"

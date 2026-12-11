@@ -1,7 +1,7 @@
 ---
 title: "Chapter 7. Stakers"
 slug: "chapter-07-stakers"
-order: 8
+order: 9
 part: "Part III. The participants"
 prev: "chapter-06-validators"
 next: "chapter-08-subnet-owners"

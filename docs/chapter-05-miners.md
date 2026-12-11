@@ -1,7 +1,7 @@
 ---
 title: "Chapter 5. Miners"
 slug: "chapter-05-miners"
-order: 6
+order: 7
 part: "Part III. The participants"
 prev: "chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes"
 next: "chapter-06-validators"

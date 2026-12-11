@@ -1,7 +1,7 @@
 ---
 title: "Chapter 31. What Bittensor still has to prove"
 slug: "chapter-31-what-bittensor-still-has-to-prove"
-order: 32
+order: 33
 part: "Conclusion"
 prev: "chapter-30-where-bittensor-is-heading"
 next: "appendix-a-glossary"
