@@ -1,6 +1,6 @@
 # May the Best Mind Win
 
-**Bittensor, and the race to build AI in the open.** A free, open book that explains Bittensor from zero, to readers who know nothing about it and nothing about crypto.
+**Bittensor, and the race to build AI in the open.** A free, open book that explains Bittensor from zero, to readers who know nothing about it and nothing about crypto. It is updated continuously: anyone can correct it, and the rules it describes are checked against Bittensor's chain every day.
 
 **[Read it online](https://tao-galaxy.github.io/bittensor-a-to-z/)** · [Download the PDF](docs/assets/May-the-Best-Mind-Win-Edition-1.pdf) · **[Contribute](CONTRIBUTING.md)**
 
@@ -11,6 +11,17 @@
 Bittensor pays strangers all over the world to compete at useful work. It is one of the more interesting experiments in AI and crypto, and it is hard to learn: the rules change often, and almost everyone who explains it has something to gain.
 
 This book starts from nothing, gives a numbered source for every fact, and covers the crises and the criticism as openly as the promise. It doesn't tell you what to buy.
+
+## How it stays up to date
+
+Bittensor changes every few weeks: between 16 November and 18 December 2026, its software went from version 490 to version 600. A book about it has to be updated continuously, and this one is built for that.
+
+- **Every fact has a date and a source.** A figure such as "128 subnets on 18 November 2026" stays true as a record of that day after the number changes. [Appendix B](docs/appendix-b-key-numbers-with-dates.md) collects the key numbers with their dates.
+- **The rules are checked against the chain every day.** What the book states as true today (a block every 12 seconds, the owner's 18% share, how shorts are funded) is listed in [`facts/checks.yml`](facts/checks.yml) and read from Bittensor's chain once a day. Each page shows when its rules were last checked, and Appendix B shows the chain's value beside each figure. When a rule changes, an issue labelled [out-of-date](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date) opens by itself.
+- **Subnets and trends are dated examples.** The chapters on revenue (18) and on today's subnets (24 to 26) use real subnets, each with its date, to show how subnets earn, succeed and fail. No script can check them. The mechanisms they illustrate change more slowly than the examples, and refreshing an example is one of the most useful contributions.
+- **The site always shows the latest text.** The PDF is fixed for each edition.
+
+To help keep it current: fix an [out-of-date issue](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date), refresh a dated figure or example with a new source, or check one chapter against its sources, by hand or with your own AI agent. [Facts checked against the chain](https://tao-galaxy.github.io/bittensor-a-to-z/contribute/#facts-checked-against-the-chain) explains how to run the check yourself and how to add one.
 
 ## It is open
 
@@ -126,11 +137,13 @@ The book (text, cover and PDF) is © 2026 taogalaxy and contributors, under [CC 
 | `book/book.json` | The edition, the Parts and their introductions, and the order of the pages |
 | `docs/index.md` | The landing page. Its `%%slots%%` are filled from `book/book.json` by `hooks.py` |
 | `docs/assets/` | The cover, the PDF, the share card, the favicon, taogalaxy's symbol and the fonts |
-| `hooks.py` | Builds the menu, the landing page's contents and each page's description from `book/book.json`, and names the cells of long tables so a phone shows them as cards |
+| `hooks.py` | Builds the menu, the landing page's contents and each page's description from `book/book.json`, names the cells of long tables so a phone shows them as cards, and shows the last check against the chain (the line under each title, Appendix B's column) |
 | `overrides/main.html` | Page titles, share tags, the publisher bar, the part's name above each title, and the links under each page |
 | `overrides/partials/header.html` | The theme's top bar with taogalaxy's logo, linking to taogalaxy.com |
 | `docs/stylesheets/book.css` | The look: taogalaxy.com's colours and fonts, reading width and size, diagrams |
 | `scripts/check_text.py` | Checks the text: titles, source notes, page list. Runs first, on every pull request |
+| `facts/checks.yml` | The protocol facts the book states, each with its sentences: rules that must still hold, and dated figures |
+| `scripts/check_chain.py`, `scripts/chain.py` | Read those facts from a public node of the chain (no key) and check them: on every pull request, and every day before the site is published |
 | `scripts/build_pdf.py`, `scripts/pdf/` | Builds the PDF from the same pages as the site: its layout (`book.css`) and its typeface |
 | `scripts/check_changes.py` | Lists, for the reviewer, each new site, command and change to a file that agents follow |
 | `scripts/agent_files.py` | Writes `llms.txt`, `llms-full.txt` and each page as plain Markdown, beside the site |
@@ -142,8 +155,10 @@ The book (text, cover and PDF) is © 2026 taogalaxy and contributors, under [CC 
 | `tools/make_images.py` | Makes the share card, the favicon, the bar's symbol and the arrow font, from the landing page's repository (read only) |
 
 The text is edited here, in `docs/`, and nowhere else. Every pull request is
-built and checked; merging one publishes it on the site. `main` accepts changes
-only through a pull request, and Allan decides what goes in.
+built and checked; merging one publishes it on the site. The site is also
+rebuilt every day at 05:17 UTC with a fresh check against the chain, and an
+issue opens for each rule that no longer holds. `main` accepts changes only
+through a pull request, and Allan decides what goes in.
 
 ## Publishing a new edition
 
@@ -166,6 +181,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/check_text.py
 .venv/bin/mkdocs build --strict && .venv/bin/python scripts/check_site.py
+.venv/bin/python scripts/check_chain.py --status facts/status.json   # the site then shows the results
 .venv/bin/mkdocs serve    # http://127.0.0.1:8000
 ```
 
