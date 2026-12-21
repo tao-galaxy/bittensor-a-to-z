@@ -26,11 +26,9 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
 
-from book import PAGES, ROOT, Page
+from book import PAGES, ROOT, SITE_URL, Page
 
 SITE = ROOT / "site"
-# The address in mkdocs.yml, which the share tags and the sitemap must use.
-SITE_URL = re.search(r"^site_url:\s*(\S+)", (ROOT / "mkdocs.yml").read_text(encoding="utf-8"), re.M).group(1)
 
 FENCE = re.compile(r"^```.*?^```", re.M | re.S)
 BARE_URL = re.compile(r"(?<!\]\()https?://[^\s)]+")
