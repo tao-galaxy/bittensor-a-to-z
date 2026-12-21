@@ -6,7 +6,9 @@
 
 It has five parts:
   - On the chain: the daily check's results, and what each new version of the chain's software
-    added, removed or changed (from the record kept by scripts/runtimes.py);
+    changed in its stored items and their defaults, its constants and the names of its calls (from
+    the record kept by scripts/runtimes.py; a version live for less than a day may be skipped, and
+    the comparison then covers both). Changes in logic show only in the code;
   - In the code: each new release of the chain's code (github.com/opentensor/subtensor), and the
     names the book's source notes cite that the release touches, with their pages;
   - On X: the posts of the accounts in facts/x-accounts.txt, as data, never as facts;
@@ -27,6 +29,7 @@ import urllib.request
 import yaml
 
 from book import PAGES, ROOT, SITE_URL
+from read_x import accounts
 
 ORDER = {page.title: number for number, page in enumerate(PAGES)}
 
@@ -34,6 +37,8 @@ CODE = "opentensor/subtensor"
 LABEL = "weekly-review"
 REFRESH_AFTER = 180  # days after which a figure read from a source is due for a refresh
 QUOTE = 160          # characters of a post shown: enough to point to it, not to republish it
+LIMIT = 60000        # characters of the review; GitHub refuses an issue longer than 65,536
+ALWAYS_CHANGES = {("System", "Version")}  # holds the version number itself, so it changes every time
 # Names too common to say anything: one is in every file, the other changes in every release.
 TOO_COMMON = {"bittensor", "validate", "runtime/src/lib.rs"}
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
@@ -45,9 +50,10 @@ CHANGE_WORDS = re.compile(r"\b(upgrade|runtime|release|mainnet|testnet|proposal|
 
 def fetch(url: str, token: str | None = None):
     headers = {"User-Agent": "bittensor-book-checks/1.0", "Accept": "application/vnd.github+json"}
+    request = urllib.request.Request(url, headers=headers)
     if token:
-        headers["Authorization"] = f"Bearer {token}"
-    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as response:
+        request.add_unredirected_header("Authorization", f"Bearer {token}")  # never sent on to another address
+    with urllib.request.urlopen(request, timeout=60) as response:
         return json.load(response)
 
 
@@ -64,12 +70,19 @@ def day(text: str) -> datetime.date:
 
 
 def safe(text: str) -> str:
-    """A post's words, shown as plain text: no link, mention, issue number or formatting takes effect."""
+    """A post's words in one code span, which GitHub shows as typed: no link, mention, issue number
+    or formatting in it takes effect."""
+    text = " ".join(text.replace("`", "'").split())
     if len(text) > QUOTE:
         text = text[:QUOTE].rsplit(" ", 1)[0] + " …"
-    parts = re.split(r"(@\w+|#\d+)", text)
-    shown = [f"`{part}`" if re.fullmatch(r"@\w+|#\d+", part) else re.sub(r"[`*_\[\]<>|\\~]", " ", part) for part in parts]
-    return " ".join("".join(shown).split())
+    return f"`{text}`" if text else "(no text)"
+
+
+def fit(body: str) -> str:
+    """The review, cut at the end of a line if it is too long for an issue, so no code span is left open."""
+    if len(body) <= LIMIT:
+        return body
+    return body[:LIMIT - 100].rsplit("\n", 1)[0] + "\n\n(The review was cut here: it is too long for one issue.)"
 
 
 def cited_names() -> dict:
@@ -110,16 +123,22 @@ def chain_part(status, record, since: datetime.date) -> list:
             out.append(f"- Could not be read: {r['label']}.")
         out.append("")
     versions = (record or {}).get("versions", [])
-    new = [(before, after) for before, after in zip(versions, versions[1:])
-           if day(after.get("first_seen_at", "1970-01-01T00:00:00+00:00")) >= since]
+    seen = [day(v.get("first_seen_at", "1970-01-01T00:00:00+00:00")) for v in versions]
+    new = [(before, after) for before, after, when in zip(versions, versions[1:], seen[1:]) if when >= since]
     if not versions:
         out += ["The record of software versions could not be read.", ""]
+    elif seen[0] >= since:
+        out += [f"The record of software versions starts on {versions[0]['first_seen']}, with version {versions[0]['version']}: "
+                "versions before it are not compared here. The releases under *In the code* show what came before.", ""]
     elif not new:
         out += [f"No new version of the chain's software this week. Live: version {versions[-1]['version']}.", ""]
+    if new:
+        out += ["Each new version is compared with the one before in its stored items and their defaults, its constants "
+                "and the names of its calls. A change in logic shows only in the code: see *In the code*.", ""]
     for before, after in new:
         out += [f"### Version {after['version']} (first seen {after['first_seen']}, block {after['block']:,}), "
                 f"compared with version {before['version']}", ""]
-        out += surface_changes(before["surface"], after["surface"]) or ["Nothing added, removed or changed in what the chain offers."]
+        out += surface_changes(before["surface"], after["surface"]) or ["No change in these."]
         out.append("")
     return out
 
@@ -138,7 +157,8 @@ def surface_changes(before: dict, after: dict) -> list:
         for kind in ("storage", "constants"):
             added = sorted(set(new[kind]) - set(old[kind]))
             removed = sorted(set(old[kind]) - set(new[kind]))
-            changed = sorted(name for name in set(old[kind]) & set(new[kind]) if old[kind][name] != new[kind][name])
+            changed = sorted(name for name in set(old[kind]) & set(new[kind])
+                             if old[kind][name] != new[kind][name] and (pallet, name) not in ALWAYS_CHANGES)
             word = "stored items" if kind == "storage" else "constants"
             if added:
                 lines.append(f"- {pallet}: new {word}: " + ", ".join(f"`{name}`" for name in added))
@@ -226,18 +246,25 @@ def short(title: str) -> str:
 def x_part(path: str | None, since: datetime.date) -> list:
     out = ["## On X", ""]
     if not path:
-        return out + ["X was not read this week (no Desearch key).", ""]
+        return out + ["X was not read this week.", ""]
     try:
         with open(path, encoding="utf-8") as file:
             x = json.load(file)
     except Exception:
         return out + ["X was not read this week.", ""]
-    posts = [p for p in x.get("posts", []) if p.get("day", "") >= since.isoformat()
-             and not p.get("repost") and not p.get("text", "").startswith("RT @")]
+    listed = {name.lower() for name in accounts()}
+    unread = [name for name in x.get("unread", []) if str(name).lower() in listed]
+    # Only the accounts listed, on a real date: nothing Desearch returns reaches the issue unchecked.
+    posts = [p for p in x.get("posts", []) if str(p.get("account", "")).lower() in listed
+             and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(p.get("day", ""))) and p["day"] >= since.isoformat()
+             and not p.get("repost") and not str(p.get("text", "")).startswith("RT @")]
     out += [f"Posts from {', '.join(sorted({p['account'] for p in posts}) or ['the accounts listed'])}, read through "
             f"[Desearch](https://desearch.ai) on {x.get('read_on')} (cost ${x.get('cost_usd', 0):.4f}). Reposts are left out. "
             "A post says where to look: it is never a source for a protocol fact until the chain or the code confirms it. "
             f"Each post is quoted only in part (up to {QUOTE} characters), as data.", ""]
+    if unread:
+        out += [f"Not read, or nothing found: {', '.join(unread)}. Desearch gives the same answer when an account has "
+                "no posts and when it fails briefly; the workflow run's log says more.", ""]
     flagged = [p for p in posts if CHANGE_WORDS.search(p.get("text", "")) and not p.get("reply")]
     rest = [p for p in posts if p not in flagged]
     for title, group, limit in (("May announce a change", flagged, 25), ("Other posts", rest, 15)):
@@ -251,7 +278,7 @@ def x_part(path: str | None, since: datetime.date) -> list:
         if len(group) > limit:
             out.append(f"- and {len(group) - limit} more")
         out.append("")
-    if not posts:
+    if not posts and not unread:
         out += ["No posts this week.", ""]
     return out
 
@@ -309,7 +336,7 @@ def main() -> int:
     body = "\n".join([f"What changed in Bittensor from {since:%d %B} to {today:%d %B %Y}, and what in the book it may affect.", ""]
                      + chain_part(local_or_site("status.json"), local_or_site("runtimes.json"), since)
                      + code_part(since, token) + x_part(options.x, since) + refresh_part(today) + how_part())
-    body = body[:60000]
+    body = fit(body)
     if not options.issue:
         print(f"# {title}\n\n{body}")
         return 0

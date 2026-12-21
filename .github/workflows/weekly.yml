@@ -15,10 +15,11 @@ jobs:
   x:
     name: Read X through Desearch
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Worst case: 2 accounts x 3 tries x 120 s, plus pauses, about 12.5 minutes.
+    timeout-minutes: 15
     # The Desearch key is a secret of the x-reader environment, which only main can use.
-    # This job installs nothing and runs Python's standard library only, so the key never
-    # meets downloaded code. Its actions are pinned to exact commits.
+    # This job installs nothing and runs Python's standard library only, so no installed
+    # package runs beside the key. Its two actions are pinned to exact commits.
     environment: x-reader
     permissions:
       contents: read

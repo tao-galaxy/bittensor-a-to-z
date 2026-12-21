@@ -7,12 +7,17 @@ Each version is recorded once, the first day it is seen, with what it offers (sc
 surface): stored items and their defaults, constants and their values, calls. The weekly review
 (scripts/weekly_review.py) compares each new version with the one before. The daily run
 (.github/workflows/publish.yml) publishes the record at facts/runtimes.json on the site. A node
-that does not answer leaves the record as it was.
+that does not answer leaves the record as it was. If the record on the site cannot be read (three
+tries), nothing is written and the step fails: the site published that day has no record, the next
+run starts a new one, and the weekly review says where it starts.
 """
 import argparse
 import datetime
 import json
+import os
 import sys
+import time
+import urllib.error
 import urllib.request
 
 from book import SITE_URL
@@ -21,18 +26,30 @@ KEEP = 8  # versions kept; about 60 KB each
 
 
 def earlier(source: str | None) -> list:
-    try:
-        if source:
-            with open(source, encoding="utf-8") as file:
-                record = json.load(file)
-        else:
-            request = urllib.request.Request(SITE_URL.rstrip("/") + "/facts/runtimes.json",
-                                             headers={"User-Agent": "bittensor-book-checks/1.0"})
-            with urllib.request.urlopen(request, timeout=30) as response:
-                record = json.load(response)
-        return [entry for entry in record.get("versions", []) if isinstance(entry, dict) and "version" in entry]
-    except Exception:
-        return []
+    """The versions recorded so far: none if no record exists yet. Raises if one exists but cannot be read."""
+    if source:
+        if not os.path.exists(source):
+            return []
+        with open(source, encoding="utf-8") as file:
+            record = json.load(file)
+    else:
+        request = urllib.request.Request(SITE_URL.rstrip("/") + "/facts/runtimes.json",
+                                         headers={"User-Agent": "bittensor-book-checks/1.0"})
+        for attempt in range(1, 4):
+            try:
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    record = json.load(response)
+                break
+            except urllib.error.HTTPError as error:
+                if error.code == 404:
+                    return []  # nothing published yet
+                if attempt == 3:
+                    raise
+            except (OSError, ValueError):  # no answer, or not a record
+                if attempt == 3:
+                    raise
+            time.sleep(10 * attempt)
+    return [entry for entry in record["versions"] if isinstance(entry, dict) and "version" in entry]
 
 
 def main() -> int:
@@ -41,7 +58,11 @@ def main() -> int:
     parser.add_argument("--from", dest="source")
     options = parser.parse_args()
 
-    versions = earlier(options.source)
+    try:
+        versions = earlier(options.source)
+    except Exception as error:
+        print(f"The record on the site could not be read, so nothing is written: {error!r}")
+        return 1
     try:
         from chain import Chain
 
