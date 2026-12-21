@@ -57,7 +57,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/check_chain.py
 ```
 
-Every Monday, an issue labelled *weekly-review* lists what changed during the week: new versions of the chain's software, new releases of its code (github.com/opentensor/subtensor) with the pages that cite what they touch, announcements on X from the Opentensor Foundation and Const, read through Desearch, and the book's oldest figures. Pick one item, check it against the chain or the code, and correct the page. A confirmed change goes into [Appendix H](appendix-h-what-changed-in-bittensor.md).
+Every Monday, an issue labelled *weekly-review* lists what changed during the week: new versions of the chain's software, new releases of its code (github.com/RaoFoundation/subtensor) with the pages that cite what they touch, announcements on X from the Opentensor Foundation and Const, read through Desearch, and the figures whose notes say they were read longest ago. Pick one item, check it against the chain or the code, and correct the page. A confirmed change goes into [Appendix H](appendix-h-what-changed-in-bittensor.md).
 
 If you change a sentence that `facts/checks.yml` names, the check tells you, so that the sentence and its check change together. If you write a new rule that holds today, add a check for it. A figure with a date ("142 subnets on 21 December 2026") stays true, and needs none.
 

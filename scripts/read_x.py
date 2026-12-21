@@ -1,7 +1,7 @@
 """Read the latest posts on X of the accounts that announce changes to Bittensor.
 
-    read -rs DESEARCH_API_KEY && export DESEARCH_API_KEY    (paste your key: it is not shown or kept in history)
-    python3 scripts/read_x.py --out x.json
+    read -rs KEY                                              (paste your key: not shown, not kept in history)
+    DESEARCH_API_KEY="$KEY" python3 -I scripts/read_x.py --out x.json     (only this command sees the key)
 
 The accounts are listed in facts/x-accounts.txt. Posts are read through Desearch
 (https://desearch.ai, Bittensor's Subnet 22) with your own key, which you create at
@@ -20,6 +20,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -31,7 +32,7 @@ ACCOUNTS = Path(__file__).resolve().parent.parent / "facts" / "x-accounts.txt"
 API = "https://api.desearch.ai/twitter"
 AGENT = "bittensor-book-checks/1.0"
 PER_ACCOUNT = 100   # posts asked for, per account and run
-EXCERPT = 280       # characters kept from each post
+EXCERPT = 160       # characters kept from each post, the most the review shows: enough to point to it, not to republish it
 
 
 def accounts() -> list:
@@ -80,6 +81,8 @@ def main() -> int:
     if not key:
         print("No DESEARCH_API_KEY: X was not read.")
         return 0
+    if not re.fullmatch(r"[\x21-\x7e]+", key):  # checked here, so no error message can ever contain it
+        raise SystemExit("DESEARCH_API_KEY holds characters a key cannot have, such as a space or a line break. It is not shown.")
     until = datetime.date.today() + datetime.timedelta(days=1)
     since = until - datetime.timedelta(days=options.days + 1)
     posts, spent, unread = [], 0.0, []
@@ -108,7 +111,7 @@ def main() -> int:
                 "day": day_of(post.get("created_at")),
                 "url": post.get("url") or f"https://x.com/{account}/status/{post.get('id')}",
                 "text": text[:EXCERPT] + ("…" if len(text) > EXCERPT else ""),
-                "reply": bool(post.get("in_reply_to_screen_name")),
+                "reply": bool(post.get("in_reply_to_screen_name")) or text.startswith("@"),  # Desearch often leaves the field empty
                 "repost": bool(post.get("is_retweet")),
                 "views": post.get("view_count"),
             })

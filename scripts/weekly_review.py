@@ -9,7 +9,7 @@ It has five parts:
     changed in its stored items and their defaults, its constants and the names of its calls (from
     the record kept by scripts/runtimes.py; a version live for less than a day may be skipped, and
     the comparison then covers both). Changes in logic show only in the code;
-  - In the code: each new release of the chain's code (github.com/opentensor/subtensor), and the
+  - In the code: each new release of the chain's code (github.com/RaoFoundation/subtensor), and the
     names the book's source notes cite that the release touches, with their pages;
   - On X: the posts of the accounts in facts/x-accounts.txt, as data, never as facts;
   - Due for a refresh: the book's data that is oldest, by the date it was read;
@@ -24,19 +24,19 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 import urllib.request
 
 import yaml
 
 from book import PAGES, ROOT, SITE_URL
-from read_x import accounts
+from read_x import EXCERPT as QUOTE, accounts
 
 ORDER = {page.title: number for number, page in enumerate(PAGES)}
 
-CODE = "opentensor/subtensor"
+CODE = "RaoFoundation/subtensor"  # formerly opentensor/subtensor; the old name is redirected, and the token is not sent on
 LABEL = "weekly-review"
 REFRESH_AFTER = 180  # days after which a figure read from a source is due for a refresh
-QUOTE = 160          # characters of a post shown: enough to point to it, not to republish it
 LIMIT = 60000        # characters of the review; GitHub refuses an issue longer than 65,536
 ALWAYS_CHANGES = {("System", "Version")}  # holds the version number itself, so it changes every time
 # Names too common to say anything: one is in every file, the other changes in every release.
@@ -72,6 +72,7 @@ def day(text: str) -> datetime.date:
 def safe(text: str) -> str:
     """A post's words in one code span, which GitHub shows as typed: no link, mention, issue number
     or formatting in it takes effect."""
+    text = "".join(c for c in text if unicodedata.category(c) != "Cf")  # no invisible formatting, such as reversed text
     text = " ".join(text.replace("`", "'").split())
     if len(text) > QUOTE:
         text = text[:QUOTE].rsplit(" ", 1)[0] + " …"
@@ -114,8 +115,10 @@ def chain_part(status, record, since: datetime.date) -> list:
         rules = [r for r in status["checks"] if r.get("kind") == "rule"]
         changed = [r for r in rules if r.get("holds") is False]
         unread = [r for r in rules if r.get("holds") is None]
+        earlier = [r for r in rules if r.get("holds") is True and r.get("date") != status["date"]]
         out.append(f"Daily check of {status['date']} (block {status['block']:,}, software version {status['runtime']}): "
-                   f"{len(rules) - len(changed) - len(unread)} of the {len(rules)} rules the book states hold.")
+                   f"{len(rules) - len(changed) - len(unread)} of the {len(rules)} rules the book states hold"
+                   + (f" ({len(earlier)} of them as last read on an earlier day)." if earlier else "."))
         for r in changed:
             out.append(f"- **No longer holds: {r['label']}.** The book says {r.get('expect')!r}; the chain says {r.get('shown')}. "
                        f"Pages: {', '.join(r.get('pages', []))}. An `out-of-date` issue is open for it.")
@@ -165,11 +168,14 @@ def surface_changes(before: dict, after: dict) -> list:
             if removed:
                 lines.append(f"- {pallet}: {word} removed: " + ", ".join(f"`{name}`" for name in removed))
             for name in changed:
-                what = "default" if kind == "storage" else "value"
                 was, now = old[kind][name], new[kind][name]
-                if kind == "storage":
-                    was, now = was[1], now[1]
-                lines.append(f"- {pallet}: `{name}` {what} changed: {number(was)} → {number(now)}")
+                if kind == "constants":
+                    lines.append(f"- {pallet}: `{name}` value changed: {number(was)} → {number(now)}")
+                    continue
+                if was[0] != now[0]:  # storage: [number of keys, default]
+                    lines.append(f"- {pallet}: `{name}` is now looked up by {now[0]} key{'s' if now[0] != 1 else ''} (was {was[0]})")
+                if was[1] != now[1]:
+                    lines.append(f"- {pallet}: `{name}` default changed: {number(was[1])} → {number(now[1])}")
         added = sorted(set(new["calls"]) - set(old["calls"]))
         removed = sorted(set(old["calls"]) - set(new["calls"]))
         if added:
@@ -180,10 +186,11 @@ def surface_changes(before: dict, after: dict) -> list:
 
 
 def number(raw: str) -> str:
-    """A raw value, and the number it holds if it is a short one (little-endian, as the chain stores it)."""
+    """A raw value, and the whole number it holds when it is 1, 2, 4 or 8 bytes long (little-endian, as the chain
+    stores them). Other values may be fixed-point numbers or structures: only their bytes are shown."""
     data = bytes.fromhex(raw[2:])
-    if 0 < len(data) <= 16:
-        return f"`{raw}` ({int.from_bytes(data, 'little'):,})"
+    if len(data) in (1, 2, 4, 8):
+        return f"`{raw}` (as a number: {int.from_bytes(data, 'little'):,})"
     return f"`{raw[:20]}…`" if len(raw) > 20 else f"`{raw}`"
 
 
@@ -191,7 +198,7 @@ def code_part(since: datetime.date, token: str | None) -> list:
     out = ["## In the code", ""]
     try:
         releases = [r for r in fetch(f"https://api.github.com/repos/{CODE}/releases?per_page=30", token)
-                    if not r.get("draft") and r.get("published_at")]
+                    if not r.get("draft") and r.get("published_at") and re.fullmatch(r"[\w.\-]+", str(r.get("tag_name")))]
     except Exception as error:
         return out + [f"GitHub's list of releases could not be read: {error}", ""]
     new = [(r, older) for r, older in zip(releases, releases[1:]) if day(r["published_at"]) >= since]
@@ -232,7 +239,8 @@ def code_part(since: datetime.date, token: str | None) -> list:
                           for label, titles in notes.items()] + checks
                 out.append(f"- `{name}`: " + "; ".join(listed))
         else:
-            out += ["", "It touches none of the names the book's notes cite. It may still change something the book describes."]
+            out += ["", "None of the names the book's notes cite appears in the changes GitHub lists. "
+                    "The release may still change something the book describes."]
         out.append("")
     return out
 
@@ -261,7 +269,7 @@ def x_part(path: str | None, since: datetime.date) -> list:
     out += [f"Posts from {', '.join(sorted({p['account'] for p in posts}) or ['the accounts listed'])}, read through "
             f"[Desearch](https://desearch.ai) on {x.get('read_on')} (cost ${x.get('cost_usd', 0):.4f}). Reposts are left out. "
             "A post says where to look: it is never a source for a protocol fact until the chain or the code confirms it. "
-            f"Each post is quoted only in part (up to {QUOTE} characters), as data.", ""]
+            f"Each post is shown as data, at most {QUOTE} characters of it.", ""]
     if unread:
         out += [f"Not read, or nothing found: {', '.join(unread)}. Desearch gives the same answer when an account has "
                 "no posts and when it fails briefly; the workflow run's log says more.", ""]

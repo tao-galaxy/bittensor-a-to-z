@@ -55,8 +55,8 @@ Every Monday an issue labelled `weekly-review` lists what changed in Bittensor a
 
 ```bash
 .venv/bin/python scripts/weekly_review.py                        # the chain, the code's releases, the oldest figures: no key
-read -rs DESEARCH_API_KEY && export DESEARCH_API_KEY              # paste your own Desearch key: not shown, not kept in history
-python3 scripts/read_x.py --out x.json                           # posts on X
+read -rs KEY                                                     # paste your own Desearch key: not shown, not kept in history
+DESEARCH_API_KEY="$KEY" python3 -I scripts/read_x.py --out x.json  # posts on X; only this command sees the key
 .venv/bin/python scripts/weekly_review.py --x x.json
 ```
 

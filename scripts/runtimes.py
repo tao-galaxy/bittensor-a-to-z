@@ -22,7 +22,7 @@ import urllib.request
 
 from book import SITE_URL
 
-KEEP = 8  # versions kept; about 60 KB each
+KEEP = 8  # versions kept; about 41 KB each (version 600)
 
 
 def earlier(source: str | None) -> list:
