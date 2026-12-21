@@ -1,30 +1,72 @@
 # Builds the site, checks it, and publishes it to GitHub Pages
-# (the address in mkdocs.yml) on every push to main. A failed check publishes nothing.
+# (the address in mkdocs.yml) on every push to main, and once a day so that the
+# check of the book's protocol facts against the chain stays current.
+# A failed check of the text or the site publishes nothing. A fact that no longer
+# holds on the chain publishes the site with that fact marked, and opens an issue.
 name: Publish
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 5 * * *"   # every day at 05:17 UTC
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  facts:
+    name: Check the facts against the chain
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Its own job, so that only this step can open issues, and only the deploy job can publish.
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+      - run: pip install -r requirements.txt
+      - name: Read the chain
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # For a fact the node does not answer about, the result saved on the site is kept, with its date.
+        run: python scripts/check_chain.py --report-only --fallback --open-issues --status facts/status.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: chain-status
+          path: facts/status.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  build:
+    needs: facts
+    # The site is published even if the chain could not be read.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: chain-status
+          path: facts
       - run: pip install -r requirements.txt
       - run: python scripts/check_text.py
       - run: mkdocs build --strict
@@ -35,7 +77,12 @@ jobs:
 
   deploy:
     needs: build
+    # Published even if the chain could not be read, never if the build failed.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -43,5 +43,8 @@ class Page:
         return "".join(out + [NOTE_DEFINITION.sub("", self.text[end:])]).strip()
 
 
+# The site's address in mkdocs.yml, which the share tags, the sitemap and the checks use.
+SITE_URL = re.search(r"^site_url:\s*(\S+)", (ROOT / "mkdocs.yml").read_text(encoding="utf-8"), re.M).group(1)
+
 BOOK = json.loads((ROOT / "book" / "book.json").read_text(encoding="utf-8"))
 PAGES = [Page(slug, part["title"]) for part in BOOK["parts"] for slug in part["pages"]]

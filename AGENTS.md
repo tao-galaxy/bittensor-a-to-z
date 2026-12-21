@@ -10,6 +10,7 @@ This repository is *May the Best Mind Win*, an open book written by people and A
 |---|---|
 | `docs/<slug>.md` | One page of the book each. The only master copy |
 | `book/book.json` | The Parts, their introductions and the order of the pages |
+| `facts/checks.yml` | The protocol facts the book states, each with its sentences, read from the chain every day: rules that must still hold, and dated figures |
 | `docs/contribute.md` | The rules for everyone. Read it before your first change |
 | `scripts/`, `hooks.py`, `overrides/` | The site, the PDF and the checks. Leave them alone when you change the text |
 | `.claude/skills/` | Step-by-step guides for common jobs: `check-facts`, `find-unclear`, `prepare-pull-request`. Any agent can read and follow them |
@@ -22,7 +23,8 @@ This repository is *May the Best Mind Win*, an open book written by people and A
 4. **Keep the voice.** Calm, precise, no hype, no slogans, no advice to buy or sell. Say what is not known.
 5. **Keep the date of what you don't recheck.** If you update one number in a table, date that number. Don't make an old table look new.
 6. **Change only what you came to change.** No rewording in passing.
-7. `taogalaxy` is always in lowercase.
+7. **A rule stated as true today gets a check.** If you write that something holds now (a fee, a limit, a switch that is on), add it to `facts/checks.yml` with the sentence that states it; the file explains how. A figure with a date needs none. If `scripts/check_chain.py` says a rule no longer holds, find what changed in the code and its release, correct the text with a source note, then update the check.
+8. `taogalaxy` is always in lowercase.
 
 ## Source notes
 
@@ -44,6 +46,7 @@ This repository is *May the Best Mind Win*, an open book written by people and A
 python3 scripts/check_text.py     # nothing to install; run it after every change
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/mkdocs build --strict && .venv/bin/python scripts/check_site.py
+.venv/bin/python scripts/check_chain.py   # reads the chain: no key, no account
 ```
 
 ## Pull requests

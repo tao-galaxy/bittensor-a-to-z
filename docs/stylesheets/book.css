@@ -247,6 +247,11 @@
     font-weight: 600;
   }
 
+  /* A cell with nothing in it, such as a row of Appendix B with no value from the chain. */
+  .md-typeset table:not([class])[data-stack] td:empty {
+    display: none;
+  }
+
   .md-typeset table:not([class])[data-stack] td:not([data-label=""])::before {
     content: attr(data-label);
     display: block;
@@ -749,6 +754,13 @@
   font-size: 0.85em;
   color: var(--tg-muted);
   margin: -0.6em 0 1.8em;
+}
+
+/* Under the agent line: when the page's protocol facts were checked against the chain. */
+.md-typeset .book-facts {
+  font-size: 0.85em;
+  color: var(--tg-muted);
+  margin: -1.4em 0 1.8em;
 }
 
 /* A prompt to copy. */

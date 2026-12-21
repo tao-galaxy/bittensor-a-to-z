@@ -11,11 +11,17 @@
 - robots.txt, pointing to the sitemap at the site's address (site_url).
 - For AI agents: llms.txt, the whole book in one file, and every page as plain
   Markdown (scripts/agent_files.py), with the line of buttons that use them.
+- The last check of the book's protocol facts against the chain, if
+  facts/status.json exists (scripts/check_chain.py writes it): a line under
+  the title of each page that states a checked rule, a column with the chain's
+  values in Appendix B, and the file itself at facts/status.json on the site.
 
 The book's words are never changed: only metadata and markup are added.
 """
 import html
+import json
 import re
+import shutil
 import sys
 from pathlib import Path
 from urllib.parse import quote
@@ -32,6 +38,19 @@ TABLE = re.compile(r"<table>(.*?)</table>", re.S)
 # ones, mostly figures, fit a phone's width and keep their grid.
 STACK_ABOVE = 40
 
+STATUS_FILE = Path(__file__).resolve().parent / "facts" / "status.json"
+APPENDIX_B = "appendix-b-key-numbers-with-dates.md"
+STATUS = None
+
+
+def chain_status():
+    """The last check against the chain, or None: a site built without one shows nothing about it."""
+    try:
+        status = json.loads(STATUS_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return status if isinstance(status, dict) and isinstance(status.get("checks"), list) and status.get("date") else None
+
 
 def on_config(config):
     nav = [{"Home": "index.md"}]
@@ -45,6 +64,8 @@ def on_config(config):
         else:
             nav.append({part: [entry]})
     config["nav"] = nav
+    global STATUS
+    STATUS = chain_status()
     return config
 
 
@@ -112,7 +133,38 @@ def on_page_markdown(markdown, page, config, files):
         return markdown
 
     page.meta["description"] = description_of(markdown)
+    if STATUS and page.file.src_uri == APPENDIX_B:
+        markdown = with_chain_column(markdown)
     return markdown
+
+
+def with_chain_column(markdown: str) -> str:
+    """Appendix B's table, with the chain's value beside the book's for each row that is checked."""
+    shown = {}
+    for result in STATUS["checks"]:
+        if result.get("appendix_b") and "shown" in result:
+            text = result["shown"] + (" (changed since)" if result.get("holds") is False and result.get("value") is not None else "")
+            if result.get("date", STATUS["date"]) != STATUS["date"]:
+                text += f" (read {result['date']})"
+            shown.setdefault(result["appendix_b"], []).append(text)
+    lines, in_table = markdown.split("\n"), False
+    for number, line in enumerate(lines):
+        if line.startswith("| Number | Value |"):
+            in_table = True
+            cells = line.split("|")
+            cells.insert(3, f" On the chain, {STATUS['date']} ")
+        elif in_table and line.startswith("|"):
+            cells = line.split("|")
+            if set(line) <= set("|-: "):
+                cells.insert(3, "---")
+            else:
+                value = "; ".join(shown.get(cells[1].strip(), []))
+                cells.insert(3, f" {value} " if value else " ")
+        else:
+            in_table = False
+            continue
+        lines[number] = "|".join(cells)
+    return "\n".join(lines)
 
 
 def cell_text(cell: str) -> str:
@@ -148,12 +200,40 @@ AGENT_LINE = (
     '<a href="../use-with-ai/">More</a></p>')
 
 
+def facts_line(slug: str, repository: str) -> str:
+    """Under the title of a page that states a checked rule: when it was checked, and whether it holds.
+
+    Only rules actually read count; one the chain could not answer about is named as such."""
+    rules = [r for r in STATUS["checks"] if r.get("kind") == "rule" and slug in r.get("pages", [])]
+    read = [r for r in rules if r.get("holds") is not None]
+    if not read:
+        return ""
+    changed = [html.escape(r["label"]) for r in read if r["holds"] is False]
+    held = len(read) - len(changed)
+    older = sorted({r["date"] for r in read if r.get("date", STATUS["date"]) != STATUS["date"]})
+    checked = (f'<a href="../contribute/#facts-checked-against-the-chain">Checked against the chain</a> '
+               f'on {html.escape(STATUS["date"])} (software version {int(STATUS["runtime"])})')
+    if not changed:
+        text = "the protocol fact this page states as current still holds" if len(read) == 1 else \
+            f"the {len(read)} protocol facts this page states as current still hold"
+    else:
+        text = (f"{held} of the {len(read)} protocol facts this page states as current still hold; {len(changed)} "
+                f"{'has' if len(changed) == 1 else 'have'} changed since: {'; '.join(changed)}")
+    if older:
+        text += f" ({len([r for r in read if r.get('date', STATUS['date']) in older])} of them last read on {html.escape(older[0])})"
+    if len(rules) > len(read):
+        text += f"; {len(rules) - len(read)} more could not be read"
+    issues = f' <a href="{repository}/issues?q=is%3Aopen+label%3Aout-of-date">See the open issues</a>.' if changed else ""
+    return f'<p class="book-facts">{checked}: {text}.{issues}</p>'
+
+
 def on_page_content(content, page, config, files):
     content = TABLE.sub(stackable, content)
     if page.file.src_uri == "index.md":
         return content.replace("%%site%%", config["site_url"])
     ask = quote(ASK.format(url=page.canonical_url, site=config["site_url"]))
-    return AGENT_LINE.format(ask=ask) + content
+    facts = facts_line(page.file.src_uri[:-3], config["extra"]["repository"]) if STATUS else ""
+    return AGENT_LINE.format(ask=ask) + facts + content
 
 
 def on_post_build(config):
@@ -161,4 +241,7 @@ def on_post_build(config):
     robots = f"User-agent: *\nAllow: /\n\nSitemap: {config['site_url']}sitemap.xml\n"
     (Path(config["site_dir"]) / "robots.txt").write_text(robots, encoding="utf-8")
     agent_files.write(config["site_dir"], config["site_url"], config["extra"]["repository"])
+    if STATUS:
+        (Path(config["site_dir"]) / "facts").mkdir(exist_ok=True)
+        shutil.copyfile(STATUS_FILE, Path(config["site_dir"]) / "facts" / "status.json")
 

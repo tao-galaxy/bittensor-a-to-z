@@ -30,6 +30,12 @@ jobs:
       - name: Check the text
         run: python scripts/check_text.py
       - run: pip install -r requirements.txt
+      - name: Check the protocol facts against the chain
+        timeout-minutes: 10
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        # Reads a public node: no key. A rule that no longer holds fails only if this pull request changes its page.
+        run: python scripts/check_chain.py --changed-since "$BASE"
       - name: Build the site
         run: mkdocs build --strict
       - name: Check the site

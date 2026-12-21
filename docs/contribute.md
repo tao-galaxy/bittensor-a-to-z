@@ -46,6 +46,19 @@ Most subnets have 256 slots.[^slots-jan]
 
 A good source lets a stranger check the fact: the chain itself, Bittensor's code or documentation, a statement by the person concerned, or a published article. Give a link when there is one, and the date you read it.
 
+### Facts checked against the chain
+
+Some facts in this book are rules that hold today: a block every 12 seconds, a validator's take between 0 and 18%, how shorts are funded. Bittensor's software is upgraded several times a month, and an upgrade can change them. Each of these rules is listed in `facts/checks.yml`, with the sentences known to state it, and is read from the chain every day. Under a page's title, a line says when its rules were last checked and whether they still hold. Appendix B shows the chain's value beside the book's. When a rule stops holding, an issue opens by itself, labelled *out-of-date*, and anyone can fix it.
+
+To run the check yourself, with Python installed (it reads a public node of the chain and needs no key and no account):
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/check_chain.py
+```
+
+If you change a sentence that `facts/checks.yml` names, the check tells you, so that the sentence and its check change together. If you write a new rule that holds today, add a check for it. A figure with a date ("142 subnets on 21 December 2026") stays true, and needs none.
+
 ### The rules
 
 1. **Every fact has a source and a date.** Bittensor's rules change often, so nobody can tell whether an undated fact still holds.

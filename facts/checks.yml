@@ -1,0 +1,275 @@
+# Protocol facts the book states, each tied to the live chain.
+#
+#   python scripts/check_chain.py        reads the chain (no key) and checks every fact below
+#
+# kind: rule   The book says this is true now. If the chain disagrees, the check fails
+#              and the sentences listed under `book` must be updated.
+# kind: dated  The book gives a dated figure ("on 16 November 2026, ..."). A dated figure
+#              never becomes false, so it never fails; the chain's value today is shown
+#              next to it in Appendix B.
+#
+# read:   storage: Pallet.Item          a single value stored on the chain (its default if unset);
+#                                       for a value per subnet, use count or values
+#         constant: Pallet.Name         a value fixed in the chain's software
+#         runtime_version: true         the version of the chain's software
+#         subnets: true                 how many subnets exist, root excluded
+#         count: {map: Pallet.Item, equals: X}   how many subnets have that value
+#         values: Pallet.Item           the set of different values across subnets
+#         issued_per_block: true        new TAO per block, measured over the last 200 blocks
+# scale:  divide the raw value by this (1e9 RAO per TAO; 655.35 for a share out of 65,535)
+# expect: the value the book states, after scaling; `within` allows a margin
+# show:   how the value appears in Appendix B and in the issue; {value} is the value after scaling
+# book:   where the book states it: the page (its file name in docs/) and the exact words.
+#         check_chain.py fails if those words are no longer on the page, so a sentence and
+#         its check change together.
+#
+# A stored value counts only if the code shows the chain still uses it. Two traps, in
+# December 2026: BlockEmission read 1 TAO per block while the chain issued 0.5, and
+# ColdkeySwapAnnouncementDelay read 36,000 blocks while the code refused announcements.
+# Facts like these are checked against the code, not the chain.
+
+- id: block-time
+  kind: rule
+  label: Time per block
+  read: {constant: Aura.SlotDuration}
+  scale: 1000         # milliseconds
+  expect: 12
+  show: "{value:.0f} seconds"
+  appendix_b: Time per block
+  book:
+    - {page: chapter-02-the-idea-in-one-picture, text: "New TAO appears every 12 seconds."}
+    - {page: chapter-02-the-idea-in-one-picture, text: "New TAO is created every 12 seconds"}
+    - {page: chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes, text: "adds a new block every 12 seconds, which makes 7,200 blocks a day"}
+    - {page: chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes, text: "Bittensor adds a **block** every 12 seconds, 7,200 a day"}
+    - {page: chapter-12-where-tao-comes-from, text: "Every 12 seconds, when a new block is added to the chain"}
+    - {page: appendix-a-glossary, text: "Bittensor adds one every 12 seconds"}
+    - {page: appendix-b-key-numbers-with-dates, text: "12 seconds; 7,200 blocks a day"}
+
+- id: new-tao-per-block
+  kind: rule
+  label: New TAO per block
+  read: {issued_per_block: true}
+  expect: 0.5
+  within: 0.02
+  show: "{value:.2f} TAO"
+  appendix_b: New TAO per block
+  book:
+    - {page: appendix-b-key-numbers-with-dates, text: "0.5 (3,600 a day)"}
+
+- id: network-immunity
+  kind: rule
+  label: Protection of a new subnet
+  read: {storage: SubtensorModule.NetworkImmunityPeriod}
+  expect: 432000
+  show: "{value:,.0f} blocks"
+  appendix_b: Protection of a new subnet
+  book:
+    - {page: chapter-08-subnet-owners, text: "protected for 60 days (432,000 blocks)"}
+    - {page: chapter-19-the-life-of-a-subnet, text: "For its first 60 days (432,000 blocks)"}
+    - {page: appendix-b-key-numbers-with-dates, text: "| Protection of a new subnet | 60 days (432,000 blocks) |"}
+
+- id: owner-cut
+  kind: rule
+  label: Owner's default share of new subnet tokens
+  read: {storage: SubtensorModule.SubnetOwnerCut}
+  scale: 655.35
+  expect: 18
+  within: 0.01
+  show: "owner {value:.0f}%"
+  appendix_b: Default split of new subnet tokens
+  book:
+    - {page: appendix-b-key-numbers-with-dates, text: "miners 41%, validators 41%, owner 18%"}
+
+- id: validator-take-max
+  kind: rule
+  label: Highest validator take
+  read: {storage: SubtensorModule.MaxDelegateTake}
+  scale: 655.35
+  expect: 18
+  within: 0.01
+  show: "at most {value:.0f}%"
+  appendix_b: Validator take
+  book:
+    - {page: chapter-06-validators, text: "validators keep a **take** of 0–18% on their stakers' earnings"}
+    - {page: chapter-15-how-a-subnet-splits-its-own-tokens, text: "validators keep a take of 0–18%"}
+    - {page: appendix-a-glossary, text: "The share (0–18%) of stakers' earnings"}
+    - {page: appendix-b-key-numbers-with-dates, text: "| Validator take | 0–18% |"}
+
+- id: validator-take-min
+  kind: rule
+  label: Lowest validator take
+  read: {storage: SubtensorModule.MinDelegateTake}
+  scale: 655.35
+  expect: 0
+  within: 0.01
+  show: "at least {value:.0f}%"
+  book:
+    - {page: chapter-06-validators, text: "validators keep a **take** of 0–18% on their stakers' earnings"}
+    - {page: chapter-15-how-a-subnet-splits-its-own-tokens, text: "validators keep a take of 0–18%"}
+    - {page: appendix-a-glossary, text: "The share (0–18%) of stakers' earnings"}
+
+- id: root-weight
+  kind: rule
+  label: Weight of root TAO in each subnet
+  read: {storage: SubtensorModule.TaoWeight}
+  scale: 18446744073709551616   # a share out of 2^64
+  expect: 0.18
+  within: 0.0005
+  show: "{value:.2f} per TAO"
+  appendix_b: Weight of root TAO in each subnet
+  book:
+    - {page: chapter-09-root, text: "each TAO on root counts for 0.18 units of influence"}
+    - {page: chapter-09-root, text: "Root TAO counts as influence in every subnet (0.18 per TAO)"}
+    - {page: chapter-20-slots, text: "subnet tokens plus 0.18 × root TAO"}
+    - {page: appendix-a-glossary, text: "A hotkey's subnet tokens plus 0.18 × its root TAO"}
+    - {page: appendix-b-key-numbers-with-dates, text: "0.18 per TAO"}
+
+- id: fees-burned
+  kind: rule
+  label: Transaction fees are burned, not recycled
+  read: {storage: SubtensorModule.RemovalMode}
+  expect: Burn
+  show: "{value}"
+  book:
+    - {page: chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes, text: "since an upgrade on 16 December 2026 they are burned"}
+    - {page: chapter-12-where-tao-comes-from, text: "ordinary transaction fees are burned"}
+
+- id: shorts-take-from-pool
+  kind: rule
+  label: Shorts take tokens from the pool; none are minted
+  read: {storage: Lending.ShortFunding}
+  expect: Lift
+  show: "{value}"
+  book:
+    - {page: chapter-07-stakers, text: "The chain takes tokens out of the subnet's pool, with the matching TAO"}
+
+- id: shorts-on
+  kind: rule
+  label: Shorts are switched on
+  read: {storage: Lending.IsShortingEnabled}
+  expect: true
+  show: "{value}"
+  book:
+    - {page: chapter-07-stakers, text: "traders can also put up a deposit and make two riskier bets"}
+
+- id: buy-longs-on
+  kind: rule
+  label: Buying longs are switched on
+  read: {storage: Lending.IsBuyLongingEnabled}
+  expect: true
+  show: "{value}"
+  book:
+    - {page: chapter-07-stakers, text: "traders can also put up a deposit and make two riskier bets"}
+
+- id: fee-floor-limit
+  kind: rule
+  label: The registration fee's floor is always below 1 TAO
+  read: {constant: SubtensorModule.MinBurnUpperBound}
+  scale: 1e9
+  expect: 1
+  show: "{value:g} TAO"
+  book:
+    - {page: chapter-05-miners, text: "a floor, always below 1 TAO"}
+
+- id: fee-ceiling-limit
+  kind: rule
+  label: The registration fee's ceiling is always above 0.1 TAO
+  read: {constant: SubtensorModule.MaxBurnLowerBound}
+  scale: 1e9
+  expect: 0.1
+  show: "{value:g} TAO"
+  book:
+    - {page: chapter-05-miners, text: "a ceiling, always above 0.1 TAO"}
+
+- id: key-swap-cost
+  kind: rule
+  label: Cost of replacing a coldkey
+  read: {constant: SubtensorModule.KeySwapCost}
+  scale: 1e9
+  expect: 0.1
+  show: "{value:g} TAO"
+  book:
+    - {page: chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes, text: "in a single transaction, for 0.1 TAO"}
+
+- id: min-slots
+  kind: rule
+  label: Every subnet keeps at least 64 slots
+  read: {values: SubtensorModule.MinAllowedUids}
+  expect: [64]
+  show: "{value}"
+  book:
+    - {page: chapter-05-miners, text: "at least 64, and at most 256"}
+
+# Dated figures: shown next to the book's figure in Appendix B, never a failure.
+
+- id: runtime
+  kind: dated
+  label: Live software version
+  read: {runtime_version: true}
+  show: "{value}"
+  appendix_b: Live software version
+
+- id: subnets
+  kind: dated
+  label: Number of subnets
+  read: {subnets: true}
+  show: "{value} subnets"
+  appendix_b: Number of subnets
+
+- id: subnet-limit
+  kind: dated
+  label: Limit on subnets
+  read: {storage: SubtensorModule.SubnetLimit}
+  show: "limit {value}"
+  appendix_b: Number of subnets
+
+- id: tao-issued
+  kind: dated
+  label: TAO issued
+  read: {storage: SubtensorModule.TotalIssuance}
+  scale: 1e15
+  show: "{value:.2f} million"
+  appendix_b: TAO issued
+
+- id: pool-tax
+  kind: dated
+  label: Yearly tax on pools
+  read: {storage: SubtensorModule.PoolLiquidityTaxBps}
+  scale: 100
+  show: "{value:g}% a year"
+  appendix_b: Yearly tax on pools
+
+- id: slots-256
+  kind: dated
+  label: Subnets with 256 slots
+  read: {count: {map: SubtensorModule.MaxAllowedUids, equals: 256}}
+  show: "256 on {value} subnets"
+  appendix_b: Slots per subnet
+
+- id: immunity-5000
+  kind: dated
+  label: Subnets with 5,000 blocks of newcomer immunity
+  read: {count: {map: SubtensorModule.ImmunityPeriod, equals: 5000}}
+  show: "5,000 blocks on {value} subnets"
+  appendix_b: Newcomer immunity
+
+- id: permits-64
+  kind: dated
+  label: Subnets with 64 validator permits
+  read: {count: {map: SubtensorModule.MaxAllowedValidators, equals: 64}}
+  show: "64 on {value} subnets"
+  appendix_b: Validator permits
+
+- id: tempo-360
+  kind: dated
+  label: Subnets with 360-block rounds
+  read: {count: {map: SubtensorModule.Tempo, equals: 360}}
+  show: "360 blocks on {value} subnets"
+  appendix_b: Round length
+
+- id: commit-reveal
+  kind: dated
+  label: Subnets with commit-reveal on
+  read: {count: {map: SubtensorModule.CommitRevealWeightsEnabled, equals: true}}
+  show: "on in {value} subnets"
+  appendix_b: Commit-reveal
