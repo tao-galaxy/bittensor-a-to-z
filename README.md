@@ -25,7 +25,7 @@ The book follows three sources. The chain decides what is true; the code and the
 | Source | What it tells us | How it is followed |
 |---|---|---|
 | **Bittensor's chain** | What is true today: fees, limits, switches, timings | The rules the book states as true today are listed in [`facts/checks.yml`](facts/checks.yml), with the sentences that state them, and read from a public node of the chain every day. Each page shows when its rules were last checked, and Appendix B shows the chain's value beside each figure. A rule that changes opens an [out-of-date issue](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date) by itself. |
-| **The chain's code**, [opentensor/subtensor](https://github.com/opentensor/subtensor) on GitHub | What has changed, or is about to, and exactly how | Each new release is compared with the one before, and its changes are matched to the sentences of the book they affect. |
+| **The chain's code**, [opentensor/subtensor](https://github.com/opentensor/subtensor) on GitHub | What has changed, or is about to, and exactly how | Each new release is compared with the one before, and the names it touches are matched to the source notes, and so to the pages, that cite them. Each new version of the chain's software is also compared with the last: what it added, removed or changed. |
 | **Announcements on X**, from [@opentensor](https://x.com/opentensor) (the Opentensor Foundation's account) and [@const_reborn](https://x.com/const_reborn) (Jacob Steeves, known as Const) | What is planned and why, and how the community reads it | Read through [Desearch](https://desearch.ai) (Subnet 22). An announcement alone never changes a fact in the book: the chain or the code must confirm it, and X is cited only for who said what. |
 
 The principles behind it:
@@ -36,15 +36,15 @@ The principles behind it:
 - **Anyone can do what we do.** Each step can be run by anyone, with the AI model and the keys of their choice. The chain check needs no key at all.
 - **The site always shows the latest text.** The PDF is fixed for each edition.
 
-Today the chain check runs by itself, every day. The maintainers follow the code and X for now; this is becoming a weekly issue that lists what changed, which sentences it affects, and the dated examples due for a refresh, so that anyone can pick up the work.
+The chain check runs by itself every day. Every Monday, an issue labelled [weekly-review](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=label%3Aweekly-review) brings the rest together: what changed on the chain, in the code and on X during the week, the pages it may affect, and the book's oldest figures. Anyone can work from it, or produce the same review with their own AI and keys ([`AGENTS.md`](AGENTS.md)). Confirmed changes are listed in [Appendix H, What changed in Bittensor](docs/appendix-h-what-changed-in-bittensor.md).
 
 ## How you can help keep it current
 
 | Role | What you do | Where to start |
 |---|---|---|
 | **Fixer** | Correct a sentence that no longer matches the chain, with a source | [Out-of-date issues](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date) |
-| **Watcher** | Spot a change first, such as a new release, a vote or an announcement, and say which pages it affects | [Report a problem](https://github.com/tao-galaxy/bittensor-a-to-z/issues/new?template=problem.yml) |
-| **Refresher** | Bring a dated figure or subnet example up to date, with a new source | [Appendix B](docs/appendix-b-key-numbers-with-dates.md), and the weekly list once it starts |
+| **Watcher** | Spot a change first, such as a new release, a vote or an announcement, and say which pages it affects | The [weekly review](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=label%3Aweekly-review), or [Report a problem](https://github.com/tao-galaxy/bittensor-a-to-z/issues/new?template=problem.yml) |
+| **Refresher** | Bring a dated figure or subnet example up to date, with a new source | "Due for a refresh" in the weekly review, and [Appendix B](docs/appendix-b-key-numbers-with-dates.md) |
 | **Fact checker** | Check one chapter against its sources, by hand or with your AI agent | [`AGENTS.md`](AGENTS.md) and its `check-facts` guide |
 | **Expert reader** | If you build, mine, validate or invest on Bittensor, read the chapter about your part and correct it | **Edit this page**, at the bottom of each page |
 | **Check writer** | Turn a rule the book states into a check against the chain | [`facts/checks.yml`](facts/checks.yml) and [Facts checked against the chain](https://tao-galaxy.github.io/bittensor-a-to-z/contribute/#facts-checked-against-the-chain) |
@@ -145,6 +145,7 @@ People and AI agents wrote this book together, and yours is welcome to read it a
 - [Appendix E. Sources](docs/appendix-e-sources.md)
 - [Appendix F. Key resources for newcomers](docs/appendix-f-key-resources-for-newcomers.md)
 - [Appendix G. How this book was made](docs/appendix-g-how-this-book-was-made.md)
+- [Appendix H. What changed in Bittensor](docs/appendix-h-what-changed-in-bittensor.md)
 - [Contributors](docs/contributors.md)
 
 ## Who made it
@@ -172,6 +173,8 @@ The book (text, cover and PDF) is © 2026 taogalaxy and contributors, under [CC 
 | `scripts/check_text.py` | Checks the text: titles, source notes, page list. Runs first, on every pull request |
 | `facts/checks.yml` | The protocol facts the book states, each with its sentences: rules that must still hold, and dated figures |
 | `scripts/check_chain.py`, `scripts/chain.py` | Read those facts from a public node of the chain (no key) and check them: on every pull request, and every day before the site is published |
+| `scripts/runtimes.py` | Keeps a record of what each version of the chain's software offers, published at `facts/runtimes.json` on the site |
+| `scripts/weekly_review.py`, `scripts/read_x.py`, `facts/x-accounts.txt` | Write the weekly review (`.github/workflows/weekly.yml`): the chain, the code's releases, the accounts' posts on X read through Desearch, and the oldest figures |
 | `scripts/build_pdf.py`, `scripts/pdf/` | Builds the PDF from the same pages as the site: its layout (`book.css`) and its typeface |
 | `scripts/check_changes.py` | Lists, for the reviewer, each new site, command and change to a file that agents follow |
 | `scripts/agent_files.py` | Writes `llms.txt`, `llms-full.txt` and each page as plain Markdown, beside the site |

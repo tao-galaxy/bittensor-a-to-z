@@ -14,7 +14,8 @@
 - The last check of the book's protocol facts against the chain, if
   facts/status.json exists (scripts/check_chain.py writes it): a line under
   the title of each page that states a checked rule, a column with the chain's
-  values in Appendix B, and the file itself at facts/status.json on the site.
+  values in Appendix B, and the file itself at facts/status.json on the site,
+  with the record of the chain's software versions (facts/runtimes.json).
 
 The book's words are never changed: only metadata and markup are added.
 """
@@ -241,7 +242,9 @@ def on_post_build(config):
     robots = f"User-agent: *\nAllow: /\n\nSitemap: {config['site_url']}sitemap.xml\n"
     (Path(config["site_dir"]) / "robots.txt").write_text(robots, encoding="utf-8")
     agent_files.write(config["site_dir"], config["site_url"], config["extra"]["repository"])
-    if STATUS:
-        (Path(config["site_dir"]) / "facts").mkdir(exist_ok=True)
-        shutil.copyfile(STATUS_FILE, Path(config["site_dir"]) / "facts" / "status.json")
+    # The results, and the record of the chain's software versions, for the next runs and for anyone.
+    for name in ("status.json", "runtimes.json"):
+        if (STATUS_FILE.parent / name).is_file() and (name != "status.json" or STATUS):
+            (Path(config["site_dir"]) / "facts").mkdir(exist_ok=True)
+            shutil.copyfile(STATUS_FILE.parent / name, Path(config["site_dir"]) / "facts" / name)
 

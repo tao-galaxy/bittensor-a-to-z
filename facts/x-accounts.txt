@@ -1,0 +1,4 @@
+# The X accounts the weekly review reads (scripts/read_x.py): one per line.
+# Their posts say where to look; the chain and the code decide what is true.
+opentensor      # the Opentensor Foundation
+const_reborn    # Jacob Steeves, known as Const

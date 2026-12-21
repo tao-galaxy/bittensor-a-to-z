@@ -1,0 +1,66 @@
+# Every Monday, opens an issue labelled weekly-review: what changed in Bittensor during the
+# week (the chain, the chain's code, announcements on X) and what in the book it may affect,
+# plus the book's oldest figures. Contributors work from it; scripts/weekly_review.py explains it.
+name: Weekly review
+
+on:
+  schedule:
+    - cron: "37 6 * * 1"   # Mondays at 06:37 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  x:
+    name: Read X through Desearch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The Desearch key is a secret of the x-reader environment, which only main can use.
+    # This job installs nothing and runs Python's standard library only, so the key never
+    # meets downloaded code. Its actions are pinned to exact commits.
+    environment: x-reader
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Read the posts of the accounts in facts/x-accounts.txt
+        env:
+          DESEARCH_API_KEY: ${{ secrets.DESEARCH_API_KEY }}
+        run: python3 -I scripts/read_x.py --days 7 --max-usd 0.10 --out x.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: x-posts
+          path: x.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  review:
+    name: Open the weekly review
+    needs: x
+    # The review is opened even if X could not be read.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: x-posts
+      - run: pip install -r requirements.txt
+      - name: Write and open the review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f x.json ]; then x="--x x.json"; else x=""; fi
+          python scripts/weekly_review.py $x --issue
