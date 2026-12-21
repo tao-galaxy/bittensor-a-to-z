@@ -2,7 +2,7 @@
 title: "About this book"
 ---
 
-**What it is.** A guide to how Bittensor works, for readers who start from nothing. It describes the network as it stood on 16–18 November 2026; wherever a figure can change, its date is given. Bittensor's rules change often, so later editions will follow.
+**What it is.** A guide to how Bittensor works, for readers who start from nothing. It was first written from the network as it stood on 16–18 November 2026, and it is updated continuously as Bittensor changes. Wherever a figure can change, its date is given: the date says when it was true.
 
 **Not advice.** This book explains a technology and its economy. It is not financial, investment, legal or tax advice. Subnet tokens are volatile and can lose most or all of their value, as several examples in this book show. Do your own research, and never put in money you cannot afford to lose.
 

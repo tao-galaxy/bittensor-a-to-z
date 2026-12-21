@@ -12,16 +12,44 @@ Bittensor pays strangers all over the world to compete at useful work. It is one
 
 This book starts from nothing, gives a numbered source for every fact, and covers the crises and the criticism as openly as the promise. It doesn't tell you what to buy.
 
+## Why it is updated continuously
+
+Bittensor changes every few weeks. Between 16 November and 18 December 2026, its software went from version 490 to version 600, and those upgrades changed how transaction fees work, how a wallet's main key is replaced and what traders can do with subnet tokens. The first outside corrections to this book ([#13 to #16](https://github.com/tao-galaxy/bittensor-a-to-z/pulls?q=is%3Apr+is%3Aclosed+author%3ARapiiidooo)) were mostly about rules that had changed since it was written.
+
+A static book about Bittensor would be partly wrong within months. This one is meant to be updated continuously, like the protocol it describes, and its repository is built for that.
+
 ## How it stays up to date
 
-Bittensor changes every few weeks: between 16 November and 18 December 2026, its software went from version 490 to version 600. A book about it has to be updated continuously, and this one is built for that.
+The book follows three sources. The chain decides what is true; the code and the announcements say where to look.
+
+| Source | What it tells us | How it is followed |
+|---|---|---|
+| **Bittensor's chain** | What is true today: fees, limits, switches, timings | The rules the book states as true today are listed in [`facts/checks.yml`](facts/checks.yml), with the sentences that state them, and read from a public node of the chain every day. Each page shows when its rules were last checked, and Appendix B shows the chain's value beside each figure. A rule that changes opens an [out-of-date issue](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date) by itself. |
+| **The chain's code**, [opentensor/subtensor](https://github.com/opentensor/subtensor) on GitHub | What has changed, or is about to, and exactly how | Each new release is compared with the one before, and its changes are matched to the sentences of the book they affect. |
+| **Announcements on X**, from [@opentensor](https://x.com/opentensor) (the Opentensor Foundation's account) and [@const_reborn](https://x.com/const_reborn) (Jacob Steeves, known as Const) | What is planned and why, and how the community reads it | Read through [Desearch](https://desearch.ai) (Subnet 22). An announcement alone never changes a fact in the book: the chain or the code must confirm it, and X is cited only for who said what. |
+
+The principles behind it:
 
 - **Every fact has a date and a source.** A figure such as "128 subnets on 18 November 2026" stays true as a record of that day after the number changes. [Appendix B](docs/appendix-b-key-numbers-with-dates.md) collects the key numbers with their dates.
-- **The rules are checked against the chain every day.** What the book states as true today (a block every 12 seconds, the owner's 18% share, how shorts are funded) is listed in [`facts/checks.yml`](facts/checks.yml) and read from Bittensor's chain once a day. Each page shows when its rules were last checked, and Appendix B shows the chain's value beside each figure. When a rule changes, an issue labelled [out-of-date](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date) opens by itself.
+- **The chain is the ground truth.** When the documentation, an announcement and the chain disagree, the book follows the chain and the code, and says so.
 - **Subnets and trends are dated examples.** The chapters on revenue (18) and on today's subnets (24 to 26) use real subnets, each with its date, to show how subnets earn, succeed and fail. No script can check them. The mechanisms they illustrate change more slowly than the examples, and refreshing an example is one of the most useful contributions.
+- **Anyone can do what we do.** Each step can be run by anyone, with the AI model and the keys of their choice. The chain check needs no key at all.
 - **The site always shows the latest text.** The PDF is fixed for each edition.
 
-To help keep it current: fix an [out-of-date issue](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date), refresh a dated figure or example with a new source, or check one chapter against its sources, by hand or with your own AI agent. [Facts checked against the chain](https://tao-galaxy.github.io/bittensor-a-to-z/contribute/#facts-checked-against-the-chain) explains how to run the check yourself and how to add one.
+Today the chain check runs by itself, every day. The maintainers follow the code and X for now; this is becoming a weekly issue that lists what changed, which sentences it affects, and the dated examples due for a refresh, so that anyone can pick up the work.
+
+## How you can help keep it current
+
+| Role | What you do | Where to start |
+|---|---|---|
+| **Fixer** | Correct a sentence that no longer matches the chain, with a source | [Out-of-date issues](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date) |
+| **Watcher** | Spot a change first, such as a new release, a vote or an announcement, and say which pages it affects | [Report a problem](https://github.com/tao-galaxy/bittensor-a-to-z/issues/new?template=problem.yml) |
+| **Refresher** | Bring a dated figure or subnet example up to date, with a new source | [Appendix B](docs/appendix-b-key-numbers-with-dates.md), and the weekly list once it starts |
+| **Fact checker** | Check one chapter against its sources, by hand or with your AI agent | [`AGENTS.md`](AGENTS.md) and its `check-facts` guide |
+| **Expert reader** | If you build, mine, validate or invest on Bittensor, read the chapter about your part and correct it | **Edit this page**, at the bottom of each page |
+| **Check writer** | Turn a rule the book states into a check against the chain | [`facts/checks.yml`](facts/checks.yml) and [Facts checked against the chain](https://tao-galaxy.github.io/bittensor-a-to-z/contribute/#facts-checked-against-the-chain) |
+
+Allan, who started the book, reads every pull request and decides what goes in.
 
 ## It is open
 
