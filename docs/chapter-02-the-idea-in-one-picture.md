@@ -2,7 +2,7 @@
 title: "Chapter 2. The idea in one picture"
 ---
 
-**What you will learn:** what a subnet is, the five words you need for the rest of Part I (subnet, miner, validator, owner and token), and why competition sits at every level of Bittensor.
+**What you will learn:** what a subnet is, the six words you need for the rest of Part I (subnet, miner, validator, owner, staker and token), and why competition sits at every level of Bittensor.
 
 ### A network made of subnets
 
@@ -31,6 +31,8 @@ Inside every subnet, three kinds of participant play three different roles.
 | **Validator** | Tests the miners' work and scores each miner | To be paid for honest, accurate scoring |
 | **Owner** | Created the subnet and wrote its rules: what the task is and how it is scored | A competition that attracts good miners and that people value |
 
+A fourth group stands around these three: the **stakers**. Each subnet has its own token, explained later in this chapter; stakers buy it and place it behind a validator they trust. They do none of the subnet's work, but their backing gives validators their influence, and their buying and selling moves the token's price (Chapter 7).
+
 The names can mislead. A Bittensor *miner* is paid for work, like a Bitcoin miner, but the work is different: a Bitcoin miner spends electricity solving puzzles whose only use is to keep Bitcoin's shared record secure (Chapter 4), while a Bittensor miner does whatever useful job its subnet asks for. And a *validator* is not a passive checker: it is an active examiner that sends tasks, collects answers and decides scores.
 
 ### Competition at every level
@@ -57,7 +59,7 @@ These newly created TAO are the prize money of the whole system. They do not go 
 
 **First, the new TAO is shared between the subnets.** Each subnet has its own token, which people can buy and sell for TAO in that subnet's own market. The price of a subnet's token goes up when people want to own a piece of that particular competition and down when they do not, and that price is how the network "sees" which subnets people value: this is what the book means when it says the market values a subnet. Subnets whose tokens are priced higher receive a larger share of the new TAO. That TAO is not handed to anyone; it is added to the subnet's market, where it supports the token's price. How the network decides each subnet's share is one of the most important questions in this book, and Part IV explains it, under the name *dynamic TAO*, from scratch.
 
-**Second, inside each subnet, participants are paid in the subnet's own token.** Every subnet creates new units of its token and splits them between its miners, validators and owner according to the scores. A participant who wants TAO sells those tokens in the subnet's market. So a miner's pay is the number of subnet tokens earned times the price of each: 100 tokens earned in a day, at 0.01 TAO each, are worth 1 TAO. Chapter 3 follows this on an example.
+**Second, inside each subnet, participants are paid in the subnet's own token.** Every subnet creates new units of its token and splits them between its miners, validators and owner according to the scores. A participant who wants TAO sells those tokens in the subnet's market. So a miner's pay is the number of subnet tokens earned times the price of each: 100 tokens earned in a day, at 0.01 TAO each, are worth 1 TAO. On most subnets, the main buyers of those tokens are the stakers (Chapter 17). Chapter 3 follows this on an example.
 
 These two steps are the two levels of competition from earlier in this chapter. Subnets compete with each other for **new TAO**. Inside each subnet, participants compete for its **new subnet tokens**, which Bittensor calls **alpha** (Chapter 4 comes back to the name). Much of this book is about how those two competitions are scored, and how people try to win them.
 
@@ -106,7 +108,7 @@ Each of those properties has a weakness, which later parts examine.
 ### Summary
 
 - Bittensor is a network made of **subnets**: 128 separate competitions in November 2026, each about one kind of task, open to anyone, and scored and paid around the clock.
-- **Miners** do the work, **validators** score it, and **owners** write the rules.
+- **Miners** do the work, **validators** score it, and **owners** write the rules. **Stakers** back the validators and buy the subnet's token.
 - **TAO** is Bittensor's currency. New TAO is created every 12 seconds, with a hard cap of 21 million, and is used as prize money.
 - Pay comes in two steps: new TAO is shared between subnets according to the price of each subnet's token and goes into that subnet's market; each subnet then pays its participants in its own token, so a participant's pay is the tokens earned times their price.
 - Competition works at both levels: subnets compete with each other for new TAO, and participants inside each subnet compete for its new tokens, called alpha.
