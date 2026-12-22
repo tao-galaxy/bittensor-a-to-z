@@ -124,15 +124,18 @@
     - {page: appendix-a-glossary, text: "A hotkey's subnet tokens plus 0.18 × its root TAO"}
     - {page: appendix-b-key-numbers-with-dates, text: "0.18 per TAO"}
 
-- id: fees-burned
+# Since version 601 (21 December 2026), ordinary transaction fees go to the block producer
+# (pallets/transaction-fee/src/lib.rs, TransactionFeeHandler). No stored value says so, so that
+# fact is checked against the code. RemovalMode now decides a fee's fate only when no producer
+# can be paid; it still decides the TAO taken by the pool tax.
+- id: removed-tao-burned
   kind: rule
-  label: Transaction fees are burned, not recycled
+  label: TAO taken out of circulation is burned, not recycled
   read: {storage: SubtensorModule.RemovalMode}
   expect: Burn
   show: "{value}"
   book:
-    - {page: chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes, text: "since an upgrade on 16 December 2026 they are burned"}
-    - {page: chapter-12-where-tao-comes-from, text: "ordinary transaction fees are burned"}
+    - {page: chapter-13-subnet-tokens-pools-and-prices, text: "burning the TAO and recycling the tokens"}
 
 - id: shorts-take-from-pool
   kind: rule
@@ -181,10 +184,13 @@
   book:
     - {page: chapter-05-miners, text: "a ceiling, always above 0.1 TAO"}
 
+# Since version 601, the chain charges TransactionFeeParameters.ColdkeySwapCost, which root can
+# change (utils/misc.rs, get_key_swap_cost); the constant SubtensorModule.KeySwapCost is only a
+# fallback this runtime never reaches.
 - id: key-swap-cost
   kind: rule
   label: Cost of replacing a coldkey
-  read: {constant: SubtensorModule.KeySwapCost}
+  read: {storage: TransactionFeeParameters.ColdkeySwapCost}
   scale: 1e9
   expect: 0.1
   show: "{value:g} TAO"
