@@ -2,7 +2,8 @@
 
 Run after `mkdocs build`, from the root of this repository:
 
-    python3 scripts/check_site.py
+    python3 scripts/check_site.py              the PDF may be missing (it needs Chrome to build)
+    python3 scripts/check_site.py --with-pdf   the PDF must be there: the workflows build it first
 
 It fails (exit code 1) and lists every problem if any of these is wrong:
   - each page of the book and the landing page was built, and the sitemap lists
@@ -16,7 +17,9 @@ It fails (exit code 1) and lists every problem if any of these is wrong:
   - every page carries the licence, "Not financial advice", the canonical
     address, a description and the share image;
   - every link inside the site leads to a page that exists, and the landing
-    page has no slot left unfilled;
+    page has no slot left unfilled. The PDF (extra.pdf in mkdocs.yml) is built
+    by scripts/build_pdf.py, not kept in git: without --with-pdf, a PDF not
+    built yet is reported in one line and is not a problem;
   - the files for AI agents are there: llms.txt lists every page, and each
     page is also served as plain Markdown, with its notes.
 """
@@ -29,6 +32,7 @@ from urllib.parse import unquote, urljoin, urlparse
 from book import PAGES, ROOT, SITE_URL, Page
 
 SITE = ROOT / "site"
+PDF = SITE / "assets" / re.search(r"^\s+pdf:\s*(\S+)", (ROOT / "mkdocs.yml").read_text(encoding="utf-8"), re.M).group(1)
 
 FENCE = re.compile(r"^```.*?^```", re.M | re.S)
 BARE_URL = re.compile(r"(?<!\]\()https?://[^\s)]+")
@@ -117,6 +121,8 @@ def check_every_page(path: Path, problems: list[str]) -> None:
         target = (path.parent / unquote(href)).resolve()
         if target.is_dir():
             target = target / "index.html"
+        if target == PDF:
+            continue  # checked once, in main()
         if not target.exists():
             problems.append(f"{name}: broken link to {href}")
 
@@ -155,6 +161,12 @@ def main() -> int:
             problems.append(f"{page.slug}/index.md: missing, or without its notes")
     if not (SITE / "llms-full.txt").is_file():
         problems.append("llms-full.txt: missing")
+
+    if not PDF.is_file():
+        if "--with-pdf" in sys.argv:
+            problems.append(f"{PDF.relative_to(SITE).as_posix()}: missing. Build it first: python3 scripts/build_pdf.py")
+        else:
+            print("Note: the PDF was not built here, so its link was not checked (publish.yml builds it first).")
 
     robots = SITE / "robots.txt"
     if not robots.exists() or f"Sitemap: {SITE_URL}sitemap.xml" not in robots.read_text(encoding="utf-8"):

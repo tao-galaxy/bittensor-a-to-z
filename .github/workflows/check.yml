@@ -36,11 +36,12 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
         # Reads a public node: no key. A rule that no longer holds fails only if this pull request changes its page.
         run: python scripts/check_chain.py --changed-since "$BASE"
+      - name: Build the PDF
+        # Before the site, as publish.yml does, so the site serves it and its link is checked.
+        run: |
+          sudo apt-get install -y -qq poppler-utils > /dev/null
+          python scripts/build_pdf.py
       - name: Build the site
         run: mkdocs build --strict
       - name: Check the site
-        run: python scripts/check_site.py
-      - name: Build the PDF
-        run: |
-          sudo apt-get install -y -qq poppler-utils > /dev/null
-          python scripts/build_pdf.py "$RUNNER_TEMP/book.pdf"
+        run: python scripts/check_site.py --with-pdf
