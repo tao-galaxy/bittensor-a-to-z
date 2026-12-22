@@ -2,13 +2,13 @@
 title: "Chapter 24. A map of today's subnets"
 ---
 
-**What you will learn:** what the 128 subnets actually produce, how their work is checked, and where the money goes.
+**What you will learn:** what the 128 subnets of November 2026 actually produce, how their work is checked, and where the money goes.
 
 All figures in this chapter come from a census of the 128 subnets made for this book's research on 18 November 2026, unless stated otherwise. Each subnet was classified by what its miners produce and how validators check it, from its code, documents and on-chain data. Classifications are judgements, of medium confidence on average.[^census]
 
 ### What subnets produce
 
-The 128 subnets fall into five broad groups.
+In November 2026 the 128 subnets fell into five broad groups.
 
 | Group | What miners produce | Subnets | Share of new TAO |
 |---|---|---|---|

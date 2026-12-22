@@ -58,6 +58,8 @@
   appendix_b: New TAO per block
   book:
     - {page: appendix-b-key-numbers-with-dates, text: "0.5 (3,600 a day)"}
+    - {page: chapter-02-the-idea-in-one-picture, text: "Each of those 12-second steps creates half a TAO"}
+    - {page: chapter-12-where-tao-comes-from, text: "Each block creates 0.5 TAO."}
 
 - id: network-immunity
   kind: rule
@@ -96,6 +98,7 @@
     - {page: chapter-06-validators, text: "validators keep a **take** of 0–18% on their stakers' earnings"}
     - {page: chapter-15-how-a-subnet-splits-its-own-tokens, text: "validators keep a take of 0–18%"}
     - {page: appendix-a-glossary, text: "The share (0–18%) of stakers' earnings"}
+    - {page: chapter-06-validators, text: "between 0% and 18%, set by each validator."}
     - {page: appendix-b-key-numbers-with-dates, text: "| Validator take | 0–18% |"}
 
 - id: validator-take-min
@@ -110,6 +113,7 @@
     - {page: chapter-06-validators, text: "validators keep a **take** of 0–18% on their stakers' earnings"}
     - {page: chapter-15-how-a-subnet-splits-its-own-tokens, text: "validators keep a take of 0–18%"}
     - {page: appendix-a-glossary, text: "The share (0–18%) of stakers' earnings"}
+    - {page: chapter-06-validators, text: "between 0% and 18%, set by each validator."}
 
 - id: root-weight
   kind: rule
@@ -209,7 +213,43 @@
   book:
     - {page: chapter-05-miners, text: "at least 64, and at most 256"}
 
-# Dated figures: shown next to the book's figure in Appendix B, never a failure.
+- id: subnet-limit
+  kind: rule
+  label: Limit on subnets
+  read: {storage: SubtensorModule.SubnetLimit}
+  expect: 160
+  show: "limit {value}"
+  appendix_b: Number of subnets
+  book:
+    - {page: chapter-08-subnet-owners, text: "Bittensor allows at most 160 subnets."}
+    - {page: chapter-08-subnet-owners, text: "Bittensor allows at most 160 subnets; there were 142 in December 2026."}
+    - {page: chapter-19-the-life-of-a-subnet, text: "142 of the 160 places were taken"}
+    - {page: appendix-b-key-numbers-with-dates, text: "at most 160, a limit raised from 128 by 26 November 2026"}
+
+# FeeRate is a share out of 65,535: 33 is about 0.05%. Each subnet's pool has its own.
+- id: trade-fee
+  kind: rule
+  label: Fee on each trade in a subnet's pool
+  read: {values: Swap.FeeRate}
+  expect: [33]
+  show: "{value} out of 65,535"
+  appendix_b: Trade fee
+  book:
+    - {page: chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes, text: "about 0.05% of the amount."}
+    - {page: chapter-13-subnet-tokens-pools-and-prices, text: "Each trade pays a small fee, about 0.05%,"}
+    - {page: appendix-b-key-numbers-with-dates, text: "| Trade fee | about 0.05% |"}
+
+# Kappa is a share out of 65,535: 32,767 is 0.5.
+- id: kappa
+  kind: rule
+  label: Kappa on every subnet
+  read: {values: SubtensorModule.Kappa}
+  expect: [32767]
+  show: "{value} out of 65,535"
+  book:
+    - {page: chapter-21-yuma-consensus-step-by-step, text: "kappa, 0.5 on all subnets,"}
+
+# Figures: they never fail. With expect and book, the weekly review lists each one that moved, with its sentences.
 
 - id: runtime
   kind: dated
@@ -222,15 +262,30 @@
   kind: dated
   label: Number of subnets
   read: {subnets: true}
+  expect: 142
   show: "{value} subnets"
   appendix_b: Number of subnets
+  book:
+    - {page: chapter-02-the-idea-in-one-picture, text: "In December 2026 there were 142 subnets, each with a number, from 1 to 142."}
+    - {page: chapter-02-the-idea-in-one-picture, text: "Subnet 1 Subnet 2 ... Subnet 142"}
+    - {page: chapter-02-the-idea-in-one-picture, text: "142 separate competitions in December 2026"}
+    - {page: chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes, text: "which in December 2026 was all 142 of them"}
+    - {page: chapter-05-miners, text: "127 of the 142 subnets had 256 slots each."}
+    - {page: chapter-08-subnet-owners, text: "In December 2026 there were 142, so a new subnet could be added without removing any."}
+    - {page: chapter-08-subnet-owners, text: "there were 142 in December 2026."}
+    - {page: chapter-14-how-the-network-shares-out-new-tao, text: "among its subnets, 142 in December 2026."}
+    - {page: chapter-19-the-life-of-a-subnet, text: "In December 2026, 142 of the 160 places were taken"}
+    - {page: chapter-28-launching-a-subnet, text: "Miners choose among 142 subnets (December 2026)"}
+    - {page: appendix-b-key-numbers-with-dates, text: "| Number of subnets | 142 (December 2026)"}
 
-- id: subnet-limit
+- id: registration-open
   kind: dated
-  label: Limit on subnets
-  read: {storage: SubtensorModule.SubnetLimit}
-  show: "limit {value}"
-  appendix_b: Number of subnets
+  label: Subnets open to registration
+  read: {count: {map: SubtensorModule.NetworkRegistrationAllowed, equals: true}}
+  expect: 142
+  show: "open on {value} subnets"
+  book:
+    - {page: chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes, text: "which in December 2026 was all 142 of them"}
 
 - id: tao-issued
   kind: dated
@@ -239,6 +294,10 @@
   scale: 1e15
   show: "{value:.2f} million"
   appendix_b: TAO issued
+  expect: 11.9
+  within: 0.05
+  book:
+    - {page: appendix-b-key-numbers-with-dates, text: "about 11.9 million (December 2026)"}
 
 - id: pool-tax
   kind: dated
@@ -254,6 +313,11 @@
   read: {count: {map: SubtensorModule.MaxAllowedUids, equals: 256}}
   show: "256 on {value} subnets"
   appendix_b: Slots per subnet
+  expect: 127
+  book:
+    - {page: chapter-05-miners, text: "127 of the 142 subnets had 256 slots each."}
+    - {page: chapter-20-slots, text: "127 subnets had 256 slots, three had 64, and twelve had between 82 and 2,500."}
+    - {page: appendix-b-key-numbers-with-dates, text: "256 on 127 subnets (December 2026)"}
 
 - id: immunity-5000
   kind: dated
@@ -261,6 +325,10 @@
   read: {count: {map: SubtensorModule.ImmunityPeriod, equals: 5000}}
   show: "5,000 blocks on {value} subnets"
   appendix_b: Newcomer immunity
+  expect: 80
+  book:
+    - {page: chapter-20-slots, text: "this was 5,000 blocks, about 17 hours, on 80 subnets"}
+    - {page: appendix-b-key-numbers-with-dates, text: "5,000 blocks (about 17 hours) on 80 subnets (December 2026)"}
 
 - id: permits-64
   kind: dated
@@ -268,6 +336,10 @@
   read: {count: {map: SubtensorModule.MaxAllowedValidators, equals: 64}}
   show: "64 on {value} subnets"
   appendix_b: Validator permits
+  expect: 130
+  book:
+    - {page: chapter-20-slots, text: "64 per subnet on 130 subnets in December 2026."}
+    - {page: appendix-b-key-numbers-with-dates, text: "64 on most subnets"}
 
 - id: tempo-360
   kind: dated
@@ -275,6 +347,10 @@
   read: {count: {map: SubtensorModule.Tempo, equals: 360}}
   show: "360 blocks on {value} subnets"
   appendix_b: Round length
+  expect: 137
+  book:
+    - {page: chapter-22-the-owners-toolbox, text: "(360 blocks on 137 subnets in December 2026)"}
+    - {page: appendix-b-key-numbers-with-dates, text: "360 blocks (about 72 minutes) on 137 subnets (December 2026)"}
 
 - id: commit-reveal
   kind: dated
@@ -282,3 +358,28 @@
   read: {count: {map: SubtensorModule.CommitRevealWeightsEnabled, equals: true}}
   show: "on in {value} subnets"
   appendix_b: Commit-reveal
+  expect: 101
+  book:
+    - {page: chapter-06-validators, text: "In December 2026, 101 subnets had it switched on."}
+    - {page: chapter-21-yuma-consensus-step-by-step, text: "It was on in 101 subnets in December 2026."}
+    - {page: appendix-b-key-numbers-with-dates, text: "on in 101 subnets (December 2026)"}
+
+- id: yuma3
+  kind: dated
+  label: Subnets with Yuma 3 on
+  read: {count: {map: SubtensorModule.Yuma3On, equals: true}}
+  expect: 52
+  show: "on in {value} subnets"
+  book:
+    - {page: chapter-21-yuma-consensus-step-by-step, text: "It was on in 52 subnets in December 2026."}
+    - {page: chapter-21-yuma-consensus-step-by-step, text: "**Yuma 3** (52 subnets in December 2026)"}
+
+- id: liquid-alpha
+  kind: dated
+  label: Subnets with liquid alpha on
+  read: {count: {map: SubtensorModule.LiquidAlphaOn, equals: true}}
+  expect: 8
+  show: "on in {value} subnets"
+  book:
+    - {page: chapter-21-yuma-consensus-step-by-step, text: "was on in 8 subnets in December 2026."}
+    - {page: chapter-21-yuma-consensus-step-by-step, text: "**liquid alpha** (8)"}

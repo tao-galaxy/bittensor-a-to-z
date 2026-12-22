@@ -2,18 +2,18 @@
 title: "Appendix B. Key numbers, with dates"
 ---
 
-All figures as of 16–18 November 2026 unless stated. They change; check them before relying on them.
+Rules (timings, fees, limits) are written without a date and checked against the chain every week. Figures carry the date they were read; a figure whose row gives no date was read on 16–18 November 2026. They change; check them before relying on them.
 
 | Number | Value | Chapter |
 |---|---|---|
 | Time per block | 12 seconds; 7,200 blocks a day | 4 |
 | New TAO per block | 0.5 (3,600 a day) | 12 |
 | TAO supply cap | 21 million | 12 |
-| TAO issued | about 11.73 million | 12 |
+| TAO issued | about 11.9 million (December 2026) | 12 |
 | Next TAO halving | expected around late 2029 | 12 |
 | TAO price | $189.67 (down 29% over 30 days) | 12 |
 | Value of new TAO | about $683,000 a day; about $249 million a year | 12, 18 |
-| Number of subnets | 128, then the maximum; all taken. The limit was raised to 160 by 26 November 2026[^ts-limit] | 8, 23 |
+| Number of subnets | 142 (December 2026); at most 160, a limit raised from 128 by 26 November 2026[^ts-limit][^chain-weekly] | 8, 23 |
 | Subnet registration cost | about 86 TAO paid (9–15 November); asking price about 136 TAO on 16 November | 8, 19 |
 | Protection of a new subnet | 60 days (432,000 blocks) | 8, 19 |
 | New subnet tokens per block | 1 per subnet (7,200 a day) | 15 |
@@ -27,14 +27,14 @@ All figures as of 16–18 November 2026 unless stated. They change; check them b
 | Share of new TAO used for chain buys | 72% | 14 |
 | Gate threshold | about 0.9% of all subnets' combined claims | 14 |
 | Concentration of new TAO | top 10 subnets 64.9%, top 20 86.0%; 32 subnets none | 14 |
-| Slots per subnet | 256 on 116 subnets | 20 |
+| Slots per subnet | 256 on 127 subnets (December 2026) | 20 |
 | Slot price | 0.0005–3.16 TAO; median 0.022 | 20 |
-| Newcomer immunity | 5,000 blocks (about 17 hours) on 67 subnets | 20 |
+| Newcomer immunity | 5,000 blocks (about 17 hours) on 80 subnets (December 2026) | 20 |
 | Validator permits | 64 on most subnets; stake weight above 1,000 | 6, 20 |
 | Weight of root TAO in each subnet | 0.18 per TAO | 9, 20 |
 | Validator take | 0–18% | 6 |
-| Round length | 360 blocks (about 72 minutes) on 124 subnets | 21 |
-| Commit-reveal | on in 93 subnets | 21 |
+| Round length | 360 blocks (about 72 minutes) on 137 subnets (December 2026) | 21 |
+| Commit-reveal | on in 101 subnets (December 2026) | 21 |
 | Coldkey swap delay | 5 days (36,000 blocks); none since 10 December 2026 | 4 |
 | Subnets with paying customers | 23, according to Const (September 2026) | 10 |
 | Self-reported company revenue | about $53.6 million a year for 7 subnets (Lium $35.5 million) | 10, 18 |
@@ -45,3 +45,4 @@ All figures as of 16–18 November 2026 unless stated. They change; check them b
 | Live software version | 490 on 16 November 2026 (491 the next day; 502 by 10 December; 506 on 15 December; 600 from 18 December) | 11 |
 
 [^ts-limit]: Chain storage `SubtensorModule.SubnetLimit` = 160, read through the Taostats RPC on 11 December 2026; Taostats subnet registrations (`/v1/subnets/registrations`), read 11 December 2026: subnets 129 to 136 registered from 26 November to 9 December 2026.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,640 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On` and `LiquidAlphaOn`. `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

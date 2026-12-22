@@ -8,7 +8,7 @@ title: "Chapter 12. Where TAO comes from"
 
 Every 12 seconds, when a new block is added to the chain, the network creates new TAO out of nothing. Nobody pays for it: it is written into the record by the chain's own rules. This creation of new tokens is called **emission**.
 
-In November 2026 each block created 0.5 TAO.[^ts-net] With 7,200 blocks a day, that is 3,600 new TAO a day.
+Each block creates 0.5 TAO.[^ts-net] With 7,200 blocks a day, that is 3,600 new TAO a day.
 
 ### A fixed limit and halvings
 

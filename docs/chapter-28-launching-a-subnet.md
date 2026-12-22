@@ -19,7 +19,7 @@ An owner can pay the registration cost alone, or raise it through a **crowdloan*
 ### Before registering
 
 - **Write and test the mechanism first.** The protected period is only 60 days, and the clock starts at registration. Bittensor's developers provide tools to run a copy of the main chain on one's own computer, with the real rules, so that a mechanism can be tested on realistic conditions before launch.[^code-clone]
-- **Prepare the miners' side:** clear instructions, a working example miner, a description of the scoring. Miners choose among 128 subnets; the clearest ones attract them first.
+- **Prepare the miners' side:** clear instructions, a working example miner, a description of the scoring. Miners choose among 142 subnets (December 2026); the clearest ones attract them first.[^chain-weekly]
 - **Prepare the product side:** who will buy the output, and how revenue will reach the token (buybacks, gamma). Stakers increasingly ask.
 
 ### Launch week
@@ -80,3 +80,4 @@ Twelve subnets were registered between 4 October and 15 November 2026, each repl
 [^docs-conviction]: Bittensor documentation, "Conviction" (https://www.bittensor.com/docs/guides/conviction); Taostats documentation, "Conviction"; chain storage read 16 November 2026.
 
 [^ts-subnets]: Taostats, subnet data (each subnet's settings, emission, token split, registration prices), read 16 November 2026, blocks about 9,520,200 to 9,520,750, with chain storage read the same day.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,640 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On` and `LiquidAlphaOn`. `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

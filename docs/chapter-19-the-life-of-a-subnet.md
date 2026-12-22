@@ -8,7 +8,7 @@ title: "Chapter 19. The life of a subnet"
 
 A subnet starts when someone pays its registration cost (Chapter 8). The cost moves with demand: it doubles each time anyone registers a subnet, then falls back steadily over the next four days (28,800 blocks). On 16 November 2026 it stood at about 136 TAO; the four registrations of 9 to 15 November had each paid about 86 TAO.[^ts-reg]
 
-The TAO paid becomes the first content of the new subnet's pool (Chapter 13). The owner receives no tokens for it. Because all 128 places were taken in November 2026, each registration also removed an existing subnet (below).
+The TAO paid becomes the first content of the new subnet's pool (Chapter 13). The owner receives no tokens for it. Until the end of November 2026 all 128 places were taken, so each registration also removed an existing subnet (below). In December 2026, 142 of the 160 places were taken, so a registration no longer removed one.[^ts-limit][^chain-weekly]
 
 ### Switching on
 
@@ -82,3 +82,5 @@ Between 4 October and 15 November 2026, 12 new subnets were registered, each rep
 [^docs-subnets]: Bittensor documentation, "Subnets" guide (https://www.bittensor.com/docs/guides/subnets) (registration, removal and dissolution, crowdloans and leases, trimming).
 
 [^census]: Census of all 128 subnets, made during the research for this book on 18 November 2026 from each subnet's code, documentation and on-chain identity, and a Taostats snapshot of the same day. Classifications are judgements. Not published.
+[^ts-limit]: Chain storage `SubtensorModule.SubnetLimit` = 160, read through the Taostats RPC on 11 December 2026; Taostats subnet registrations (`/v1/subnets/registrations`), read 11 December 2026: subnets 129 to 136 registered from 26 November to 9 December 2026.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,640 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On` and `LiquidAlphaOn`. `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

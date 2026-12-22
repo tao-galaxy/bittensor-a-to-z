@@ -12,9 +12,9 @@ The oldest subnets paid on other terms. Before subnets had their own tokens, the
 
 The owner then writes the subnet's rules, usually as software that miners and validators run: what the task is, how validators test it, and how scores are calculated.
 
-### The 128-place limit
+### The limit on subnets
 
-In mid-November 2026 Bittensor allowed at most 128 subnets, and all 128 places were taken. So every new subnet had to replace an existing one. (At the end of November the limit was raised to 160, so for a while new subnets could be added without removing any; Chapter 23.) When someone registers a new subnet, the network removes the existing subnet whose token has had the lowest price, among those not currently protected.
+Bittensor allows at most 160 subnets.[^ts-limit] In December 2026 there were 142, so a new subnet could be added without removing any.[^chain-weekly] Until the end of November 2026 the limit was 128 and all 128 places were taken, so every new subnet had to replace an existing one (Chapter 23). When all places are taken, registering a new subnet removes the existing subnet whose token has had the lowest price, among those not currently protected.
 
 New subnets are protected for 60 days (432,000 blocks).[^ts-net] After that, a subnet whose token sinks to the bottom of the rankings can be removed the next time anyone registers. Between early October and mid-November 2026, twelve new subnets were registered, each replacing a removed one.[^ts-reg]
 
@@ -51,7 +51,7 @@ A subnet can be financed collectively: a **crowdloan** lets many people contribu
 ### Summary
 
 - An owner creates a subnet by paying a registration cost in TAO (about 86–136 TAO in mid-November 2026) and writes its rules.
-- In November 2026 there were only 128 places, so each new subnet replaced the lowest-priced unprotected one; new subnets are protected for 60 days.
+- Bittensor allows at most 160 subnets; there were 142 in December 2026. When all places are taken, each new subnet replaces the lowest-priced unprotected one; new subnets are protected for 60 days.
 - Owners control the rules, many settings, and how new tokens are split (owner share 0–33%, miners at least 33%).
 - Owners can lose their subnet through removal, penalties for withholding miners' pay, or a transfer of ownership to committed holders after a year.
 - On day one, the owner's validator holds most of the influence, by default.
@@ -73,3 +73,5 @@ A subnet can be financed collectively: a **crowdloan** lets many people contribu
 [^ts-subnets]: Taostats, subnet data (each subnet's settings, emission, token split, registration prices), read 16 November 2026, blocks about 9,520,200 to 9,520,750, with chain storage read the same day.
 
 [^chain-refund]: Chain storage read through archive nodes on 21 December 2026: `SubnetLocked` at block 4,920,350, and each owner's balance at blocks 4,920,350 and 4,920,351 (it rose by exactly the TAO locked on their subnet minus 1 TAO; subnet 1 had nothing locked); `NetworkRegisteredAt` then and at block 9,770,526 (unchanged for 50 subnets). Subtensor, `migrations/migrate_rao.rs`, https://github.com/RaoFoundation/subtensor/blob/v600/pallets/subtensor/src/migrations/migrate_rao.rs .
+[^ts-limit]: Chain storage `SubtensorModule.SubnetLimit` = 160, read through the Taostats RPC on 11 December 2026; Taostats subnet registrations (`/v1/subnets/registrations`), read 11 December 2026: subnets 129 to 136 registered from 26 November to 9 December 2026.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,640 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On` and `LiquidAlphaOn`. `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

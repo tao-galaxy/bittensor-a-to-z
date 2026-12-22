@@ -22,7 +22,7 @@ The settings an owner can change include:
 | Number of slots | How many miners and validators can take part (Chapter 20) |
 | Slot price rules and deposit | The slot price's floor and ceiling, and how fast it rises and falls; what share is a deposit |
 | Immunity | How long newcomers are protected |
-| Round length (tempo) | How often pay is calculated (360 blocks on 124 subnets) |
+| Round length (tempo) | How often pay is calculated (360 blocks on 137 subnets in December 2026)[^chain-weekly] |
 | Commit-reveal | Whether weights are hidden until the round ends |
 | Activity cutoff | How long a validator can go without sending weights before it counts as inactive |
 | Yuma version | Yuma 3, liquid alpha, or Null consensus (Chapter 21) |
@@ -105,3 +105,4 @@ Parts I to V explained how Bittensor is designed to work. The next question is w
 [^codesurvey]: Survey of validator code in the public repositories of the 32 subnets receiving the most TAO, made during the research for this book on 17 November 2026 (30 of the 32 publish code). Not published.
 
 [^ts-subnets]: Taostats, subnet data (each subnet's settings, emission, token split, registration prices), read 16 November 2026, blocks about 9,520,200 to 9,520,750, with chain storage read the same day.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,640 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On` and `LiquidAlphaOn`. `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

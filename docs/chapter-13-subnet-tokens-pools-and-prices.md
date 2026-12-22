@@ -44,7 +44,7 @@ Selling works the same way in reverse: each sale lowers the price. A small pool 
 
 Chapter 7 said that staking in a subnet means exchanging TAO for its token. Now it is clear what that means: staking is a purchase from the pool, and unstaking is a sale back to it. Every stake raises the subnet's price a little, and every unstake lowers it.
 
-Each trade pays a small fee, about 0.05% in November 2026, which goes to the approved operator that produced the block (Chapter 4).[^docs-pools] Moving stake between validators within the same subnet is not a trade and pays no such fee. Large traders can set a worst acceptable price, so that a trade fails rather than fills at a bad price, and can hide a pending trade from others until it is included in a block.[^docs-pools]
+Each trade pays a small fee, about 0.05%, which goes to the approved operator that produced the block (Chapter 4).[^docs-pools] Moving stake between validators within the same subnet is not a trade and pays no such fee. Large traders can set a worst acceptable price, so that a trade fails rather than fills at a bad price, and can hide a pending trade from others until it is included in a block.[^docs-pools]
 
 ### Where a pool's first funds come from
 

@@ -8,7 +8,7 @@ title: "Chapter 2. The idea in one picture"
 
 Bittensor is a network: computers run by many different people around the world, connected over the internet and following one shared set of rules. Inside it are many smaller networks, each organised around a single task. They are called sub-networks, or **subnets** for short.
 
-The network as a whole does not do the work: it keeps the accounts and pays out. The work happens inside the subnets. One might pay for weather forecasts, another for renting out computers, another for writing code. In November 2026 there were 128 subnets, each with a number, from 1 to 128.[^ts-subnets] Three real ones, as examples: subnet 51, Lium, rents out computers with powerful graphics cards; subnet 64, Chutes, serves AI models on demand; and subnet 8, Vanta, scores traders' buy-and-sell calls on their results.[^census] Chapter 24 maps all 128.
+The network as a whole does not do the work: it keeps the accounts and pays out. The work happens inside the subnets. One might pay for weather forecasts, another for renting out computers, another for writing code. In December 2026 there were 142 subnets, each with a number, from 1 to 142.[^chain-weekly] Three real ones, as examples: subnet 51, Lium, rents out computers with powerful graphics cards; subnet 64, Chutes, serves AI models on demand; and subnet 8, Vanta, scores traders' buy-and-sell calls on their results.[^census] Chapter 24 maps the 128 that existed in November 2026.
 
 ### A competition that never closes
 
@@ -51,7 +51,7 @@ Both levels of competition raise the questions every labour market has to answer
 
 Bittensor has its own currency, called **TAO**. Like dollars or euros, TAO can be bought, sold and sent from one person to another. Unlike dollars, nobody prints it at will: new TAO is created automatically, at a fixed pace written into the network's rules, and there will never be more than 21 million.[^code-coinbase]
 
-New TAO appears every 12 seconds. In November 2026, each of those 12-second steps created half a TAO, which adds up to 3,600 new TAO every day.[^ts-net] That pace is cut in half at set milestones, as Bitcoin's is, so the supply grows more and more slowly over time. Chapter 12 explains this in detail.
+New TAO appears every 12 seconds. Each of those 12-second steps creates half a TAO, which adds up to 3,600 new TAO every day.[^ts-net] That pace is cut in half at set milestones, as Bitcoin's is, so the supply grows more and more slowly over time. Chapter 12 explains this in detail.
 
 These newly created TAO are the prize money of the whole system. They do not go straight into anyone's pocket, though: they reach the participants in two steps.
 
@@ -75,7 +75,7 @@ Put together, the whole system looks like this:
                  │
        ┌─────────┼─────────┐
        ▼         ▼         ▼
-   Subnet 1   Subnet 2  ...  Subnet 128      each one a separate competition
+   Subnet 1   Subnet 2  ...  Subnet 142      each one a separate competition
        │
        ├─ Its share of new TAO goes into its token's market
        ├─ Validators test the miners' work and send scores to the network
@@ -107,7 +107,7 @@ Each of those properties has a weakness, which later parts examine.
 
 ### Summary
 
-- Bittensor is a network made of **subnets**: 128 separate competitions in November 2026, each about one kind of task, open to anyone, and scored and paid around the clock.
+- Bittensor is a network made of **subnets**: 142 separate competitions in December 2026, each about one kind of task, open to anyone, and scored and paid around the clock.
 - **Miners** do the work, **validators** score it, and **owners** write the rules. **Stakers** back the validators and buy the subnet's token.
 - **TAO** is Bittensor's currency. New TAO is created every 12 seconds, with a hard cap of 21 million, and is used as prize money.
 - Pay comes in two steps: new TAO is shared between subnets according to the price of each subnet's token and goes into that subnet's market; each subnet then pays its participants in its own token, so a participant's pay is the tokens earned times their price.
@@ -122,3 +122,4 @@ Each of those properties has a weakness, which later parts examine.
 [^code-coinbase]: Subtensor (Bittensor's chain software), version 490, emission code: `coinbase/run_coinbase.rs`, `coinbase/subnet_emissions.rs`, `coinbase/block_emission.rs`. https://github.com/RaoFoundation/subtensor/tree/v490
 
 [^ts-net]: Taostats, network statistics and parameters (supply, emission per block, staking totals, TAO price, network settings), read 16 November 2026, blocks 9,520,195 to 9,520,258. https://taostats.io
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,640 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On` and `LiquidAlphaOn`. `facts/checks.yml` in the book's repository lists each sentence and the item it reads.
