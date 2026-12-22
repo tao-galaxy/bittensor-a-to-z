@@ -215,6 +215,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/check_text.py
 .venv/bin/mkdocs build --strict && .venv/bin/python scripts/check_site.py
+.venv/bin/python scripts/build_pdf.py   # optional: the PDF, with Chrome and poppler-utils; build the site again to serve it
 .venv/bin/python scripts/check_chain.py --status facts/status.json   # the site then shows the results
 .venv/bin/mkdocs serve    # http://127.0.0.1:8000
 ```

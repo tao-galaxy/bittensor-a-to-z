@@ -82,7 +82,7 @@ jobs:
           sudo apt-get install -y -qq poppler-utils > /dev/null
           python scripts/build_pdf.py
       - run: mkdocs build --strict
-      - run: python scripts/check_site.py
+      - run: python scripts/check_site.py --with-pdf
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
