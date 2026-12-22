@@ -22,7 +22,7 @@ from scalecodec.base import RuntimeConfigurationObject, ScaleBytes
 from scalecodec.type_registry import load_type_registry_preset
 
 NODE = os.environ.get("BITTENSOR_NODE", "https://entrypoint-finney.opentensor.ai")
-AGENT = "bittensor-book-checks/1.0 (+https://github.com/tao-galaxy/bittensor-a-to-z)"
+AGENT = "bittensor-book-checks/1.0 (+https://github.com/taogalaxy-open/bittensor-a-to-z)"
 
 
 def twox(data: bytes, bits: int) -> bytes:

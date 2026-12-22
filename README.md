@@ -2,7 +2,7 @@
 
 **Bittensor, and the race to build AI in the open.** A free, open book that explains Bittensor from zero, to readers who know nothing about it and nothing about crypto. It is updated continuously: anyone can correct it, and the rules it describes are checked against Bittensor's chain every day.
 
-**[Read it online](https://tao-galaxy.github.io/bittensor-a-to-z/)** · [Download the PDF](docs/assets/May-the-Best-Mind-Win-Edition-1.pdf) · **[Contribute](CONTRIBUTING.md)**
+**[Read it online](https://taogalaxy-open.github.io/bittensor-a-to-z/)** · [Download the PDF](docs/assets/May-the-Best-Mind-Win-Edition-1.pdf) · **[Contribute](CONTRIBUTING.md)**
 
 > **Status: Edition 1, in open review.** We are looking for people who know a part of Bittensor well to read the chapter about it and correct it, before the public launch. Everyone whose change is accepted can be named in the book.
 
@@ -14,7 +14,7 @@ This book starts from nothing, gives a numbered source for every fact, and cover
 
 ## Why it is updated continuously
 
-Bittensor changes every few weeks. Between 16 November and 18 December 2026, its software went from version 490 to version 600, and those upgrades changed how transaction fees work, how a wallet's main key is replaced and what traders can do with subnet tokens. The first outside corrections to this book ([#13 to #16](https://github.com/tao-galaxy/bittensor-a-to-z/pulls?q=is%3Apr+is%3Aclosed+author%3ARapiiidooo)) were mostly about rules that had changed since it was written.
+Bittensor changes every few weeks. Between 16 November and 18 December 2026, its software went from version 490 to version 600, and those upgrades changed how transaction fees work, how a wallet's main key is replaced and what traders can do with subnet tokens. The first outside corrections to this book ([#13 to #16](https://github.com/taogalaxy-open/bittensor-a-to-z/pulls?q=is%3Apr+is%3Aclosed+author%3ARapiiidooo)) were mostly about rules that had changed since it was written.
 
 A static book about Bittensor would be partly wrong within months. This one is meant to be updated continuously, like the protocol it describes, and its repository is built for that.
 
@@ -24,7 +24,7 @@ The book follows three sources. The chain decides what is true; the code and the
 
 | Source | What it tells us | How it is followed |
 |---|---|---|
-| **Bittensor's chain** | What is true today: fees, limits, switches, timings | The rules the book states as true today are listed in [`facts/checks.yml`](facts/checks.yml), with the sentences that state them, and read from a public node of the chain every day. Each page shows when its rules were last checked, and Appendix B shows the chain's value beside each figure. A rule that changes opens an [out-of-date issue](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date) by itself. |
+| **Bittensor's chain** | What is true today: fees, limits, switches, timings | The rules the book states as true today are listed in [`facts/checks.yml`](facts/checks.yml), with the sentences that state them, and read from a public node of the chain every day. Each page shows when its rules were last checked, and Appendix B shows the chain's value beside each figure. A rule that changes opens an [out-of-date issue](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date) by itself. |
 | **The chain's code**, [RaoFoundation/subtensor](https://github.com/RaoFoundation/subtensor), formerly opentensor/subtensor, on GitHub | What has changed, or is about to, and exactly how | Each new release is compared with the one before, and the names it touches are matched to the source notes, and so to the pages, that cite them. Each new version of the chain's software is also compared with the last: its stored items and their defaults, its constants and the names of its calls. A change in logic shows only in the code. |
 | **Announcements on X**, from [@opentensor](https://x.com/opentensor) (the Opentensor Foundation's account) and [@const_reborn](https://x.com/const_reborn) (Jacob Steeves, known as Const) | What is planned and why, and how the community reads it | Read through [Desearch](https://desearch.ai) (Subnet 22). An announcement alone never changes a fact in the book: the chain or the code must confirm it, and X is cited only for who said what. |
 
@@ -36,18 +36,18 @@ The principles behind it:
 - **Anyone can do what we do.** Each step can be run by anyone, with the AI model and the keys of their choice. The chain check needs no key at all.
 - **The site always shows the latest text.** The PDF is fixed for each edition.
 
-The chain check runs by itself every day. Every Monday, an issue labelled [weekly-review](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=label%3Aweekly-review) brings the rest together: what changed on the chain, in the code and on X during the week, the pages it may affect, and the figures whose notes say they were read longest ago. Anyone can work from it, or produce the same review with their own AI and keys ([`AGENTS.md`](AGENTS.md)). Confirmed changes are listed in [Appendix H, What changed in Bittensor](docs/appendix-h-what-changed-in-bittensor.md).
+The chain check runs by itself every day. Every Monday, an issue labelled [weekly-review](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=label%3Aweekly-review) brings the rest together: what changed on the chain, in the code and on X during the week, the pages it may affect, and the figures whose notes say they were read longest ago. Anyone can work from it, or produce the same review with their own AI and keys ([`AGENTS.md`](AGENTS.md)). Confirmed changes are listed in [Appendix H, What changed in Bittensor](docs/appendix-h-what-changed-in-bittensor.md).
 
 ## How you can help keep it current
 
 | Role | What you do | Where to start |
 |---|---|---|
-| **Fixer** | Correct a sentence that no longer matches the chain, with a source | [Out-of-date issues](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date) |
-| **Watcher** | Spot a change first, such as a new release, a vote or an announcement, and say which pages it affects | The [weekly review](https://github.com/tao-galaxy/bittensor-a-to-z/issues?q=label%3Aweekly-review), or [Report a problem](https://github.com/tao-galaxy/bittensor-a-to-z/issues/new?template=problem.yml) |
+| **Fixer** | Correct a sentence that no longer matches the chain, with a source | [Out-of-date issues](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date) |
+| **Watcher** | Spot a change first, such as a new release, a vote or an announcement, and say which pages it affects | The [weekly review](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=label%3Aweekly-review), or [Report a problem](https://github.com/taogalaxy-open/bittensor-a-to-z/issues/new?template=problem.yml) |
 | **Refresher** | Bring a dated figure or subnet example up to date, with a new source | "Due for a refresh" in the weekly review, and [Appendix B](docs/appendix-b-key-numbers-with-dates.md) |
 | **Fact checker** | Check one chapter against its sources, by hand or with your AI agent | [`AGENTS.md`](AGENTS.md) and its `check-facts` guide |
 | **Expert reader** | If you build, mine, validate or invest on Bittensor, read the chapter about your part and correct it | **Edit this page**, at the bottom of each page |
-| **Check writer** | Turn a rule the book states into a check against the chain | [`facts/checks.yml`](facts/checks.yml) and [Facts checked against the chain](https://tao-galaxy.github.io/bittensor-a-to-z/contribute/#facts-checked-against-the-chain) |
+| **Check writer** | Turn a rule the book states into a check against the chain | [`facts/checks.yml`](facts/checks.yml) and [Facts checked against the chain](https://taogalaxy-open.github.io/bittensor-a-to-z/contribute/#facts-checked-against-the-chain) |
 
 Allan, who started the book, reads every pull request and decides what goes in.
 
@@ -55,21 +55,21 @@ Allan, who started the book, reads every pull request and decides what goes in.
 
 Bittensor is too large, and changes too fast, for one team to describe it alone. Anyone can correct or improve this book, through the same process as its founders: a pull request.
 
-1. Click **Edit this page** at the bottom of any page of [the book](https://tao-galaxy.github.io/bittensor-a-to-z/).
+1. Click **Edit this page** at the bottom of any page of [the book](https://taogalaxy-open.github.io/bittensor-a-to-z/).
 2. Make your change, with its source.
 3. Send it. Automatic checks run, and a person answers.
 
-No replacement text? [Report a problem](https://github.com/tao-galaxy/bittensor-a-to-z/issues/new?template=problem.yml). Something bigger, or a translation? [Propose it](https://github.com/tao-galaxy/bittensor-a-to-z/issues/new?template=proposal.yml). The rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+No replacement text? [Report a problem](https://github.com/taogalaxy-open/bittensor-a-to-z/issues/new?template=problem.yml). Something bigger, or a translation? [Propose it](https://github.com/taogalaxy-open/bittensor-a-to-z/issues/new?template=proposal.yml). The rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Use it with your AI agent
 
 People and AI agents wrote this book together, and yours is welcome to read it and improve it.
 
-- **Ask about Bittensor:** give your agent [`llms.txt`](https://tao-galaxy.github.io/bittensor-a-to-z/llms.txt), the map of the book.
-- **Build on Bittensor:** install the book as a skill. In Claude Code: `/plugin install bittensor-book --marketplace tao-galaxy/bittensor-a-to-z`
+- **Ask about Bittensor:** give your agent [`llms.txt`](https://taogalaxy-open.github.io/bittensor-a-to-z/llms.txt), the map of the book.
+- **Build on Bittensor:** install the book as a skill. In Claude Code: `/plugin install bittensor-book --marketplace taogalaxy-open/bittensor-a-to-z`
 - **Improve the book:** fork this repository, open it with your agent, and ask it to check the facts of one chapter. It finds its instructions in [`AGENTS.md`](AGENTS.md). If it finds a real mistake, you're in the book.
 
-[Use this book with your AI](https://tao-galaxy.github.io/bittensor-a-to-z/use-with-ai/) explains each of these.
+[Use this book with your AI](https://taogalaxy-open.github.io/bittensor-a-to-z/use-with-ai/) explains each of these.
 
 ## Contents
 
@@ -219,9 +219,9 @@ python3 -m venv .venv
 ## Hosting
 
 GitHub Pages serves the site from this repository, at
-`https://tao-galaxy.github.io/bittensor-a-to-z/`, the address set as `site_url`
+`https://taogalaxy-open.github.io/bittensor-a-to-z/`, the address set as `site_url`
 in `mkdocs.yml`. To move it to `book.taogalaxy.com`: add a CNAME record
-`book` → `tao-galaxy.github.io` in the taogalaxy.com DNS zone, set the custom
+`book` → `taogalaxy-open.github.io` in the taogalaxy.com DNS zone, set the custom
 domain in the repository's Pages settings, and change `site_url`. GitHub then
 redirects the old addresses to the new one.
 The site sets no cookies, has no analytics and loads nothing from other

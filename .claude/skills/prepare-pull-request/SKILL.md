@@ -12,4 +12,4 @@ description: Check a change to the book and prepare its pull request for the per
    - Is the passage about their own subnet, company or investment?
    - Do they want to be named in `docs/contributors.md`, and how? Add their line if so, with the AI used if they like.
 5. Show them the difference in plain words, the sources, and the text of the pull request, following `.github/PULL_REQUEST_TEMPLATE.md`. Say which AI was used and what they checked themselves. Don't write that they checked something they didn't.
-6. Wait for their yes. Then push a branch to their fork and open the pull request: `gh pr create --repo tao-galaxy/bittensor-a-to-z`. Without `gh`, give them the link to open it in the browser.
+6. Wait for their yes. Then push a branch to their fork and open the pull request: `gh pr create --repo taogalaxy-open/bittensor-a-to-z`. Without `gh`, give them the link to open it in the browser.

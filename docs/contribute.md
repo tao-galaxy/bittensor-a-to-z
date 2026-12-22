@@ -2,7 +2,7 @@
 title: "Contribute to this book"
 ---
 
-**This book is open.** Anyone can correct it or improve it: a miner, a student, a subnet owner, or someone who started reading yesterday. You don't need an invitation. The text is public at [github.com/tao-galaxy/bittensor-a-to-z](https://github.com/tao-galaxy/bittensor-a-to-z), and everyone goes through the same process, including the people who started it.
+**This book is open.** Anyone can correct it or improve it: a miner, a student, a subnet owner, or someone who started reading yesterday. You don't need an invitation. The text is public at [github.com/taogalaxy-open/bittensor-a-to-z](https://github.com/taogalaxy-open/bittensor-a-to-z), and everyone goes through the same process, including the people who started it.
 
 Bittensor is too large, and changes too fast, for one team to describe it alone. The people who know a part of it best are the ones who work in it every day.
 
@@ -30,7 +30,7 @@ You need a web browser and a free GitHub account. There is nothing to install.
 
 Automatic checks then look for broken notes and links, and someone from the team reads your proposal. Keep each pull request to one subject, so it can be accepted quickly.
 
-**Something bigger?** For a new chapter or a reorganisation, [open an issue](https://github.com/tao-galaxy/bittensor-a-to-z/issues/new/choose) first, so you don't write something that can't be used.
+**Something bigger?** For a new chapter or a reorganisation, [open an issue](https://github.com/taogalaxy-open/bittensor-a-to-z/issues/new/choose) first, so you don't write something that can't be used.
 
 **No replacement text?** Click **Report a problem** at the bottom of the page. Pointing at a problem is a contribution too.
 

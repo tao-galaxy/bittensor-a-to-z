@@ -2,7 +2,7 @@ site_name: May the Best Mind Win
 # The site's one address: share cards, canonical links, the sitemap and
 # robots.txt all come from it. To move to book.taogalaxy.com, change it here
 # and set the custom domain in the repository's Pages settings.
-site_url: https://tao-galaxy.github.io/bittensor-a-to-z/
+site_url: https://taogalaxy-open.github.io/bittensor-a-to-z/
 site_description: "Strangers all over the world are competing to build AI. Nobody hired them. How Bittensor works, and why it could fundamentally change who gets to build and own AI. A free, open book."
 site_author: taogalaxy
 copyright: >-
@@ -42,7 +42,7 @@ extra:
   pdf: May-the-Best-Mind-Win-Edition-1.pdf
   generator: false
   # Where "Edit this page", "Report a problem" and the contribute links lead.
-  repository: https://github.com/tao-galaxy/bittensor-a-to-z
+  repository: https://github.com/taogalaxy-open/bittensor-a-to-z
 
 extra_css:
   - stylesheets/book.css
