@@ -3,13 +3,14 @@
     python scripts/runtimes.py --out facts/runtimes.json            starts from the record on the site
     python scripts/runtimes.py --out facts/runtimes.json --from facts/runtimes.json
 
-Each version is recorded once, the first day it is seen, with what it offers (scripts/chain.py,
+Each version is recorded once, the first time it is seen, with what it offers (scripts/chain.py,
 surface): stored items and their defaults, constants and their values, calls. The weekly review
-(scripts/weekly_review.py) compares each new version with the one before. The daily run
-(.github/workflows/publish.yml) publishes the record at facts/runtimes.json on the site. A node
-that does not answer leaves the record as it was. If the record on the site cannot be read (three
-tries), nothing is written and the step fails: the site published that day has no record, the next
-run starts a new one, and the weekly review says where it starts.
+(scripts/weekly_review.py) compares each new version with the one before. The run that publishes
+the site (.github/workflows/publish.yml, every Monday and after every change) publishes the record
+at facts/runtimes.json on the site; a version live for a shorter time than between two runs is not
+recorded. A node that does not answer leaves the record as it was. If the record on the site cannot
+be read (three tries), nothing is written and the step fails: the site published then has no record,
+the next run starts a new one, and the weekly review says where it starts.
 """
 import argparse
 import datetime

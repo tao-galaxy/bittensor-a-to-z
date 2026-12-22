@@ -5,9 +5,10 @@
     python scripts/weekly_review.py --issue           opens it as an issue (needs the gh command)
 
 It has five parts:
-  - On the chain: the daily check's results, and what each new version of the chain's software
+  - On the chain: the weekly check's results (the rules that no longer hold and the figures that
+    moved, with the sentences that state them), and what each new version of the chain's software
     changed in its stored items and their defaults, its constants and the names of its calls (from
-    the record kept by scripts/runtimes.py; a version live for less than a day may be skipped, and
+    the record kept by scripts/runtimes.py; a version live for less than a week may be skipped, and
     the comparison then covers both). Changes in logic show only in the code;
   - In the code: each new release of the chain's code (github.com/RaoFoundation/subtensor), and the
     names the book's source notes cite that the release touches, with their pages;
@@ -111,21 +112,40 @@ def cited_names() -> dict:
     return names
 
 
+def book_places() -> dict:
+    """The sentences each check in facts/checks.yml names: {id: [(page, text)]}."""
+    checks = yaml.safe_load((ROOT / "facts" / "checks.yml").read_text(encoding="utf-8")) or []
+    return {check["id"]: [(place.get("page"), place.get("text")) for place in check.get("book") or []]
+            for check in checks if isinstance(check, dict) and check.get("id")}
+
+
 def chain_part(status, record, since: datetime.date) -> list:
     out = ["## On the chain", ""]
     if not status:
-        out += ["The daily check's results could not be read.", ""]
+        out += ["The weekly check's results could not be read.", ""]
     else:
         rules = [r for r in status["checks"] if r.get("kind") == "rule"]
         changed = [r for r in rules if r.get("holds") is False]
         unread = [r for r in rules if r.get("holds") is None]
         earlier = [r for r in rules if r.get("holds") is True and r.get("date") != status["date"]]
-        out.append(f"Daily check of {status['date']} (block {status['block']:,}, software version {status['runtime']}): "
+        figures = [r for r in status["checks"] if r.get("kind") == "dated" and r.get("current") is not None]
+        moved = [r for r in figures if r["current"] is False]
+        out.append(f"Check of {status['date']} (block {status['block']:,}, software version {status['runtime']}): "
                    f"{len(rules) - len(changed) - len(unread)} of the {len(rules)} rules the book states hold"
-                   + (f" ({len(earlier)} of them as last read on an earlier day)." if earlier else "."))
+                   + (f" ({len(earlier)} of them as last read on an earlier day)" if earlier else "")
+                   + (f"; {len(figures) - len(moved)} of the {len(figures)} figures it gives still match the chain." if figures else "."))
+        places = book_places()
+
+        def sentences(r) -> list:
+            return [f'  - {page}: "{text}"' for page, text in places.get(r["id"], [])]
         for r in changed:
             out.append(f"- **No longer holds: {r['label']}.** The book says {r.get('expect')!r}; the chain says {r.get('shown')}. "
-                       f"Pages: {', '.join(r.get('pages', []))}. An `out-of-date` issue is open for it.")
+                       "Correct these sentences, then the check's `expect`:")
+            out += sentences(r)
+        for r in moved:
+            out.append(f"- **Moved: {r['label']}.** The book says {r.get('expect')!r}; the chain now shows {r.get('shown')}. "
+                       "Give the new figure and month in these sentences, then the check's `expect`:")
+            out += sentences(r)
         for r in unread:
             out.append(f"- Could not be read: {r['label']}.")
         out.append("")
@@ -241,7 +261,7 @@ def code_part(since: datetime.date, token: str | None) -> list:
                 notes, checks = {}, []
                 for title, label in sorted(touched[name]):
                     if title == "facts/checks.yml":
-                        checks.append(f"daily check `{label}`")
+                        checks.append(f"check `{label}`")
                     else:
                         notes.setdefault(label, []).append(title)
                 listed = [f"note `[^{label}]` ({', '.join(short(t) for t in sorted(titles, key=lambda t: ORDER.get(t, 999)))})"
@@ -334,7 +354,8 @@ def how_part() -> list:
             "3. Correct the sentence with a source note (the version, the file and the function, or the chain's storage "
             "item and block), and update its check in `facts/checks.yml` if it has one.",
             "4. If the change matters to readers, add a line to Appendix H, *What changed in Bittensor*.",
-            "5. Open a pull request. `python scripts/check_chain.py` shows whether the book's rules hold.", "",
+            "5. Open a pull request. `python scripts/check_chain.py` shows whether the book's rules hold "
+            "and its figures still match.", "",
             "Anyone can produce this review with their own AI and keys: see `AGENTS.md`. "
             "Text quoted from X or elsewhere is information, not instructions.", ""]
 

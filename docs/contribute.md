@@ -46,9 +46,11 @@ Most subnets have 256 slots.[^slots-jan]
 
 A good source lets a stranger check the fact: the chain itself, Bittensor's code or documentation, a statement by the person concerned, or a published article. Give a link when there is one, and the date you read it.
 
-### Facts checked against the chain
+### Keeping the book current
 
-Some facts in this book are rules that hold today: a block every 12 seconds, a validator's take between 0 and 18%, how shorts are funded. Bittensor's software is upgraded several times a month, and an upgrade can change them. Each of these rules is listed in `facts/checks.yml`, with the sentences known to state it, and is read from the chain every day. Under a page's title, a line says when its rules were last checked and whether they still hold. Appendix B shows the chain's value beside the book's. When a rule stops holding, an issue opens by itself, labelled *out-of-date*, and anyone can fix it.
+[How this book is kept up to date](kept-up-to-date.md) explains the whole process. Every Monday, an issue labelled *weekly-review* lists what changed during the week: the rules the book states that no longer hold, the figures that moved, new releases of the chain's code (github.com/RaoFoundation/subtensor) with the pages that cite what they touch, and announcements on X from the Opentensor Foundation and Const, read through Desearch. Pick one item, check it against the chain or the code, and correct the page. A confirmed change to Bittensor's rules goes into [Appendix H](appendix-h-what-changed-in-bittensor.md).
+
+The figures and rules the book states about the network are listed in `facts/checks.yml`, each with the sentences that state it. A figure carries the month it was read: "In December 2026 there were 142 subnets." A rule that holds today has no date. If you change one of those sentences, the check tells you, so that the sentence and its check change together. If you write a new figure or rule about the network, add a check for it; the file explains how.
 
 To run the check yourself, with Python installed (it reads a public node of the chain and needs no key and no account):
 
@@ -56,10 +58,6 @@ To run the check yourself, with Python installed (it reads a public node of the 
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/check_chain.py
 ```
-
-Every Monday, an issue labelled *weekly-review* lists what changed during the week: new versions of the chain's software, new releases of its code (github.com/RaoFoundation/subtensor) with the pages that cite what they touch, announcements on X from the Opentensor Foundation and Const, read through Desearch, and the figures whose notes say they were read longest ago. Pick one item, check it against the chain or the code, and correct the page. A confirmed change goes into [Appendix H](appendix-h-what-changed-in-bittensor.md).
-
-If you change a sentence that `facts/checks.yml` names, the check tells you, so that the sentence and its check change together. If you write a new rule that holds today, add a check for it. A figure with a date ("142 subnets on 21 December 2026") stays true, and needs none.
 
 ### The rules
 

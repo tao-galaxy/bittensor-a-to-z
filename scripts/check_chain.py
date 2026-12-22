@@ -13,13 +13,15 @@ saying what to do, if:
   - facts/checks.yml is malformed, or names a page or an Appendix B row that doesn't exist;
   - a sentence it names is no longer on its page (a sentence and its check change together);
   - a rule the book states as true today no longer holds on the chain.
-A dated figure never fails. A node that does not answer is reported, never a failure.
+A dated figure never fails: it stays true for its date. If it gives expect and book, the run says
+whether the chain still shows the book's figure, and the weekly review lists the ones that moved.
+A node that does not answer is reported, never a failure.
 
-Options for the daily run that publishes the site (.github/workflows/publish.yml):
+Options for the run that publishes the site (.github/workflows/publish.yml), every Monday and
+after every change:
   --report-only        never fail, only report
   --fallback           for a fact the node does not answer about, keep its result last published
                        on the site, with its date (only if the fact itself has not changed since)
-  --open-issues        open an issue for each rule that no longer holds (needs the gh command)
 """
 import argparse
 import datetime
@@ -40,7 +42,6 @@ READS = {"storage", "constant", "runtime_version", "subnets", "count", "values",
 NAMED = re.compile(r"^[A-Za-z]+\.[A-Za-z]+$")
 # A change to these can change any check's result.
 MACHINERY = {"facts/checks.yml", "scripts/chain.py", "scripts/check_chain.py", "requirements.txt"}
-ISSUE_LABEL = "out-of-date"
 
 
 def words(text: str) -> str:
@@ -87,6 +88,9 @@ def validate(checks) -> list:
                 problems.append(f"{name}: a rule needs expect, the value the book states.")
             if not check.get("book"):
                 problems.append(f"{name}: a rule needs book, the sentences that state it.")
+        elif ("expect" in check) != bool(check.get("book")):
+            problems.append(f"{name}: a dated figure gives both expect (the figure the book gives) and book "
+                            f"(the sentences that give it), or neither.")
         for place in check.get("book") or []:
             page, text = (place or {}).get("page"), (place or {}).get("text", "")
             if page not in pages:
@@ -96,9 +100,9 @@ def validate(checks) -> list:
                                 f"check the fact against the chain and update this check with it.")
         if check.get("appendix_b") and check["appendix_b"] not in rows:
             problems.append(f'{name}: Appendix B has no row named "{check["appendix_b"]}".')
-        if check.get("kind") == "rule" and check.get("appendix_b") and \
+        if check.get("book") and check.get("appendix_b") and \
                 APPENDIX_B not in {(place or {}).get("page") for place in check.get("book") or []}:
-            problems.append(f"{name}: a rule shown in Appendix B must also name the words of its row there, under book.")
+            problems.append(f"{name}: a fact shown in Appendix B must also name the words of its row there, under book.")
     return problems
 
 
@@ -168,9 +172,12 @@ def run(checks, previous: dict | None = None) -> dict:
             result["value"] = value
             result["shown"] = check.get("show", "{value}").format(value=value)
             result["holds"] = holds(check, value) if check["kind"] == "rule" else None
-        except Missing as error:  # an upgrade removed or renamed it: the book's rule needs checking
+            # A dated figure: does the chain still show the figure the book gives?
+            result["current"] = holds(check, value) if check["kind"] == "dated" and "expect" in check else None
+        except Missing as error:  # an upgrade removed or renamed it: the book's rule or figure needs checking
             result.update(error=str(error), value=None, shown="no longer on the chain",
-                          holds=False if check["kind"] == "rule" else None)
+                          holds=False if check["kind"] == "rule" else None,
+                          current=False if check["kind"] == "dated" and "expect" in check else None)
         except Exception as error:  # one unreadable fact does not stop the others
             if check["id"] in kept:
                 result = kept[check["id"]]
@@ -193,16 +200,16 @@ def changed_files(since: str) -> set:
 
 
 def report(status: dict, changed: set | None) -> list:
-    """Prints every result; returns the rules that fail this run."""
+    """Prints every result; returns the rules that fail this run. A figure that moved is listed, never a failure."""
     print(f"Chain read at block {status['block']:,} ({status['date']}, software version {status['runtime']}).")
-    failing, lines = [], []
+    failing, moved, lines = [], [], []
     for result in status["checks"]:
-        if result.get("error") and result["holds"] is None:
+        if result.get("error") and result["holds"] is None and result.get("current") is None:
             mark = "could not read"
         elif result.get("date") != status["date"]:
             mark = f"read {result['date']}"
         elif result["kind"] == "dated":
-            mark = "today"
+            mark = {None: "today", True: "as in the book", False: "MOVED"}[result.get("current")]
         else:
             mark = "holds" if result["holds"] else "NO LONGER HOLDS"
         print(f"  {mark:15} {result['label']}: {result.get('shown', result.get('error'))}")
@@ -217,39 +224,18 @@ def report(status: dict, changed: set | None) -> list:
                 failing.append(message)
             elif os.environ.get("GITHUB_ACTIONS"):
                 print(f"::warning::{message} (Not caused by this pull request.)")
+        if result["kind"] == "dated" and result.get("current") is False and result.get("date") == status["date"]:
+            now = result["shown"] if result.get("value") is None else repr(result["value"])
+            moved.append(f"{result['label']}: the book says {result['expect']!r}, the chain now says {now}. "
+                         f"Update the figure and its month in the sentences named for {result['id']}, then its expect.")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as out:
             out.write(f"### The book's protocol facts, against the chain\n\nBlock {status['block']:,}, {status['date']}, "
                       f"software version {status['runtime']}.\n\n| Fact | On the chain | |\n|---|---|---|\n" + "\n".join(lines) + "\n")
+    for message in moved:
+        print(f"Moved: {message}")
     return failing
-
-
-def open_issues(status: dict) -> None:
-    """One open issue per rule that no longer holds; none is opened twice."""
-    def gh(*arguments):
-        return subprocess.run(["gh", *arguments], capture_output=True, text=True, check=True).stdout
-
-    gh("label", "create", ISSUE_LABEL, "--color", "D93F0B", "--force",
-       "--description", "A fact the book states no longer matches the chain")
-    open_titles = {issue["title"] for issue in json.loads(gh("issue", "list", "--label", ISSUE_LABEL, "--state", "open",
-                                                              "--limit", "200", "--json", "title"))}
-    checks = {check["id"]: check for check in yaml.safe_load(CHECKS.read_text(encoding="utf-8"))}
-    for result in status["checks"]:
-        title = f"Out of date: {result['label']}"
-        if result["kind"] != "rule" or result["holds"] is not False or title in open_titles:
-            continue
-        sentences = "\n".join(f'- docs/{place["page"]}.md: "{place["text"]}"' for place in checks[result["id"]].get("book", []))
-        body = (f"The chain no longer matches what the book states.\n\n"
-                f"**The book says:** {result['expect']!r}\n\n{sentences}\n\n"
-                f"**The chain says:** {result['shown'] if result['value'] is None else repr(result['value']) + ' (' + result['shown'] + ')'}, at block {status['block']:,} on {status['date']}, "
-                f"software version {status['runtime']}.\n\n"
-                f"**To fix it:** check what changed (the release notes, the code, the announcements), correct the sentences "
-                f"above with a source note, and update `{result['id']}` in facts/checks.yml (its `expect`, and its `text` if "
-                f"you changed a sentence). `python scripts/check_chain.py` shows whether it holds again.\n\n"
-                f"Opened by the daily check (.github/workflows/publish.yml).")
-        gh("issue", "create", "--title", title, "--label", ISSUE_LABEL, "--body", body)
-        print(f"Opened an issue: {title}")
 
 
 def fallback() -> dict | None:
@@ -271,7 +257,6 @@ def main() -> int:
     parser.add_argument("--changed-since")
     parser.add_argument("--report-only", action="store_true")
     parser.add_argument("--fallback", action="store_true")
-    parser.add_argument("--open-issues", action="store_true")
     options = parser.parse_args()
 
     try:
@@ -314,11 +299,6 @@ def main() -> int:
         os.makedirs(os.path.dirname(options.status) or ".", exist_ok=True)
         with open(options.status, "w", encoding="utf-8") as out:
             json.dump(status, out, indent=1)
-    if options.open_issues:
-        try:
-            open_issues(status)
-        except Exception as error:
-            print(f"::warning::Could not open the issues: {error}")
     for message in failing:
         print(f"Out of date: {message}")
     if options.report_only:

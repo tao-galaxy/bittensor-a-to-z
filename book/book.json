@@ -3,7 +3,6 @@
   "subtitle": "Bittensor, and the race to build AI in the open",
   "cover_line": "An open book: anyone can correct it or improve it",
   "edition": "Edition 1, December 2026",
-  "facts_as_of": "16–18 November 2026",
   "publisher": "taogalaxy",
   "licence": "CC BY 4.0",
   "parts": [
@@ -13,6 +12,7 @@
         "preface",
         "who-this-book-is-for",
         "about",
+        "kept-up-to-date",
         "contribute",
         "use-with-ai"
       ]

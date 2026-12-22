@@ -1,6 +1,6 @@
 # May the Best Mind Win
 
-**Bittensor, and the race to build AI in the open.** A free, open book that explains Bittensor from zero, to readers who know nothing about it and nothing about crypto. It is updated continuously: anyone can correct it, and the rules it describes are checked against Bittensor's chain every day.
+**Bittensor, and the race to build AI in the open.** A free, open book that explains Bittensor from zero, to readers who know nothing about it and nothing about crypto. Anyone can correct it, and every week the rules and figures it states are checked against Bittensor's chain and brought up to date.
 
 **[Read it online](https://taogalaxy-open.github.io/bittensor-a-to-z/)** · [Download the PDF](https://taogalaxy-open.github.io/bittensor-a-to-z/assets/May-the-Best-Mind-Win-Edition-1.pdf) · **[Contribute](CONTRIBUTING.md)**
 
@@ -20,34 +20,37 @@ A static book about Bittensor would be partly wrong within months. This one is m
 
 ## How it stays up to date
 
+The full process is a page of the book: [How this book is kept up to date](https://taogalaxy-open.github.io/bittensor-a-to-z/kept-up-to-date/) ([source](docs/kept-up-to-date.md)). Anyone can propose a better one with the form [Improve how the book is kept up to date](https://github.com/taogalaxy-open/bittensor-a-to-z/issues/new?template=process.yml).
+
 The book follows three sources. The chain decides what is true; the code and the announcements say where to look.
 
 | Source | What it tells us | How it is followed |
 |---|---|---|
-| **Bittensor's chain** | What is true today: fees, limits, switches, timings | The rules the book states as true today are listed in [`facts/checks.yml`](facts/checks.yml), with the sentences that state them, and read from a public node of the chain every day. Each page shows when its rules were last checked, and Appendix B shows the chain's value beside each figure. A rule that changes opens an [out-of-date issue](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date) by itself. |
+| **Bittensor's chain** | What is true today: fees, limits, switches, timings, how many subnets exist | The rules and figures the book states about the network are listed in [`facts/checks.yml`](facts/checks.yml), with the sentences that state them, and read from a public node of the chain every Monday. The weekly review lists each rule that no longer holds and each figure that moved, with its sentences. Each page shows when its rules were last checked, and Appendix B shows the chain's value beside each figure. |
 | **The chain's code**, [RaoFoundation/subtensor](https://github.com/RaoFoundation/subtensor), formerly opentensor/subtensor, on GitHub | What has changed, or is about to, and exactly how | Each new release is compared with the one before, and the names it touches are matched to the source notes, and so to the pages, that cite them. Each new version of the chain's software is also compared with the last: its stored items and their defaults, its constants and the names of its calls. A change in logic shows only in the code. |
 | **Announcements on X**, from [@opentensor](https://x.com/opentensor) (the Opentensor Foundation's account) and [@const_reborn](https://x.com/const_reborn) (Jacob Steeves, known as Const) | What is planned and why, and how the community reads it | Read through [Desearch](https://desearch.ai) (Subnet 22). An announcement alone never changes a fact in the book: the chain or the code must confirm it, and X is cited only for who said what. |
 
 The principles behind it:
 
-- **Every fact has a date and a source.** A figure such as "128 subnets on 18 November 2026" stays true as a record of that day after the number changes. [Appendix B](docs/appendix-b-key-numbers-with-dates.md) collects the key numbers with their dates.
+- **Every fact has a date and a source.** A rule that holds today (a fee, a limit) is written without a date and checked every Monday. A figure that moves by itself carries the month it was read ("In December 2026 there were 142 subnets") and is rewritten when the chain shows a new one. [Appendix B](docs/appendix-b-key-numbers-with-dates.md) collects the key numbers with their dates.
 - **The chain is the ground truth.** When the documentation, an announcement and the chain disagree, the book follows the chain and the code, and says so.
 - **Subnets and trends are dated examples.** The chapters on revenue (18) and on today's subnets (24 to 26) use real subnets, each with its date, to show how subnets earn, succeed and fail. No script can check them. The mechanisms they illustrate change more slowly than the examples, and refreshing an example is one of the most useful contributions.
 - **Anyone can do what we do.** Each step can be run by anyone, with the AI model and the keys of their choice. The chain check needs no key at all.
 - **The site and the PDF always have the same text.** The PDF is rebuilt every time the site is published, and its second page says the day that copy was made.
 
-The chain check runs by itself every day. Every Monday, an issue labelled [weekly-review](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=label%3Aweekly-review) brings the rest together: what changed on the chain, in the code and on X during the week, the pages it may affect, and the figures whose notes say they were read longest ago. Anyone can work from it, or produce the same review with their own AI and keys ([`AGENTS.md`](AGENTS.md)). Two hours after it opens, an agent run by the maintainers works from it with the same instructions and opens a draft pull request, which a maintainer reviews like any other. Confirmed changes are listed in [Appendix H, What changed in Bittensor](docs/appendix-h-what-changed-in-bittensor.md).
+Every Monday, the chain is read and an issue labelled [weekly-review](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=label%3Aweekly-review) brings everything together: the rules that no longer hold and the figures that moved, with their sentences; what changed in the code and on X during the week, with the pages it may affect; and the figures whose notes say they were read longest ago. The same morning, an agent run by the maintainers (Claude, by Anthropic) works from it, following [the weekly run in `AGENTS.md`](AGENTS.md#the-weekly-run), and opens a draft pull request, which Allan reviews like any other. Anyone can work from the review too, or produce it with their own AI and keys. Confirmed changes are listed in [Appendix H, What changed in Bittensor](docs/appendix-h-what-changed-in-bittensor.md).
 
 ## How you can help keep it current
 
 | Role | What you do | Where to start |
 |---|---|---|
-| **Fixer** | Correct a sentence that no longer matches the chain, with a source | [Out-of-date issues](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=is%3Aopen+label%3Aout-of-date) |
+| **Fixer** | Correct a sentence that no longer matches the chain, with a source | *On the chain* in the [weekly review](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=label%3Aweekly-review) |
 | **Watcher** | Spot a change first, such as a new release, a vote or an announcement, and say which pages it affects | The [weekly review](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=label%3Aweekly-review), or [Report a problem](https://github.com/taogalaxy-open/bittensor-a-to-z/issues/new?template=problem.yml) |
 | **Refresher** | Bring a dated figure or subnet example up to date, with a new source | "Due for a refresh" in the weekly review, and [Appendix B](docs/appendix-b-key-numbers-with-dates.md) |
 | **Fact checker** | Check one chapter against its sources, by hand or with your AI agent | [`AGENTS.md`](AGENTS.md) and its `check-facts` guide |
 | **Expert reader** | If you build, mine, validate or invest on Bittensor, read the chapter about your part and correct it | **Edit this page**, at the bottom of each page |
-| **Check writer** | Turn a rule the book states into a check against the chain | [`facts/checks.yml`](facts/checks.yml) and [Facts checked against the chain](https://taogalaxy-open.github.io/bittensor-a-to-z/contribute/#facts-checked-against-the-chain) |
+| **Check writer** | Turn a rule or figure the book states into a check against the chain | [`facts/checks.yml`](facts/checks.yml) and [Keeping the book current](https://taogalaxy-open.github.io/bittensor-a-to-z/contribute/#keeping-the-book-current) |
+| **Process improver** | Propose a better way to keep the book accurate | [Improve how the book is kept up to date](https://github.com/taogalaxy-open/bittensor-a-to-z/issues/new?template=process.yml) |
 
 Allan, who started the book, reads every pull request and decides what goes in.
 
@@ -172,8 +175,8 @@ The book (text, cover and PDF) is © 2026 taogalaxy and contributors, under [CC 
 | `overrides/partials/copyright.html` | The foot of every page: "Published by", taogalaxy's symbol and name, then the licence line |
 | `docs/stylesheets/book.css` | The look: taogalaxy.com's colours and fonts, reading width and size, diagrams |
 | `scripts/check_text.py` | Checks the text: titles, source notes, page list. Runs first, on every pull request |
-| `facts/checks.yml` | The protocol facts the book states, each with its sentences: rules that must still hold, and dated figures |
-| `scripts/check_chain.py`, `scripts/chain.py` | Read those facts from a public node of the chain (no key) and check them: on every pull request, and every day before the site is published |
+| `facts/checks.yml` | The rules and figures the book states about the network, each with its sentences: rules that must still hold, and figures with the value the book gives |
+| `scripts/check_chain.py`, `scripts/chain.py` | Read those facts from a public node of the chain (no key) and check them: on every pull request, and every time the site is published (every Monday, and after every merge) |
 | `scripts/runtimes.py` | Keeps a record of what each version of the chain's software offers, published at `facts/runtimes.json` on the site |
 | `scripts/weekly_review.py`, `scripts/read_x.py`, `facts/x-accounts.txt` | Write the weekly review (`.github/workflows/weekly.yml`): the chain, the code's releases, the accounts' posts on X read through Desearch, and the oldest figures |
 | `scripts/build_pdf.py`, `scripts/pdf/` | Builds the PDF from the same pages as the site: its layout (`book.css`) and its typeface |
@@ -188,9 +191,9 @@ The book (text, cover and PDF) is © 2026 taogalaxy and contributors, under [CC 
 
 The text is edited here, in `docs/`, and nowhere else. Every pull request is
 built and checked; merging one publishes it on the site. The site is also
-rebuilt every day at 05:17 UTC with a fresh check against the chain, and an
-issue opens for each rule that no longer holds. `main` accepts changes only
-through a pull request, and Allan decides what goes in.
+rebuilt every Monday at 05:17 UTC with a fresh check against the chain, which
+the weekly review reads an hour later. `main` accepts changes only through a
+pull request, and Allan decides what goes in.
 
 ## Publishing a new edition
 

@@ -29,8 +29,8 @@ def explains(page: Page) -> str:
 def markdown_of(page: Page, site: str) -> str:
     """The page as it stands in docs/, with its title, its date and full addresses."""
     text = re.sub(r"\]\((?!https?:|mailto:|#)([a-z0-9-]+)\.md", rf"]({site}\1/index.md", page.text.strip())
-    return (f"# {page.title}\n\n> From *{BOOK['title']}*, {BOOK['edition']}. Unless the text gives another date, facts are as of "
-            f"{BOOK['facts_as_of']}: check anything that can change. Page: {site}{page.slug}/ · Map of the book: {site}llms.txt · {BOOK['licence']}\n\n{text}\n")
+    return (f"# {page.title}\n\n> From *{BOOK['title']}*, {BOOK['edition']}. Every figure carries the date it was read: "
+            f"check anything that can change. Page: {site}{page.slug}/ · Map of the book: {site}llms.txt · {BOOK['licence']}\n\n{text}\n")
 
 
 def write(site_dir: str, site: str, repository: str) -> None:
@@ -42,7 +42,7 @@ def write(site_dir: str, site: str, repository: str) -> None:
 
     lines = [f"# {BOOK['title']}", "",
              f"> {BOOK['subtitle']}. An open book on how Bittensor works, with a numbered source for every fact. "
-             f"{BOOK['edition']}. Most facts are as of {BOOK['facts_as_of']}; later ones carry their own date. Published by {BOOK['publisher']}, {BOOK['licence']}.", "",
+             f"{BOOK['edition']}. Every figure carries the date it was read, and the rules it states are checked against the chain every Monday. Published by {BOOK['publisher']}, {BOOK['licence']}.", "",
              "How to use it:", "",
              "- Read the pages that fit the question. Each is plain Markdown, with its sources at the end.",
              "- Facts are dated, and Bittensor's rules change often. For a fee, a limit, a price or what is live today, give the book's date and "

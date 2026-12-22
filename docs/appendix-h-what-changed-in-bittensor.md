@@ -14,7 +14,7 @@ Bittensor changes every few weeks. This page lists the main changes to the proto
 | 10 December 2026 | 501, from block 9,693,957 | Replacing a coldkey takes effect at once, in a single transaction: the announcement and its five-day wait[^docs-keys] are gone.[^code-swap] An account can still choose to be protected by a wait.[^docs-protected] | 4, 23 |
 | 16 November 2026 | 490[^runtime] | The version this book was first written from. | |
 
-**How this page is kept.** Every Monday, an issue labelled *weekly-review* lists the new versions of the chain's software, the new releases of its code and the announcements on X, with the pages they may affect. When a change is confirmed and the chapters are corrected, a line is added here. [Contribute to this book](contribute.md) explains how to help.
+**How this page is kept.** Every Monday, an issue labelled *weekly-review* lists the new versions of the chain's software, the new releases of its code and the announcements on X, with the pages they may affect. When a change is confirmed and the chapters are corrected, a line is added here. [How this book is kept up to date](kept-up-to-date.md) explains the process, and [Contribute to this book](contribute.md) how to help.
 
 [^runtime]: Taostats runtime history (software versions and their dates); Taostats documentation, "How emission works"; subtensor version 490, `coinbase/subnet_emissions.rs`.
 [^chain-600]: Chain: the chain's runtime version is 509 at block 9,751,810 and 600 at block 9,751,811 (18 December 2026, 20:36 UTC), read 21 December 2026.
