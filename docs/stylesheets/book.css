@@ -272,69 +272,21 @@
   border-bottom: 1px solid var(--tg-border);
 }
 
-/* taogalaxy's logo, as on taogalaxy.com: the symbol, then the word in
- * Geist at 600, letters a little closer. */
-.book-brand {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0.4rem;
-  color: var(--tg-ink);
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-
-.book-brand img {
-  display: block;
-  width: 28px;
-  height: 28px;
-}
-
-.book-brand:hover,
-.book-brand:focus-visible {
-  color: var(--tg-ink);
-}
-
-/* Between the logo and the book's name: a thin upright line. */
-.book-brand__rule {
-  flex-shrink: 0;
-  width: 1px;
-  height: 20px;
-  margin-left: 0.8rem;
-  background-color: var(--tg-border-strong);
-}
-
+/* The book's name, on the left of the bar, in ink: the site's only mark. */
 .md-header__title,
 .md-header__topic {
   font-size: 15px;
   font-weight: 500;
 }
 
-[dir="ltr"] .md-header__title {
-  margin-left: 0.8rem;
-}
-
 .md-header__title .book-brand__book {
-  color: var(--tg-muted);
+  color: var(--tg-ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .md-header__title .book-brand__book:hover {
-  color: var(--tg-ink);
-}
-
-/* On a phone: the symbol alone, the book's name beside it. */
-@media screen and (max-width: 44.9375em) {
-  .book-brand__word,
-  .book-brand__rule {
-    display: none;
-  }
-
-  [dir="ltr"] .md-header__title {
-    margin-left: 0.4rem;
-  }
+  color: var(--tg-accent);
 }
 
 /* The search box: a white field with a thin border, grey words. */

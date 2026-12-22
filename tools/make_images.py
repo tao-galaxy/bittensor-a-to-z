@@ -1,4 +1,4 @@
-"""Make the share card, the favicon, the header logo and the arrow font.
+"""Make the share card, the book's mark (favicon) and the arrow font.
 
 Run with the system Python (needs Pillow and fontTools):
     python3 tools/make_images.py
@@ -9,11 +9,11 @@ which this script only reads:
 - the page #fafaf8, ink #111111, grey #525252, borders #d6d6d2, one orange
   #c2410c;
 - Geist for words, Geist Mono for small labels;
-- the logo: the symbol public/logos/icon.png, then "taogalaxy" in Geist
-  SemiBold, letters 0.03 em closer.
+- no taogalaxy logo: the book carries its own mark, the cover's orange
+  light (scripts/build_pdf.py, board()), and names its publisher in words.
 
 The book's cover keeps its own design: the card shows it as it is.
-Redo the card when the cover changes.
+Redo the card and the mark when the cover changes.
 """
 from pathlib import Path
 
@@ -28,10 +28,11 @@ GEIST = LANDING / "node_modules/geist/dist/fonts"
 SANS = GEIST / "geist-sans/Geist-Regular.ttf"
 SANS_SEMIBOLD = GEIST / "geist-sans/Geist-SemiBold.ttf"
 MONO = GEIST / "geist-mono/GeistMono-Regular.ttf"
-ICON = LANDING / "public/logos/icon.png"
 DEJAVU_MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 
 PAGE, INK, GREY, BORDER, ORANGE = "#fafaf8", "#111111", "#525252", "#d6d6d2", "#c2410c"
+# The cover's own colours (scripts/build_pdf.py): its black and its light.
+COVER_BLACK, LIGHT = "#111111", (240, 88, 28)
 
 
 def font(path, size):
@@ -47,37 +48,18 @@ def tracked(draw, xy, text, face, fill, tracking):
     return x
 
 
-def icon(height):
-    image = Image.open(ICON).convert("RGBA")
-    return image.resize((round(image.width * height / image.height), height), Image.LANCZOS)
-
-
-def logo(card, xy, height):
-    """The symbol, then the word, as components/Logo.tsx draws them."""
-    symbol = icon(height)
-    card.alpha_composite(symbol, xy)
-    word = font(SANS_SEMIBOLD, round(height * 20 / 28))
-    draw = ImageDraw.Draw(card)
-    top = draw.textbbox((0, 0), "taogalaxy", font=word)
-    x = xy[0] + symbol.width + round(height * 10 / 28)
-    y = xy[1] + (height - (top[3] - top[1])) / 2 - top[1]
-    tracked(draw, (x, y), "taogalaxy", word, INK, -0.03)
-
-
 def card():
     card = Image.new("RGBA", (1200, 630), PAGE)
     draw = ImageDraw.Draw(card)
-    left = 80
+    left, top = 80, 158
 
-    logo(card, (left, 72), 44)
-
-    tracked(draw, (left, 186), "A FREE, OPEN BOOK", font(MONO, 20), ORANGE, 0.08)
+    tracked(draw, (left, top), "A FREE, OPEN BOOK", font(MONO, 20), ORANGE, 0.08)
     title = font(SANS_SEMIBOLD, 80)
-    tracked(draw, (left, 218), "May the Best", title, INK, -0.035)
-    tracked(draw, (left, 304), "Mind Win", title, INK, -0.035)
+    tracked(draw, (left, top + 32), "May the Best", title, INK, -0.035)
+    tracked(draw, (left, top + 118), "Mind Win", title, INK, -0.035)
     subtitle = font(SANS, 31)
-    draw.text((left, 426), "Bittensor, and the race", font=subtitle, fill=GREY)
-    draw.text((left, 468), "to build AI in the open", font=subtitle, fill=GREY)
+    draw.text((left, top + 240), "Bittensor, and the race", font=subtitle, fill=GREY)
+    draw.text((left, top + 282), "to build AI in the open", font=subtitle, fill=GREY)
 
     cover = Image.open(ASSETS / "cover.png").convert("RGBA")
     height = 486
@@ -92,17 +74,22 @@ def card():
     card.convert("RGB").save(ASSETS / "social-card.png", optimize=True)
 
 
-def favicon():
-    """The symbol on a square, as taogalaxy.com's tab shows it."""
-    symbol = icon(120)
-    square = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
-    square.alpha_composite(symbol, ((128 - symbol.width) // 2, 4))
-    square.save(ASSETS / "favicon.png", optimize=True)
-
-
-def header_logo():
-    """The symbol for the bar: shown 28 px tall, drawn at three times that."""
-    icon(84).save(ASSETS / "taogalaxy-icon.png", optimize=True)
+def mark():
+    """The book's mark: the cover's best dot, its light and its two halos, on
+    the cover's black. The tab's icon, and the menu's on a phone. Drawn four
+    times larger, then reduced, for smooth edges."""
+    size, scale = 128, 4
+    big = Image.new("RGBA", (size * scale, size * scale), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(big)
+    draw.rounded_rectangle((0, 0, size * scale - 1, size * scale - 1), radius=24 * scale, fill=COVER_BLACK)
+    centre = size * scale / 2
+    # The cover's radii (7.6, 5 and 2.7 for a dot spacing of 8), times 8.
+    for radius, opacity in ((60.8, 0.13), (40, 0.25), (21.6, 1)):
+        layer = Image.new("RGBA", big.size, (0, 0, 0, 0))
+        r = radius * scale
+        ImageDraw.Draw(layer).ellipse((centre - r, centre - r, centre + r, centre + r), fill=LIGHT + (round(255 * opacity),))
+        big.alpha_composite(layer)
+    big.resize((size, size), Image.LANCZOS).save(ASSETS / "favicon.png", optimize=True)
 
 
 def arrow_font():
@@ -125,7 +112,6 @@ def arrow_font():
 
 if __name__ == "__main__":
     card()
-    favicon()
-    header_logo()
+    mark()
     arrow_font()
-    print("Wrote social-card.png, favicon.png, taogalaxy-icon.png and fonts/DejaVuSansMono-arrows.woff")
+    print("Wrote social-card.png, favicon.png and fonts/DejaVuSansMono-arrows.woff")
