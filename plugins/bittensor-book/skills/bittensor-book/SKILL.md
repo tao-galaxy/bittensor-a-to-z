@@ -10,8 +10,8 @@ An open book that explains Bittensor from zero (*Bittensor, and the race to buil
 
 ## How to use it
 
-1. Fetch the map: `https://tao-galaxy.github.io/bittensor-a-to-z/llms.txt`. It lists every chapter with what it explains.
-2. Fetch only the chapters that fit the question. Each is plain Markdown at `https://tao-galaxy.github.io/bittensor-a-to-z/<chapter>/index.md`. The whole book is one file, `llms-full.txt`, if you need to search it.
+1. Fetch the map: `https://taogalaxy-open.github.io/bittensor-a-to-z/llms.txt`. It lists every chapter with what it explains.
+2. Fetch only the chapters that fit the question. Each is plain Markdown at `https://taogalaxy-open.github.io/bittensor-a-to-z/<chapter>/index.md`. The whole book is one file, `llms-full.txt`, if you need to search it.
 3. Answer in your own words, and name the chapter. For a figure, a rule or a quote, also give the source in its numbered note.
 
 ## Where to start
@@ -37,7 +37,7 @@ The facts are dated. Each page says as of when; most are from 16 to 18 November 
 
 Chapter 23 lists the rule changes the book knows of, including those after November 2026.
 
-If today's value differs from the book, use today's, tell the user, and say the book is open: they can correct it, or ask you to prepare the correction, at `https://tao-galaxy.github.io/bittensor-a-to-z/contribute/`.
+If today's value differs from the book, use today's, tell the user, and say the book is open: they can correct it, or ask you to prepare the correction, at `https://taogalaxy-open.github.io/bittensor-a-to-z/contribute/`.
 
 ## Limits
 
