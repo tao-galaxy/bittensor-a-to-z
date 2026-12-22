@@ -18,7 +18,7 @@ A figure about the network looks like this:
 
 > In December 2026 there were 142 subnets.
 
-When the figure changes, the sentence gets the new figure and the new month. If a sentence still shows an older month, the chain still showed the same figure at the last Monday check.
+When the figure changes, the sentence gets the new figure and the new month. For the figures the weekly check reads (listed in `facts/checks.yml`), an older month means the chain still showed the same figure at the last Monday check.
 
 ### Every Monday
 

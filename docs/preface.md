@@ -6,7 +6,7 @@ There is a network on the internet that pays strangers. In 2026 alone, it create
 
 It doesn't know their names, how old they are or what country they live in. It has never asked for a diploma. It can't tell whether the winning answer came from a laboratory or a bedroom, and it doesn't care. It looks at the work, scores it against everyone else's, and pays more for better. If you fall behind, a newcomer can take your place. There is no boss to impress, and nobody to call when your pay drops.
 
-In November 2026, it had 128 of these competitions open at once.[^ts-subnets] People were renting out computers, training AI models, predicting markets and hunting for security holes,[^census] all for a currency that didn't exist a few years ago.
+In December 2026, it had 139 of these competitions open at once.[^chain-weekly] People were renting out computers, training AI models, predicting markets and hunting for security holes,[^census] all for a currency that didn't exist a few years ago.
 
 The network is called Bittensor. This book is about how it works, and whether it should.
 
@@ -52,7 +52,7 @@ So check. Every fact in this book has a numbered source. When you find a mistake
 
 [^issued-2026]: Value of all the subnet tokens issued to participants (miners, validators, stakers and subnet owners) from 1 January to 15 December 2026, at the price of the day: $755.5 million. For each day: 7,200 new tokens per subnet × the sum of all subnets' token prices in TAO × TAO's closing price in dollars. Source: Taostats (`/v1/subnets/pools/total-price/history` and `/v1/price/ohlc`), read 16 December 2026; the script is `scripts/issued_tokens_value.py` in the book's repository. On 19 February and 26 March, a spike in the price data was replaced by the average of the days around it. Chain storage read on 38 dates from January to September gives the same value within 0.1%. Not all of it reached someone: on those dates, about 22% was miners' pay that subnet owners directed to their own keys, which the chain burns or recycles. Chapter 18 compares revenue with a different figure, the network's new TAO.
 
-[^ts-subnets]: Taostats, subnet data (each subnet's settings, emission, token split, registration prices), read 16 November 2026, blocks about 9,520,200 to 9,520,750, with chain storage read the same day.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,709 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral) and `MechanismCountCurrent` (competitions). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.
 
 [^census]: Census of all 128 subnets, made during the research for this book on 18 November 2026 from each subnet's code, documentation and on-chain identity, and a Taostats snapshot of the same day. Classifications are judgements. Not published.
 

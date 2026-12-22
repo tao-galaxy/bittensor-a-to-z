@@ -36,7 +36,7 @@ Three things decide whether a subnet survives its protected period.
 
 - **Miners doing real work.** Watch for the first exploit, which usually comes within days, and close it quickly.
 - **Independent validators.** They earn little at first, because root takes most of the validators' share of a young subnet (Chapter 15), so they join only if they expect the subnet to grow. Making validation cheap to run helps.
-- **A token price out of the bottom.** When protection ends, the lowest-priced subnet is removed at the next registration, and subnets below the gate's threshold receive little TAO (Chapter 14). The price rests on stakers, and stakers judge by what the subnet produces.
+- **A token price out of the bottom.** When all places are taken, the lowest-priced subnet whose protection has ended is removed at the next registration, and subnets below the gate's threshold receive little TAO (Chapter 14). The price rests on stakers, and stakers judge by what the subnet produces.
 
 ### The first year
 
@@ -80,4 +80,4 @@ Twelve subnets were registered between 4 October and 15 November 2026, each repl
 [^docs-conviction]: Bittensor documentation, "Conviction" (https://www.bittensor.com/docs/guides/conviction); Taostats documentation, "Conviction"; chain storage read 16 November 2026.
 
 [^ts-subnets]: Taostats, subnet data (each subnet's settings, emission, token split, registration prices), read 16 November 2026, blocks about 9,520,200 to 9,520,750, with chain storage read the same day.
-[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,640 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On` and `LiquidAlphaOn`. `facts/checks.yml` in the book's repository lists each sentence and the item it reads.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,709 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral) and `MechanismCountCurrent` (competitions). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

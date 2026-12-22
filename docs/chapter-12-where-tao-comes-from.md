@@ -49,7 +49,7 @@ On 16 November 2026, one TAO was worth $189.67, down 29% over the previous 30 da
 
 ### Summary
 
-- The network creates 0.5 TAO per block, 3,600 a day (November 2026). This is **emission**.
+- The network creates 0.5 TAO per block, 3,600 a day. This is **emission**.
 - Supply is capped at 21 million. Emission halves at 10.5 million, 15.75 million, and so on; the first halving has happened, and the next is expected around late 2029.
 - **Recycled** tokens will be issued again later; **burned** tokens are gone for good.
 - Nobody receives new TAO directly. It all goes into subnets' markets, and participants are paid in subnet tokens.

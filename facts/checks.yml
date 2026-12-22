@@ -60,6 +60,7 @@
     - {page: appendix-b-key-numbers-with-dates, text: "0.5 (3,600 a day)"}
     - {page: chapter-02-the-idea-in-one-picture, text: "Each of those 12-second steps creates half a TAO"}
     - {page: chapter-12-where-tao-comes-from, text: "Each block creates 0.5 TAO."}
+    - {page: chapter-12-where-tao-comes-from, text: "The network creates 0.5 TAO per block, 3,600 a day."}
 
 - id: network-immunity
   kind: rule
@@ -237,7 +238,19 @@
   book:
     - {page: chapter-04-blockchains-tokens-wallets-and-keys-in-fifteen-minutes, text: "about 0.05% of the amount."}
     - {page: chapter-13-subnet-tokens-pools-and-prices, text: "Each trade pays a small fee, about 0.05%,"}
+    - {page: chapter-13-subnet-tokens-pools-and-prices, text: "Each trade pays about 0.05%."}
+    - {page: chapter-16-what-staking-earns, text: "about 0.05% each way"}
+    - {page: chapter-07-stakers, text: "each exchange carried only a small fee, about 0.05%."}
     - {page: appendix-b-key-numbers-with-dates, text: "| Trade fee | about 0.05% |"}
+
+- id: max-mechanisms
+  kind: rule
+  label: Most competitions (mechanisms) a subnet can run
+  read: {storage: SubtensorModule.MaxMechanismCount}
+  expect: 8
+  show: "{value}"
+  book:
+    - {page: chapter-22-the-owners-toolbox, text: "The chain allows up to 8 per subnet;"}
 
 # Kappa is a share out of 65,535: 32,767 is 0.5.
 - id: kappa
@@ -339,7 +352,7 @@
   expect: 130
   book:
     - {page: chapter-20-slots, text: "64 per subnet on 130 subnets in December 2026."}
-    - {page: appendix-b-key-numbers-with-dates, text: "64 on most subnets"}
+    - {page: appendix-b-key-numbers-with-dates, text: "64 on 130 subnets (December 2026)"}
 
 - id: tempo-360
   kind: dated
@@ -383,3 +396,54 @@
   book:
     - {page: chapter-21-yuma-consensus-step-by-step, text: "was on in 8 subnets in December 2026."}
     - {page: chapter-21-yuma-consensus-step-by-step, text: "**liquid alpha** (8)"}
+
+- id: started
+  kind: dated
+  label: Subnets started (open competitions)
+  read: {count: {map: SubtensorModule.SubtokenEnabled, equals: true}}
+  expect: 139
+  show: "{value} started"
+  book:
+    - {page: preface, text: "In December 2026, it had 139 of these competitions open at once."}
+    - {page: index, text: "<strong>139</strong> open competitions, as of December 2026"}
+
+- id: slots-64
+  kind: dated
+  label: Subnets with 64 slots
+  read: {count: {map: SubtensorModule.MaxAllowedUids, equals: 64}}
+  expect: 3
+  show: "64 on {value} subnets"
+  book:
+    - {page: chapter-20-slots, text: "127 subnets had 256 slots, three had 64, and twelve had between 82 and 2,500."}
+
+- id: null-consensus
+  kind: dated
+  label: Subnets using Null consensus
+  read: {count: {map: SubtensorModule.SubnetEpochConsensus, equals: "Null"}}
+  expect: 11
+  show: "{value} subnets"
+  book:
+    - {page: chapter-21-yuma-consensus-step-by-step, text: "In December 2026, 11 subnets used it, including Const's own subnet, Affine."}
+    - {page: chapter-21-yuma-consensus-step-by-step, text: "**Null consensus** (11)"}
+
+# Counted as the subnets with no collateral, since a count can only test equality:
+# 138 of the 142 subnets, so four take collateral. A new subnet moves it too.
+- id: no-collateral
+  kind: dated
+  label: Subnets that take no collateral
+  read: {count: {map: SubtensorModule.CollateralLockShare, equals: 0}}
+  expect: 138
+  show: "{value} subnets"
+  book:
+    - {page: chapter-08-subnet-owners, text: "in December 2026, four subnets did this."}
+    - {page: chapter-20-slots, text: "On four subnets in December 2026, part of the price was a **deposit**"}
+    - {page: chapter-20-slots, text: "Four subnets took part of it as a deposit in December 2026."}
+
+- id: two-mechanisms
+  kind: dated
+  label: Subnets running two competitions (mechanisms)
+  read: {count: {map: SubtensorModule.MechanismCountCurrent, equals: 2}}
+  expect: 10
+  show: "{value} subnets"
+  book:
+    - {page: chapter-22-the-owners-toolbox, text: "in December 2026, 10 subnets used 2."}

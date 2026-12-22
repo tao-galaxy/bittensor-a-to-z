@@ -30,7 +30,7 @@ Rules (timings, fees, limits) are written without a date and checked against the
 | Slots per subnet | 256 on 127 subnets (December 2026) | 20 |
 | Slot price | 0.0005–3.16 TAO; median 0.022 | 20 |
 | Newcomer immunity | 5,000 blocks (about 17 hours) on 80 subnets (December 2026) | 20 |
-| Validator permits | 64 on most subnets; stake weight above 1,000 | 6, 20 |
+| Validator permits | 64 on 130 subnets (December 2026); stake weight above 1,000 | 6, 20 |
 | Weight of root TAO in each subnet | 0.18 per TAO | 9, 20 |
 | Validator take | 0–18% | 6 |
 | Round length | 360 blocks (about 72 minutes) on 137 subnets (December 2026) | 21 |
@@ -42,7 +42,7 @@ Rules (timings, fees, limits) are written without a date and checked against the
 | Gamma, first week | about $45,600 charged, $43,223 of it in one payment | 18 |
 | Subnets withholding all miners' pay | 25 | 15, 26 |
 | Subnet status (census, 18 November) | 59 active, 31 pivoting, 14 new, 13 dormant, 11 shells | 19, 24 |
-| Live software version | 490 on 16 November 2026 (491 the next day; 502 by 10 December; 506 on 15 December; 600 from 18 December) | 11 |
+| Live software version | 490 on 16 November 2026; each later version is listed in Appendix H | 11 |
 
 [^ts-limit]: Chain storage `SubtensorModule.SubnetLimit` = 160, read through the Taostats RPC on 11 December 2026; Taostats subnet registrations (`/v1/subnets/registrations`), read 11 December 2026: subnets 129 to 136 registered from 26 November to 9 December 2026.
-[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,640 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On` and `LiquidAlphaOn`. `facts/checks.yml` in the book's repository lists each sentence and the item it reads.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,709 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral) and `MechanismCountCurrent` (competitions). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

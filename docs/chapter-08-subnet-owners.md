@@ -14,9 +14,9 @@ The owner then writes the subnet's rules, usually as software that miners and va
 
 ### The limit on subnets
 
-Bittensor allows at most 160 subnets.[^ts-limit] In December 2026 there were 142, so a new subnet could be added without removing any.[^chain-weekly] Until the end of November 2026 the limit was 128 and all 128 places were taken, so every new subnet had to replace an existing one (Chapter 23). When all places are taken, registering a new subnet removes the existing subnet whose token has had the lowest price, among those not currently protected.
+Bittensor allows at most 160 subnets.[^ts-limit] In December 2026 there were 142, so a new subnet could be added without removing any.[^chain-weekly] Until late November 2026 the limit was 128 and all 128 places were taken, so every new subnet had to replace an existing one (Chapter 23). When all places are taken, registering a new subnet removes the existing subnet whose token has had the lowest price, among those not currently protected.
 
-New subnets are protected for 60 days (432,000 blocks).[^ts-net] After that, a subnet whose token sinks to the bottom of the rankings can be removed the next time anyone registers. Between early October and mid-November 2026, twelve new subnets were registered, each replacing a removed one.[^ts-reg]
+New subnets are protected for 60 days (432,000 blocks).[^ts-net] After that, a subnet whose token sinks to the bottom of the rankings can be removed the next time anyone registers while all places are taken. Between early October and mid-November 2026, twelve new subnets were registered, each replacing a removed one.[^ts-reg]
 
 ### What an owner controls
 
@@ -42,7 +42,7 @@ There is a subtlety that surprises many new owners. When a subnet starts, its to
 
 ### In practice
 
-A subnet can be financed collectively: a **crowdloan** lets many people contribute TAO towards the registration cost, and contributors then receive a share of the owner's earnings. Others turn part of the miners' registration fee into a deposit, called **collateral**, which is returned gradually as the miner earns and is lost if the miner is removed before earning it back: in November 2026, three subnets did this.[^ts-subnets]
+A subnet can be financed collectively: a **crowdloan** lets many people contribute TAO towards the registration cost, and contributors then receive a share of the owner's earnings. Others turn part of the miners' registration fee into a deposit, called **collateral**, which is returned gradually as the miner earns and is lost if the miner is removed before earning it back: in December 2026, four subnets did this.[^chain-weekly]
 
 ### A misconception to avoid
 
@@ -70,8 +70,7 @@ A subnet can be financed collectively: a **crowdloan** lets many people contribu
 
 [^code-parent]: Subtensor version 490, `AutoParentDelegationEnabled` in `lib.rs` (root validators lend their backing to new owners by default); chain storage read 16 November 2026 (four opt-outs).
 
-[^ts-subnets]: Taostats, subnet data (each subnet's settings, emission, token split, registration prices), read 16 November 2026, blocks about 9,520,200 to 9,520,750, with chain storage read the same day.
 
 [^chain-refund]: Chain storage read through archive nodes on 21 December 2026: `SubnetLocked` at block 4,920,350, and each owner's balance at blocks 4,920,350 and 4,920,351 (it rose by exactly the TAO locked on their subnet minus 1 TAO; subnet 1 had nothing locked); `NetworkRegisteredAt` then and at block 9,770,526 (unchanged for 50 subnets). Subtensor, `migrations/migrate_rao.rs`, https://github.com/RaoFoundation/subtensor/blob/v600/pallets/subtensor/src/migrations/migrate_rao.rs .
 [^ts-limit]: Chain storage `SubtensorModule.SubnetLimit` = 160, read through the Taostats RPC on 11 December 2026; Taostats subnet registrations (`/v1/subnets/registrations`), read 11 December 2026: subnets 129 to 136 registered from 26 November to 9 December 2026.
-[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,640 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On` and `LiquidAlphaOn`. `facts/checks.yml` in the book's repository lists each sentence and the item it reads.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,709 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral) and `MechanismCountCurrent` (competitions). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

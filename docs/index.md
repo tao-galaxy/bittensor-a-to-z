@@ -24,7 +24,7 @@ book/book.json. The words outside them are the site's own. -->
 
 <div class="lp-facts">
 <a href="preface/#fn:issued-2026"><strong>$755 million</strong> in new tokens, created in 2026 to pay the people who take part</a>
-<a href="chapter-23-how-bittensor-got-here-rule-changes-and-crises/#fn:ts-open"><strong>135</strong> open competitions, as of December 2026, for anyone, anywhere</a>
+<a href="chapter-02-the-idea-in-one-picture/#fn:chain-weekly"><strong>139</strong> open competitions, as of December 2026, for anyone, anywhere</a>
 </div>
 
 <h2>Which one are you?</h2>

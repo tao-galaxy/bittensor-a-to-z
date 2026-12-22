@@ -45,7 +45,7 @@ Since July 2026, subnets whose claim on new TAO falls below the gate's threshold
 
 ### 8. Removal
 
-Once protected time ends, the subnet with the lowest average price is removed at the next registration. Between early October and mid-November 2026, twelve subnets were removed this way, one for each new registration.[^ts-reg]
+Once protected time ends, the subnet with the lowest average price is removed at the next registration made while all places are taken. Between early October and mid-November 2026, twelve subnets were removed this way, one for each new registration.[^ts-reg]
 
 ### 9. The rules change under it
 
