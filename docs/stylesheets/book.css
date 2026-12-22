@@ -377,6 +377,33 @@
   color: var(--tg-accent);
 }
 
+/* The publisher, at the foot of every page: its symbol small, its name
+ * beside it, in the footer's grey. The only place the site shows the logo. */
+.md-footer-meta.md-typeset a.book-publisher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0.4rem;
+  color: var(--tg-muted);
+  text-decoration: none;
+}
+
+.book-publisher img {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.book-publisher__name {
+  color: var(--tg-ink);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.md-footer-meta.md-typeset a.book-publisher:hover .book-publisher__name {
+  color: var(--tg-accent);
+}
+
 /* === Buttons: taogalaxy.com's ===
  * The main one solid orange, white words in semibold, corners of 10 px, a
  * little lighter under the pointer. The other white with a thin border. */
