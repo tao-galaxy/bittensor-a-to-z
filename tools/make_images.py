@@ -1,4 +1,4 @@
-"""Make the share card, the book's mark (favicon) and the arrow font.
+"""Make the share card, the book's mark (favicon), the footer's symbol and the arrow font.
 
 Run with the system Python (needs Pillow and fontTools):
     python3 tools/make_images.py
@@ -9,8 +9,9 @@ which this script only reads:
 - the page #fafaf8, ink #111111, grey #525252, borders #d6d6d2, one orange
   #c2410c;
 - Geist for words, Geist Mono for small labels;
-- no taogalaxy logo: the book carries its own mark, the cover's orange
-  light (scripts/build_pdf.py, board()), and names its publisher in words.
+- the book carries its own mark, the cover's orange light
+  (scripts/build_pdf.py, board()); taogalaxy's symbol (public/logos/icon.png)
+  appears only at the foot of every page, small, beside "Published by".
 
 The book's cover keeps its own design: the card shows it as it is.
 Redo the card and the mark when the cover changes.
@@ -28,6 +29,7 @@ GEIST = LANDING / "node_modules/geist/dist/fonts"
 SANS = GEIST / "geist-sans/Geist-Regular.ttf"
 SANS_SEMIBOLD = GEIST / "geist-sans/Geist-SemiBold.ttf"
 MONO = GEIST / "geist-mono/GeistMono-Regular.ttf"
+ICON = LANDING / "public/logos/icon.png"
 DEJAVU_MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 
 PAGE, INK, GREY, BORDER, ORANGE = "#fafaf8", "#111111", "#525252", "#d6d6d2", "#c2410c"
@@ -92,6 +94,15 @@ def mark():
     big.resize((size, size), Image.LANCZOS).save(ASSETS / "favicon.png", optimize=True)
 
 
+def publisher_symbol():
+    """taogalaxy's symbol for the foot of the page: shown 18 px tall, drawn at
+    three times that."""
+    image = Image.open(ICON).convert("RGBA")
+    height = 54
+    image.resize((round(image.width * height / image.height), height), Image.LANCZOS).save(
+        ASSETS / "taogalaxy-icon.png", optimize=True)
+
+
 def arrow_font():
     """The signs Geist Mono lacks, for the text diagrams (► and ◄ today).
 
@@ -113,5 +124,6 @@ def arrow_font():
 if __name__ == "__main__":
     card()
     mark()
+    publisher_symbol()
     arrow_font()
-    print("Wrote social-card.png, favicon.png and fonts/DejaVuSansMono-arrows.woff")
+    print("Wrote social-card.png, favicon.png, taogalaxy-icon.png and fonts/DejaVuSansMono-arrows.woff")

@@ -1,0 +1,19 @@
+{#-
+  The theme's footer credit (Material 9.8.2, partials/copyright.html) with
+  one change: the publisher first, its symbol small beside its name, linking
+  to taogalaxy.com. This is the only place the site shows taogalaxy's logo.
+  Then the line from mkdocs.yml (copyright). Compare with the theme's file
+  when the theme is updated.
+-#}
+<div class="md-copyright">
+  <a class="book-publisher" href="https://taogalaxy.com">
+    Published by
+    <img src="{{ 'assets/taogalaxy-icon.png' | url }}" alt="" width="18" height="18">
+    <span class="book-publisher__name">taogalaxy</span>
+  </a>
+  {% if config.copyright %}
+    <div class="md-copyright__highlight">
+      {{ config.copyright }}
+    </div>
+  {% endif %}
+</div>

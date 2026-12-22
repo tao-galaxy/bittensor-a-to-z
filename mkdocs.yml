@@ -7,7 +7,6 @@ site_description: "Strangers all over the world are competing to build AI. Nobod
 site_author: taogalaxy
 copyright: >-
   May the Best Mind Win · Edition 1, open review, December 2026 · Facts as of 16–18 November 2026 ·
-  Published by <a href="https://taogalaxy.com">taogalaxy</a> ·
   © 2026 taogalaxy and contributors, <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
   Not financial advice
 
@@ -24,8 +23,9 @@ theme:
   # (docs/stylesheets/book.css).
   font: false
   # The book's mark, the cover's orange light (tools/make_images.py), in the
-  # tab and in the menu on a phone. No publisher's logo on the site: the
-  # publisher is named at the foot of every page and in About this book.
+  # tab and in the menu on a phone. taogalaxy's logo appears only at the
+  # foot of every page, small, beside "Published by"
+  # (overrides/partials/copyright.html).
   logo: assets/favicon.png
   favicon: assets/favicon.png
   palette:
