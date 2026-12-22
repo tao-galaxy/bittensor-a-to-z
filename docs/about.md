@@ -12,7 +12,7 @@ title: "About this book"
 
 **This book is open.** Anyone can correct it or improve it, and the rules are the same for everyone, including the people who started it. The next page, [Contribute to this book](contribute.md), explains how. An accepted change appears on the website within minutes, and in the PDF with the next edition. The people who helped are named in [Contributors](contributors.md).
 
-**Licence.** Edition 1, open review, December 2026. © 2026 taogalaxy and contributors, published under the Creative Commons Attribution 4.0 licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). You may copy, share and adapt this book, including for commercial use, as long as you credit taogalaxy and link to the original. Quotations from third parties remain the property of their authors.
+**Licence.** Edition 1, December 2026. © 2026 taogalaxy and contributors, published under the Creative Commons Attribution 4.0 licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). You may copy, share and adapt this book, including for commercial use, as long as you credit taogalaxy and link to the original. Quotations from third parties remain the property of their authors.
 
 ## How to read this book
 

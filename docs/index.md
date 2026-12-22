@@ -48,7 +48,7 @@ book/book.json. The words outside them are the site's own. -->
 <div class="lp-review">
 <div>
 <h2>Do you know a part of this better than we do?</h2>
-<p>This book is in open review before its public launch. Pick the chapter you know best and tell us what is wrong, missing or unclear. If your correction is accepted, your name goes in the book.</p>
+<p>This book is open: anyone can correct it. Pick the chapter you know best and tell us what is wrong, missing or unclear. If your correction is accepted, your name goes in the book.</p>
 <p>Every fact has a numbered source, so you can check us. The crises, the cheating and the weak spots are all in there.</p>
 </div>
 <p class="lp-buttons"><a class="md-button md-button--primary" href="contribute/">How to contribute</a> <a class="md-button" href="#contents">Pick your chapter</a></p>

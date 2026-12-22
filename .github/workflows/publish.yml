@@ -1,4 +1,4 @@
-# Builds the site, checks it, and publishes it to GitHub Pages
+# Builds the site and its PDF, checks them, and publishes them to GitHub Pages
 # (the address in mkdocs.yml) on every push to main, and once a day so that the
 # check of the book's protocol facts against the chain stays current.
 # A failed check of the text or the site publishes nothing. A fact that no longer
@@ -75,6 +75,12 @@ jobs:
           path: facts
       - run: pip install -r requirements.txt
       - run: python scripts/check_text.py
+      - name: Build the PDF from the same text
+        # Written to docs/assets/, so the site built next serves it. If it fails, nothing is
+        # published and the last site stays online, with its PDF.
+        run: |
+          sudo apt-get install -y -qq poppler-utils > /dev/null
+          python scripts/build_pdf.py
       - run: mkdocs build --strict
       - run: python scripts/check_site.py
       - uses: actions/upload-pages-artifact@v3

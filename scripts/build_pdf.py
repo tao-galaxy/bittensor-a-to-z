@@ -1,5 +1,9 @@
 """Build the book's PDF from the same pages as the site.
 
+publish.yml runs it before every build of the site, so the PDF people download
+always has the site's text; the file is not kept in git. Its second page says
+the day that copy was made.
+
     python3 scripts/build_pdf.py            writes docs/assets/<extra.pdf in mkdocs.yml>
     python3 scripts/build_pdf.py out.pdf    writes elsewhere, to look at it first
     python3 scripts/build_pdf.py --cover    also redraws docs/assets/cover.png
@@ -17,6 +21,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 import markdown
@@ -29,6 +34,7 @@ SITE = re.search(r"^site_url:\s*(\S+)", (ROOT / "mkdocs.yml").read_text(encoding
 NUMBERED = re.compile(r"^(Part [IVX]+|Chapter \d+|Appendix [A-Z])\. (.+)$")
 # The sections that come back in most chapters, and how they look.
 BOXES = {"In practice": "box practice", "Summary": "box summary", "A misconception to avoid": "box myth", "What comes next": "next"}
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 
 
 def assemble() -> str:
@@ -150,7 +156,10 @@ def board() -> str:
 def imprint() -> str:
     """The page behind the cover: what a copy of the PDF must say when it travels alone."""
     esc = html.escape
-    return (f'<section class="imprint"><p class="name">{esc(BOOK["title"])}</p><p><em>{esc(BOOK["subtitle"])}</em></p><p>{esc(BOOK["edition"])}. Facts as of {esc(BOOK["facts_as_of"])}, unless the text gives another date.</p>'
+    today = datetime.now(timezone.utc)
+    made = f"{today.day} {MONTHS[today.month - 1]} {today.year}"
+    return (f'<section class="imprint"><p class="name">{esc(BOOK["title"])}</p><p><em>{esc(BOOK["subtitle"])}</em></p>'
+            f'<p>{esc(BOOK["edition"])}. This copy was made on {made}, from the same text as the website. Facts as of {esc(BOOK["facts_as_of"])}, unless the text gives another date.</p>'
             f'<p><strong>This is an open book.</strong> Anyone can correct it or improve it. The latest text, and how to contribute, are at<br><a href="{SITE}">{SITE.removeprefix("https://").rstrip("/")}</a></p>'
             f'<p>Published by {esc(BOOK["publisher"])}, which builds software for investors in Bittensor subnet tokens and whose founders plan to launch a subnet. This book explains a technology and its economy. It is not financial, investment, legal or tax advice.</p>'
             f'<p>© 2026 {esc(BOOK["publisher"])} and contributors. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>: you may copy, share and adapt this book, including for commercial use, with credit and a link to the original. Quotations from third parties remain the property of their authors.</p>'

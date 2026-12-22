@@ -2,7 +2,7 @@
 
 **Bittensor, and the race to build AI in the open.** A free, open book that explains Bittensor from zero, to readers who know nothing about it and nothing about crypto. It is updated continuously: anyone can correct it, and the rules it describes are checked against Bittensor's chain every day.
 
-**[Read it online](https://taogalaxy-open.github.io/bittensor-a-to-z/)** · [Download the PDF](docs/assets/May-the-Best-Mind-Win-Edition-1.pdf) · **[Contribute](CONTRIBUTING.md)**
+**[Read it online](https://taogalaxy-open.github.io/bittensor-a-to-z/)** · [Download the PDF](https://taogalaxy-open.github.io/bittensor-a-to-z/assets/May-the-Best-Mind-Win-Edition-1.pdf) · **[Contribute](CONTRIBUTING.md)**
 
 > **Status: Edition 1, in open review.** We are looking for people who know a part of Bittensor well to read the chapter about it and correct it, before the public launch. Everyone whose change is accepted can be named in the book.
 
@@ -34,7 +34,7 @@ The principles behind it:
 - **The chain is the ground truth.** When the documentation, an announcement and the chain disagree, the book follows the chain and the code, and says so.
 - **Subnets and trends are dated examples.** The chapters on revenue (18) and on today's subnets (24 to 26) use real subnets, each with its date, to show how subnets earn, succeed and fail. No script can check them. The mechanisms they illustrate change more slowly than the examples, and refreshing an example is one of the most useful contributions.
 - **Anyone can do what we do.** Each step can be run by anyone, with the AI model and the keys of their choice. The chain check needs no key at all.
-- **The site always shows the latest text.** The PDF is fixed for each edition.
+- **The site and the PDF always have the same text.** The PDF is rebuilt every time the site is published, and its second page says the day that copy was made.
 
 The chain check runs by itself every day. Every Monday, an issue labelled [weekly-review](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=label%3Aweekly-review) brings the rest together: what changed on the chain, in the code and on X during the week, the pages it may affect, and the figures whose notes say they were read longest ago. Anyone can work from it, or produce the same review with their own AI and keys ([`AGENTS.md`](AGENTS.md)). Confirmed changes are listed in [Appendix H, What changed in Bittensor](docs/appendix-h-what-changed-in-bittensor.md).
 
@@ -165,7 +165,7 @@ The book (text, cover and PDF) is © 2026 taogalaxy and contributors, under [CC 
 | `docs/<slug>.md` | The pages of the book, one per chapter or appendix: this is the book's only master copy |
 | `book/book.json` | The edition, the Parts and their introductions, and the order of the pages |
 | `docs/index.md` | The landing page. Its `%%slots%%` are filled from `book/book.json` by `hooks.py` |
-| `docs/assets/` | The cover, the PDF, the share card, the book's mark (favicon), taogalaxy's symbol for the footer and the fonts |
+| `docs/assets/` | The cover, the share card, the book's mark (favicon), taogalaxy's symbol for the footer and the fonts; the PDF once built (not in git), and the first PDF, under the book's old title, kept for links already shared |
 | `hooks.py` | Builds the menu, the landing page's contents and each page's description from `book/book.json`, names the cells of long tables so a phone shows them as cards, and shows the last check against the chain (the line under each title, Appendix B's column) |
 | `overrides/main.html` | Page titles, share tags, the publisher bar, the part's name above each title, and the links under each page |
 | `overrides/partials/header.html` | The theme's top bar, with the book's name on the left and no logo |
@@ -194,16 +194,18 @@ through a pull request, and Allan decides what goes in.
 
 ## Publishing a new edition
 
-The site always shows the latest text. The PDF is rebuilt for each edition:
+The PDF needs no step of its own: `publish.yml` rebuilds it from the same
+text every time it publishes the site, and it is not kept in git. A new
+edition changes its label and its cover:
 
 1. Set the edition and the date of the facts in `book/book.json`, and the
-   edition words in `mkdocs.yml` (`copyright`, `site_description`),
-   `overrides/main.html` (titles, `bookEdition`, `datePublished`) and
-   `tools/make_images.py`.
+   edition words in `mkdocs.yml` (`copyright`, `site_description`) and
+   `overrides/main.html` (titles, `bookEdition`, `datePublished`).
 2. Run `python3 scripts/build_pdf.py --cover`, then
-   `python3 tools/make_images.py`. For a PDF under a new name, change
-   `extra.pdf` in `mkdocs.yml` first; keep the older PDFs in `docs/assets/`, so
-   links people already shared keep working.
+   `python3 tools/make_images.py`, to redraw the cover and the share card.
+   For a PDF under a new name, change `extra.pdf` in `mkdocs.yml` and
+   `.gitignore`, and add the last copy under the old name to `docs/assets/`
+   (`git add -f`), so links people already shared keep working.
 3. Open a pull request with the result.
 
 ## Building locally

@@ -6,7 +6,7 @@ site_url: https://taogalaxy-open.github.io/bittensor-a-to-z/
 site_description: "Strangers all over the world are competing to build AI. Nobody hired them. How Bittensor works, and why it could fundamentally change who gets to build and own AI. A free, open book."
 site_author: taogalaxy
 copyright: >-
-  May the Best Mind Win · Edition 1, open review, December 2026 · Facts as of 16–18 November 2026 ·
+  May the Best Mind Win · Edition 1, December 2026 · Facts as of 16–18 November 2026 ·
   © 2026 taogalaxy and contributors, <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
   Not financial advice
 
@@ -40,7 +40,9 @@ theme:
     - search.highlight
 
 extra:
-  # The PDF in docs/assets/ that the site links to.
+  # The PDF the site links to. scripts/build_pdf.py writes it to docs/assets/
+  # on every publish (publish.yml), from the same text as the site; it is not
+  # kept in git.
   pdf: May-the-Best-Mind-Win-Edition-1.pdf
   generator: false
   # Where "Edit this page", "Report a problem" and the contribute links lead.
