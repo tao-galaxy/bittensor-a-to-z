@@ -23,8 +23,10 @@ theme:
   # taogalaxy's fonts, Geist and Geist Mono, served from this site
   # (docs/stylesheets/book.css).
   font: false
-  # taogalaxy's symbol, in the menu on a phone and in the tab.
-  logo: assets/taogalaxy-icon.png
+  # The book's mark, the cover's orange light (tools/make_images.py), in the
+  # tab and in the menu on a phone. No publisher's logo on the site: the
+  # publisher is named at the foot of every page and in About this book.
+  logo: assets/favicon.png
   favicon: assets/favicon.png
   palette:
     scheme: default

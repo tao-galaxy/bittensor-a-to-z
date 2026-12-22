@@ -165,10 +165,10 @@ The book (text, cover and PDF) is © 2026 taogalaxy and contributors, under [CC 
 | `docs/<slug>.md` | The pages of the book, one per chapter or appendix: this is the book's only master copy |
 | `book/book.json` | The edition, the Parts and their introductions, and the order of the pages |
 | `docs/index.md` | The landing page. Its `%%slots%%` are filled from `book/book.json` by `hooks.py` |
-| `docs/assets/` | The cover, the PDF, the share card, the favicon, taogalaxy's symbol and the fonts |
+| `docs/assets/` | The cover, the PDF, the share card, the book's mark (favicon) and the fonts |
 | `hooks.py` | Builds the menu, the landing page's contents and each page's description from `book/book.json`, names the cells of long tables so a phone shows them as cards, and shows the last check against the chain (the line under each title, Appendix B's column) |
 | `overrides/main.html` | Page titles, share tags, the publisher bar, the part's name above each title, and the links under each page |
-| `overrides/partials/header.html` | The theme's top bar with taogalaxy's logo, linking to taogalaxy.com |
+| `overrides/partials/header.html` | The theme's top bar, with the book's name on the left and no logo |
 | `docs/stylesheets/book.css` | The look: taogalaxy.com's colours and fonts, reading width and size, diagrams |
 | `scripts/check_text.py` | Checks the text: titles, source notes, page list. Runs first, on every pull request |
 | `facts/checks.yml` | The protocol facts the book states, each with its sentences: rules that must still hold, and dated figures |
@@ -183,7 +183,7 @@ The book (text, cover and PDF) is © 2026 taogalaxy and contributors, under [CC 
 | `scripts/issued_tokens_value.py` | Recomputes the first figure of the preface |
 | `scripts/book.py` | Reads the pages and `book/book.json` for the scripts above |
 | `scripts/check_site.py` | Checks the built site; publishing stops if it fails |
-| `tools/make_images.py` | Makes the share card, the favicon, the bar's symbol and the arrow font, from the landing page's repository (read only) |
+| `tools/make_images.py` | Makes the share card, the book's mark and the arrow font (fonts read from the landing page's repository) |
 
 The text is edited here, in `docs/`, and nowhere else. Every pull request is
 built and checked; merging one publishes it on the site. The site is also
