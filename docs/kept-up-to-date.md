@@ -2,7 +2,7 @@
 title: "How this book is kept up to date"
 ---
 
-Bittensor changes every week: its software is upgraded, subnets come and go, and settings change. This page explains how the book follows those changes, what you can rely on, and what the process does not cover.
+Bittensor keeps changing: its software is upgraded several times a month, subnets come and go, and settings change. This page explains how the book follows those changes, what you can rely on, and what the process does not cover.
 
 ### What the book says, and how each kind is kept current
 
@@ -22,7 +22,7 @@ When the figure changes, the sentence gets the new figure and the new month. If 
 
 ### Every Monday
 
-1. **The chain is read.** A script reads every figure and rule the book states about the network from a public node of the chain, and compares each one with the book. The list of what it reads is public, in the file `facts/checks.yml`.
+1. **The chain is read.** A script reads the figures and rules listed in the file `facts/checks.yml` from a public node of the chain, and compares each one with what the book says.
 2. **A public review opens.** An issue labelled *weekly-review* lists what changed during the week:
     - figures that moved and rules that no longer hold, with the sentences that state them;
     - new releases of the chain's software, with the pages that cite what they change;

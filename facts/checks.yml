@@ -4,9 +4,12 @@
 #
 # kind: rule   The book says this is true now. If the chain disagrees, the check fails
 #              and the sentences listed under `book` must be updated.
-# kind: dated  The book gives a dated figure ("on 16 November 2026, ..."). A dated figure
-#              never becomes false, so it never fails; the chain's value today is shown
-#              next to it in Appendix B.
+# kind: dated  A figure that moves by itself, given with the month it was read ("In December
+#              2026 there were 142 subnets"). It never fails: it stays true for its month. If it
+#              gives expect and book, every check says whether the chain still shows the book's
+#              figure (within the margin `within`, for one that grows all the time), and the
+#              weekly review lists it, with its sentences, once it has moved. Without them, its
+#              value is only shown in Appendix B.
 #
 # read:   storage: Pallet.Item          a single value stored on the chain (its default if unset);
 #                                       for a value per subnet, use count or values
@@ -18,7 +21,7 @@
 #         issued_per_block: true        new TAO per block, measured over the last 200 blocks
 # scale:  divide the raw value by this (1e9 RAO per TAO; 655.35 for a share out of 65,535)
 # expect: the value the book states, after scaling; `within` allows a margin
-# show:   how the value appears in Appendix B and in the issue; {value} is the value after scaling
+# show:   how the value appears in Appendix B and in the weekly review; {value} is the value after scaling
 # book:   where the book states it: the page (its file name in docs/) and the exact words.
 #         check_chain.py fails if those words are no longer on the page, so a sentence and
 #         its check change together.

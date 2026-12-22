@@ -209,7 +209,8 @@ def report(status: dict, changed: set | None) -> list:
         elif result.get("date") != status["date"]:
             mark = f"read {result['date']}"
         elif result["kind"] == "dated":
-            mark = {None: "today", True: "as in the book", False: "MOVED"}[result.get("current")]
+            mark = {None: "today", True: "as in the book", False: "MOVED"}[result.get("current")] \
+                if result.get("value") is not None or result.get("current") is None else "NOT ON CHAIN"
         else:
             mark = "holds" if result["holds"] else "NO LONGER HOLDS"
         print(f"  {mark:15} {result['label']}: {result.get('shown', result.get('error'))}")
@@ -225,8 +226,8 @@ def report(status: dict, changed: set | None) -> list:
             elif os.environ.get("GITHUB_ACTIONS"):
                 print(f"::warning::{message} (Not caused by this pull request.)")
         if result["kind"] == "dated" and result.get("current") is False and result.get("date") == status["date"]:
-            now = result["shown"] if result.get("value") is None else repr(result["value"])
-            moved.append(f"{result['label']}: the book says {result['expect']!r}, the chain now says {now}. "
+            now = "the chain no longer has it" if result.get("value") is None else f"the chain now says {result['value']!r}"
+            moved.append(f"{result['label']}: the book says {result['expect']!r}, {now}. "
                          f"Update the figure and its month in the sentences named for {result['id']}, then its expect.")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:

@@ -1,7 +1,7 @@
 # Builds the site and its PDF, checks them, and publishes them to GitHub Pages
-# (the address in mkdocs.yml) on every push to main, and every Monday before the
-# weekly review (weekly.yml), which reads this check of the book's protocol facts
-# against the chain from the site.
+# (the address in mkdocs.yml) on every push to main, and every Monday, so that the
+# check of the book's protocol facts against the chain shown on the site, and the
+# record of the chain's software versions the weekly review (weekly.yml) reads, stay current.
 # A failed check of the text or the site publishes nothing. A fact that no longer
 # holds on the chain publishes the site with that fact marked; the weekly review lists it.
 name: Publish
@@ -10,7 +10,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 5 * * 1"   # Mondays at 05:17 UTC, before the weekly review at 06:37
+    - cron: "17 5 * * 1"   # Mondays at 05:17 UTC
   workflow_dispatch:
 
 permissions:

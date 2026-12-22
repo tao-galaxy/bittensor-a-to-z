@@ -1,6 +1,6 @@
 # May the Best Mind Win
 
-**Bittensor, and the race to build AI in the open.** A free, open book that explains Bittensor from zero, to readers who know nothing about it and nothing about crypto. Anyone can correct it, and every week the rules and figures it states are checked against Bittensor's chain and brought up to date.
+**Bittensor, and the race to build AI in the open.** A free, open book that explains Bittensor from zero, to readers who know nothing about it and nothing about crypto. Anyone can correct it, and a weekly check against Bittensor's chain flags what has changed.
 
 **[Read it online](https://taogalaxy-open.github.io/bittensor-a-to-z/)** · [Download the PDF](https://taogalaxy-open.github.io/bittensor-a-to-z/assets/May-the-Best-Mind-Win-Edition-1.pdf) · **[Contribute](CONTRIBUTING.md)**
 
@@ -191,9 +191,9 @@ The book (text, cover and PDF) is © 2026 taogalaxy and contributors, under [CC 
 
 The text is edited here, in `docs/`, and nowhere else. Every pull request is
 built and checked; merging one publishes it on the site. The site is also
-rebuilt every Monday at 05:17 UTC with a fresh check against the chain, which
-the weekly review reads an hour later. `main` accepts changes only through a
-pull request, and Allan decides what goes in.
+rebuilt every Monday with a fresh check against the chain; the weekly review
+reads the chain again itself. `main` accepts changes only through a pull
+request, and Allan decides what goes in.
 
 ## Publishing a new edition
 

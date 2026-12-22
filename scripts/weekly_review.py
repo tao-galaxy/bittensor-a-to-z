@@ -70,8 +70,12 @@ def local_or_site(name: str):
         return None
 
 
+def moment(text: str) -> datetime.datetime:
+    return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
 def day(text: str) -> datetime.date:
-    return datetime.datetime.fromisoformat(text.replace("Z", "+00:00")).date()
+    return moment(text).date()
 
 
 def safe(text: str) -> str:
@@ -119,42 +123,52 @@ def book_places() -> dict:
             for check in checks if isinstance(check, dict) and check.get("id")}
 
 
-def chain_part(status, record, since: datetime.date) -> list:
+def chain_part(status, record, cutoff: datetime.datetime) -> list:
+    """The chain's part. A version counts as new if it was first seen after cutoff, the moment a week before
+    this review, so that each version is in exactly one review."""
     out = ["## On the chain", ""]
     if not status:
         out += ["The weekly check's results could not be read.", ""]
     else:
         rules = [r for r in status["checks"] if r.get("kind") == "rule"]
         changed = [r for r in rules if r.get("holds") is False]
-        unread = [r for r in rules if r.get("holds") is None]
-        earlier = [r for r in rules if r.get("holds") is True and r.get("date") != status["date"]]
-        figures = [r for r in status["checks"] if r.get("kind") == "dated" and r.get("current") is not None]
-        moved = [r for r in figures if r["current"] is False]
-        out.append(f"Check of {status['date']} (block {status['block']:,}, software version {status['runtime']}): "
-                   f"{len(rules) - len(changed) - len(unread)} of the {len(rules)} rules the book states hold"
-                   + (f" ({len(earlier)} of them as last read on an earlier day)" if earlier else "")
-                   + (f"; {len(figures) - len(moved)} of the {len(figures)} figures it gives still match the chain." if figures else "."))
+        figures = [r for r in status["checks"] if r.get("kind") == "dated" and r.get("expect") is not None]
+        moved = [r for r in figures if r.get("current") is False]
+        unread = [r for r in rules if r.get("holds") is None] + [r for r in figures if r.get("current") is None]
+        earlier = [r for r in rules + figures if r not in unread and r.get("date") != status["date"]]
+        if day(status.get("checked_at", "1970-01-01T00:00:00+00:00")) < datetime.datetime.now(datetime.timezone.utc).date():
+            out += [f"**The chain was not read today.** These are the results of {status['date']}.", ""]
+        held = sum(r.get("holds") is True for r in rules)
+        matched = sum(r.get("current") is True for r in figures)
+        out.append(f"Check of {status['date']} (block {status['block']:,}, software version {status['runtime']}). "
+                   f"Rules the book states that still hold: {held} of {len(rules)}."
+                   + (f" Figures it gives that still match the chain: {matched} of {len(figures)}." if figures else "")
+                   + (" As last read on an earlier day: " + "; ".join(f"{r['label']}, {r['date']}" for r in earlier) + "." if earlier else ""))
         places = book_places()
 
         def sentences(r) -> list:
             return [f'  - {page}: "{text}"' for page, text in places.get(r["id"], [])]
         for r in changed:
             out.append(f"- **No longer holds: {r['label']}.** The book says {r.get('expect')!r}; the chain says {r.get('shown')}. "
-                       "Correct these sentences, then the check's `expect`:")
+                       "Correct these sentences, then the check's `expect` and `text`:")
             out += sentences(r)
         for r in moved:
-            out.append(f"- **Moved: {r['label']}.** The book says {r.get('expect')!r}; the chain now shows {r.get('shown')}. "
-                       "Give the new figure and month in these sentences, then the check's `expect`:")
+            if r.get("value") is None:
+                out.append(f"- **No longer on the chain: {r['label']}.** The book says {r.get('expect')!r}. Find what replaced it "
+                           "in the code, then correct these sentences and the check:")
+            else:
+                out.append(f"- **Moved: {r['label']}.** The book says {r.get('expect')!r}; the chain now shows {r.get('shown')}. "
+                           "Give the new figure and month in these sentences, then the check's `expect` and `text`:")
             out += sentences(r)
         for r in unread:
             out.append(f"- Could not be read: {r['label']}.")
         out.append("")
     versions = (record or {}).get("versions", [])
-    seen = [day(v.get("first_seen_at", "1970-01-01T00:00:00+00:00")) for v in versions]
-    new = [(before, after) for before, after, when in zip(versions, versions[1:], seen[1:]) if when >= since]
+    seen = [moment(v.get("first_seen_at", "1970-01-01T00:00:00+00:00")) for v in versions]
+    new = [(before, after) for before, after, when in zip(versions, versions[1:], seen[1:]) if when > cutoff]
     if not versions:
         out += ["The record of software versions could not be read.", ""]
-    elif seen[0] >= since:
+    elif seen[0] > cutoff:
         out += [f"The record of software versions starts on {versions[0]['first_seen']}, with version {versions[0]['version']}: "
                 "versions before it are not compared here. The releases under *In the code* show what came before.", ""]
     elif not new:
@@ -218,14 +232,14 @@ def number(raw: str) -> str:
     return f"`{raw[:20]}…`" if len(raw) > 20 else f"`{raw}`"
 
 
-def code_part(since: datetime.date, token: str | None) -> list:
+def code_part(cutoff: datetime.datetime, token: str | None) -> list:
     out = ["## In the code", ""]
     try:
         releases = [r for r in fetch(f"https://api.github.com/repos/{CODE}/releases?per_page=30", token)
                     if not r.get("draft") and r.get("published_at") and re.fullmatch(r"[\w.\-]+", str(r.get("tag_name")))]
     except Exception as error:
         return out + [f"GitHub's list of releases could not be read: {error}", ""]
-    new = [(r, older) for r, older in zip(releases, releases[1:]) if day(r["published_at"]) >= since]
+    new = [(r, older) for r, older in zip(releases, releases[1:]) if moment(r["published_at"]) > cutoff]
     if not new:
         return out + [f"No new release of [{CODE}](https://github.com/{CODE}/releases) this week. "
                       f"Latest: {releases[0]['tag_name']}, {day(releases[0]['published_at']):%d %B %Y}.", ""]
@@ -367,13 +381,14 @@ def main() -> int:
     parser.add_argument("--issue", action="store_true")
     options = parser.parse_args()
 
-    today = datetime.datetime.now(datetime.timezone.utc).date()
-    since = today - datetime.timedelta(days=options.days)
+    now = datetime.datetime.now(datetime.timezone.utc)
+    cutoff = now - datetime.timedelta(days=options.days)  # each version and release appears in one review only
+    today, since = now.date(), cutoff.date()
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     title = f"Weekly review: {since:%d %B} to {today:%d %B %Y}"
     body = "\n".join([f"What changed in Bittensor from {since:%d %B} to {today:%d %B %Y}, and what in the book it may affect.", ""]
-                     + chain_part(local_or_site("status.json"), local_or_site("runtimes.json"), since)
-                     + code_part(since, token) + x_part(options.x, since) + refresh_part(today) + how_part())
+                     + chain_part(local_or_site("status.json"), local_or_site("runtimes.json"), cutoff)
+                     + code_part(cutoff, token) + x_part(options.x, since) + refresh_part(today) + how_part())
     body = fit(body)
     if not options.issue:
         print(f"# {title}\n\n{body}")
