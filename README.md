@@ -36,7 +36,7 @@ The principles behind it:
 - **Anyone can do what we do.** Each step can be run by anyone, with the AI model and the keys of their choice. The chain check needs no key at all.
 - **The site and the PDF always have the same text.** The PDF is rebuilt every time the site is published, and its second page says the day that copy was made.
 
-The chain check runs by itself every day. Every Monday, an issue labelled [weekly-review](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=label%3Aweekly-review) brings the rest together: what changed on the chain, in the code and on X during the week, the pages it may affect, and the figures whose notes say they were read longest ago. Anyone can work from it, or produce the same review with their own AI and keys ([`AGENTS.md`](AGENTS.md)). Confirmed changes are listed in [Appendix H, What changed in Bittensor](docs/appendix-h-what-changed-in-bittensor.md).
+The chain check runs by itself every day. Every Monday, an issue labelled [weekly-review](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=label%3Aweekly-review) brings the rest together: what changed on the chain, in the code and on X during the week, the pages it may affect, and the figures whose notes say they were read longest ago. Anyone can work from it, or produce the same review with their own AI and keys ([`AGENTS.md`](AGENTS.md)). Two hours after it opens, an agent run by the maintainers works from it with the same instructions and opens a draft pull request, which a maintainer reviews like any other. Confirmed changes are listed in [Appendix H, What changed in Bittensor](docs/appendix-h-what-changed-in-bittensor.md).
 
 ## How you can help keep it current
 

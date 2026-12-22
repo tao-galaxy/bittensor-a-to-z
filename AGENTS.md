@@ -46,8 +46,18 @@ This repository is *May the Best Mind Win*, an open book written by people and A
 python3 scripts/check_text.py     # nothing to install; run it after every change
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/mkdocs build --strict && .venv/bin/python scripts/check_site.py
+.venv/bin/python scripts/check_chain.py --offline   # no network: facts/checks.yml and the sentences it names
 .venv/bin/python scripts/check_chain.py   # reads the chain: no key, no account
 ```
+
+## When the chain or the code changes
+
+- **"From block N"** means the first block at which the chain reports the new software version (`state_getRuntimeVersion` at that block). The upgrade happens in that block; the new code runs from the next one. Find N on the archive node, which keeps every block: in Python, `Chain("https://archive.chain.opentensor.ai", block=n).runtime` (from `scripts/chain.py`) is the version at block n. The site's `facts/runtimes.json` gives a block where each version was first seen; halve the range back from there to the last block with the older version (about 20 reads). The note `[^chain-601]` shows how to cite it.
+- **Release notes are not the chain.** A release can call a change proposed, or ship code the chain does not run yet. Write that something is live only once the chain runs a version that contains it.
+- **A stored value is not proof.** Before a check reads a value, find where the code reads it. If the code now uses another value, point the check there: since version 601, `key-swap-cost` reads `TransactionFeeParameters.ColdkeySwapCost`, not the constant `SubtensorModule.KeySwapCost` the code no longer reaches. If no stored value shows a rule (since version 601, fees go to the block producer), cite the code in the note, say in a comment in `facts/checks.yml` that the rule is checked against the code, and say so in the pull request.
+- **Renaming a check.** Change its `id` when what it checks changes, as `fees-burned` became `removed-tao-burned`; keep it when only the wording changes. A renamed check shows no result on the site until the next daily run. Say so in the pull request.
+- **Dated remarks in shared notes.** A note that says what the documentation still said on a given day is copied on every page that uses it. Update every copy (`grep -rl '^\[^label\]:' docs`) and its date.
+- **Appendix B's "Live software version" row** stays as it is: its live column shows today's version. Each new version goes in Appendix H, not in that row.
 
 ## Working from the weekly review
 
@@ -69,6 +79,8 @@ Your agent can also read the accounts in `facts/x-accounts.txt` through Desearch
 ## Pull requests
 
 One subject each. A person reads your change and agrees to send it: show them the difference and the sources, and wait for their yes before you push or open anything. Fill in the template, including which AI was used and what the person checked.
+
+An agent that runs alone, with no person to ask (the maintainers' weekly agent, for example), opens its pull request as a **draft** and stops there: the maintainer's review on the pull request takes the place of the yes. It never merges, never pushes to `main` and never marks its draft ready.
 
 ## Safety
 
