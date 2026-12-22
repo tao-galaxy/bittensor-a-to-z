@@ -41,11 +41,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         # For a fact the node does not answer about, the result saved on the site is kept, with its date.
         run: python scripts/check_chain.py --report-only --fallback --open-issues --status facts/status.json
+      - name: Record the chain's software version
+        continue-on-error: true
+        # The first day a version is seen, what it offers is added to the record; the weekly review compares versions.
+        run: python scripts/runtimes.py --out facts/runtimes.json
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: chain-status
-          path: facts/status.json
+          path: |
+            facts/status.json
+            facts/runtimes.json
           if-no-files-found: ignore
           retention-days: 7
 

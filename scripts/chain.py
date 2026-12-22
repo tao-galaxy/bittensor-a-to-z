@@ -160,6 +160,26 @@ class Chain:
                 values[netuid] = self._decode(entry.get_value_type_string(), raw if raw is not None else entry.value["default"])
         return values
 
+    def surface(self) -> dict:
+        """What this version of the chain's software offers, to compare one version with the next.
+
+        For each pallet: each stored item with its number of keys and its default, each constant
+        with its value (both as raw hex), and the names of its calls. Types are left out: their
+        numbers in the metadata change from one version to the next without meaning anything.
+        """
+        def raw(value) -> str:
+            return "0x" + bytes(as_scale(value).data).hex()
+
+        out = {}
+        for pallet in self.metadata.pallets:
+            out[pallet.name] = {
+                "storage": {item.value["name"]: [len(item.get_params_type_string()), raw(item.value["default"])]
+                            for item in pallet.storage or [] if not item.value["name"].startswith(":")},
+                "constants": {constant.value["name"]: raw(constant.value["value"]) for constant in pallet.constants or []},
+                "calls": sorted(call.name for call in pallet.calls or []),
+            }
+        return out
+
     def at(self, block: int) -> "Chain":
         """The same reader, at an earlier block. A node keeps 256 blocks of state by default."""
         earlier = Chain.__new__(Chain)
