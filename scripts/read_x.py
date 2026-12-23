@@ -12,7 +12,7 @@ https://console.desearch.ai. A week of posts from two accounts costs about two c
 Each post is kept whole. After the search, every post is read again by its address, then the posts
 they quote: the search gives only a repost's first words, and often leaves out which post a post quotes
 and what it holds (an article, an image), which that answer gives. A post's own words are kept from
-the search, which writes its links out. Announcements are often made by quoting a post. A repost is
+the search, which usually writes its links out. Announcements are often made by quoting a post. A repost is
 kept with the whole of the post it reposts, and a quote post with the post it quotes. A post that has an article, an image, a
 video or a Space says so: their content is not read.
 
@@ -50,7 +50,7 @@ LAST_CALL = 600     # seconds after which no post is read by its address: with t
                     # arrives within TIMEOUT
 # What a post holds that the review cannot show. weekly_review.py shows these phrases and no other.
 PARTS = {"article": "an article", "space": "a Space or a live video", "media": "an image or a video",
-         "link": "only a link X does not expand"}
+         "link": "a link Desearch did not write out"}
 
 
 def accounts() -> list:
@@ -98,9 +98,12 @@ def unread_parts(post: dict, text: str) -> list:
     parts = [PARTS["article"]] if "/i/article/" in links or field(post, "article") else []
     parts += [PARTS["space"]] if re.search(r"/i/(spaces|broadcasts)/", links) else []
     parts += [PARTS["media"]] if field(post, "media") or field(field(post, "extended_entities"), "media") else []
-    if not parts and re.fullmatch(r"(https://t\.co/\w+\s*)+", text.strip()):  # an article or a Space X did not expand
-        parts.append(PARTS["link"])
     return parts
+
+
+def only_a_link(text: str) -> bool:
+    """True if the words are only t.co links Desearch did not write out (often an article or a Space)."""
+    return bool(re.fullmatch(r"(https://t\.co/\w+\s*)+", text.strip()))
 
 
 class Refused(Exception):
@@ -108,7 +111,8 @@ class Refused(Exception):
 
 
 def money(value) -> float:
-    """A cost in dollars; 0 for anything else, so that --max-usd always holds."""
+    """A cost in dollars; 0 for anything that is not a finite positive number, so that a malformed cost never
+    switches --max-usd off. A cost Desearch does not report counts as 0 too."""
     try:
         value = float(value or 0)
     except (TypeError, ValueError):
@@ -131,7 +135,8 @@ def summary(post: dict) -> dict:
     """A post read by its address: who wrote it, its words, and what it holds that is not read."""
     user = post.get("user") if isinstance(post.get("user"), dict) else {}
     text = clean(expand(str(post.get("text") or ""), post))
-    return {"account": str(user.get("username") or "").lower(), "text": text, "unread_parts": unread_parts(post, text)}
+    parts = unread_parts(post, text) or ([PARTS["link"]] if only_a_link(text) else [])
+    return {"account": str(user.get("username") or "").lower(), "text": text, "unread_parts": parts}
 
 
 def search(params: dict, key: str, path: str = ""):
@@ -210,7 +215,8 @@ def main() -> int:
                 "text": text,
                 "reply": bool(post.get("in_reply_to_screen_name")) or text.startswith("@"),  # Desearch often leaves the field empty
                 "repost": repost,
-                "checked": False,  # read again by its address: until then, it may be cut, and miss its quote
+                "partial": repost,  # a repost holds only its first words until the post it reposts is read
+                "checked": False,  # read again by its address, which names the post it quotes
                 "quoted_id": quoted(post),
                 "unread_parts": unread_parts(post, text),
                 "views": post.get("view_count"),
@@ -219,7 +225,7 @@ def main() -> int:
         print(f"{account}: {len(found or [])} posts.")
     # Every post again by its address, then the posts they quote. That answer gives what the search gives a
     # repost's first words of, or often leaves out: the post a repost reposts, the post a post quotes, what a
-    # post holds. A post's own words stay the search's, which writes links out. This step only adds to the
+    # post holds. A post's own words stay the search's, which usually writes links out. This step only adds to the
     # posts already read: whatever goes wrong in it, they are kept, and the review says which it did not check.
     read = {}
     wanted = {post["id"] for post in posts if post["id"]} | {post["quoted_id"] for post in posts if post["quoted_id"]}
@@ -243,21 +249,24 @@ def main() -> int:
             if not isinstance(answer, dict):
                 continue
             whole = summary(answer["retweet"]) if isinstance(answer.get("retweet"), dict) else None
-            if whole and whole["text"]:
-                post.update(repost=True, text=f"RT @{whole['account']}: {whole['text']}")
+            if whole and (whole["text"] or whole["unread_parts"]):  # its words, or an image with none
+                account = whole["account"] or "".join(re.findall(r"^RT @(\w+)", post["text"]))
+                post.update(repost=True, partial=False, text=f"RT @{account}: {whole['text']}".strip())
                 parts = whole["unread_parts"]
             else:
-                post["text"] = expand(post["text"], answer)  # the links the search left as t.co, where this answer lists them
+                post["text"] = clean(expand(post["text"], answer))  # the links the search left as t.co, where listed here
                 parts = unread_parts(answer, post["text"])
-            parts += [part for part in post["unread_parts"] if part not in parts]
-            post["unread_parts"] = [part for part in parts if part != PARTS["link"] or len(parts) == 1]
+            post["unread_parts"] = parts + [part for part in post["unread_parts"] if part not in parts]
             post["quoted_id"] = quoted(answer) or post["quoted_id"]
-            post["checked"] = not post["repost"] or bool(whole and whole["text"])  # a repost: only once it is whole
+            post["checked"] = True
         for post in posts:
             if post["quoted_id"] in read:
                 post["quote"] = summary(read[post["quoted_id"]])
     except Exception as error:
         print(f"Applying the posts read by their address stopped ({error.__class__.__name__}).")
+    for post in posts:  # decided on the words as they are now, whatever the step above managed
+        if not post["unread_parts"] and only_a_link(post["text"]):
+            post["unread_parts"] = [PARTS["link"]]
     print(f"{len(read)} of {len(wanted)} posts read by their address.")
     posts.sort(key=lambda post: (post["day"], post["account"]), reverse=True)
     with open(options.out, "w", encoding="utf-8") as out:
