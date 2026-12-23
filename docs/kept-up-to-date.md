@@ -49,6 +49,7 @@ Anyone can correct the book at any time, through the same process, and a fix doe
 - Market figures are not refreshed.
 - A change to how a mechanism works is caught only if a release changes code the book cites. A change elsewhere in the code can be missed.
 - Chapter 24's map of the subnets describes each one as of the date it gives.
+- On X, the words of every post are read, with the post each one quotes or reposts when Desearch returns it. Articles, images, videos and Spaces are not: the review only says that a post has one. In a week with more posts than one issue can hold (about 60,000 characters), the posts least likely to announce a change are listed by their link only, or only counted, and the review says how many.
 
 If you find something the process missed, click **Report a problem** at the bottom of the page, or fix it yourself.
 

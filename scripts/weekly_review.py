@@ -31,7 +31,7 @@ import urllib.request
 import yaml
 
 from book import PAGES, ROOT, SITE_URL
-from read_x import EXCERPT as QUOTE, accounts
+from read_x import EXCERPT, PER_ACCOUNT, accounts
 
 ORDER = {page.title: number for number, page in enumerate(PAGES)}
 
@@ -50,7 +50,9 @@ MONTHS = "January|February|March|April|May|June|July|August|September|October|No
 READ_DATE = re.compile(rf"\bread\b[^;]*?(\d{{1,2}} (?:{MONTHS}) \d{{4}})")
 # Words that suggest a post announces a change to the protocol.
 CHANGE_WORDS = re.compile(r"\b(upgrade|runtime|release|mainnet|testnet|proposal|vote|governance|fee|fees|halving|emission|"
-                          r"lending|short|shorts|coldkey|hotkey|parameter|deprecat\w*|migration|launch\w*|live|change\w*)\b", re.I)
+                          r"lending|short|shorts|coldkey|hotkey|parameter|deprecat\w*|migration|launch\w*|live|change\w*|"
+                          r"burn\w*|tax\w*|pool\w*|supply|stak\w*|feature\w*|native|introduc\w*|announc\w*|"
+                          r"enabl\w*|switch\w*|activat\w*)\b", re.I)
 
 
 def fetch(url: str, token: str | None = None):
@@ -83,9 +85,15 @@ def safe(text: str) -> str:
     or formatting in it takes effect."""
     text = "".join(c for c in text if unicodedata.category(c) != "Cf")  # no invisible formatting, such as reversed text
     text = " ".join(text.replace("`", "'").split())
-    if len(text) > QUOTE:
-        text = text[:QUOTE].rsplit(" ", 1)[0] + " …"
+    if len(text) > EXCERPT + 1:  # only in a file scripts/read_x.py did not write: it keeps EXCERPT characters
+        text = text[:EXCERPT].rsplit(" ", 1)[0] + " …"
     return f"`{text}`" if text else "(no text)"
+
+
+def also(post: dict) -> str:
+    """What a post holds that the review cannot show."""
+    parts = [part for part in post.get("unread_parts") or [] if isinstance(part, str)][:3]
+    return f" (also {' and '.join(parts)}, not read)" if parts else ""
 
 
 def fit(body: str) -> str:
@@ -294,7 +302,9 @@ def short(title: str) -> str:
     return match.group(1) if match else title
 
 
-def x_part(path: str | None, since: datetime.date) -> list:
+def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
+    """The posts on X, each one whole, within room, the characters the rest of the review leaves. Past it,
+    posts are listed by their link only, then counted: the review says how many of each."""
     out = ["## On X", ""]
     if not path:
         return out + ["X was not read this week.", ""]
@@ -305,30 +315,72 @@ def x_part(path: str | None, since: datetime.date) -> list:
         return out + ["X was not read this week.", ""]
     listed = {name.lower() for name in accounts()}
     unread = [name for name in x.get("unread", []) if str(name).lower() in listed]
-    # Only the accounts listed, on a real date: nothing Desearch returns reaches the issue unchecked.
-    posts = [p for p in x.get("posts", []) if str(p.get("account", "")).lower() in listed
-             and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(p.get("day", ""))) and p["day"] >= since.isoformat()
-             and not p.get("repost") and not str(p.get("text", "")).startswith("RT @")]
-    out += [f"Posts from {', '.join(sorted({p['account'] for p in posts}) or ['the accounts listed'])}, read through "
-            f"[Desearch](https://desearch.ai) on {x.get('read_on')} (cost ${x.get('cost_usd', 0):.4f}). Reposts are left out. "
+    full = [name for name in x.get("full", []) if str(name).lower() in listed]
+    # Only the accounts listed, and a date only if it is one: nothing Desearch returns reaches the issue unchecked.
+    def dated(p) -> bool:
+        return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(p.get("day", ""))))
+    posts = [p for p in x.get("posts", []) if isinstance(p, dict) and str(p.get("account", "")).lower() in listed
+             and (not dated(p) or p["day"] >= since.isoformat())]
+    out += [f"Every post from {', '.join(sorted({p['account'] for p in posts}) or ['the accounts listed'])} in the week, "
+            f"read through [Desearch](https://desearch.ai) on {x.get('read_on')} (cost ${x.get('cost_usd', 0):.4f}): "
+            "the posts that may announce a change first, reposts included, then the others, then the other reposts. "
+            "A quote post is followed by the post it quotes, and a repost shows the whole of the post it reposts, "
+            "when Desearch returns them. "
+            "Articles, images, videos and Spaces are not read: a post that has one says so. "
             "A post says where to look: it is never a source for a protocol fact until the chain or the code confirms it. "
-            f"Each post is shown as data, at most {QUOTE} characters of it.", ""]
+            "Each post is shown whole, as data, unless it says otherwise.", ""]
     if unread:
         out += [f"Not read, or nothing found: {', '.join(unread)}. Desearch gives the same answer when an account has "
                 "no posts and when it fails briefly; the workflow run's log says more.", ""]
-    flagged = [p for p in posts if CHANGE_WORDS.search(p.get("text", "")) and not p.get("reply")]
+    if full:
+        out += [f"**Possibly incomplete:** {', '.join(full)} reached the {PER_ACCOUNT} posts read per account, so "
+                "older posts of the week may be missing.", ""]
+    flagged = [p for p in posts if not p.get("reply") and CHANGE_WORDS.search(
+        p.get("text", "") + " " + str((p.get("quote") or {}).get("text", "")))]
     rest = [p for p in posts if p not in flagged]
-    for title, group, limit in (("May announce a change", flagged, 25), ("Other posts", rest, 15)):
-        if not group:
-            continue
-        out += [f"**{title}** ({len(group)})", ""]
-        for p in group[:limit]:
-            url = p.get("url", "")
-            link = f"[post]({url})" if re.fullmatch(r"https://(x|twitter)\.com/[\w/]+", url) else "post"
-            out.append(f"- {p['day']} · {p['account']}{' (reply)' if p.get('reply') else ''} · {link} · {safe(p.get('text', ''))}")
-        if len(group) > limit:
-            out.append(f"- and {len(group) - limit} more")
-        out.append("")
+    groups = (("May announce a change", flagged), ("Other posts", [p for p in rest if not p.get("repost")]),
+              ("Reposts", [p for p in rest if p.get("repost")]))
+
+    def start(p) -> str:
+        url = str(p.get("url") or "")
+        link = f"[post]({url})" if re.fullmatch(r"https://(x|twitter)\.com/\w+/status/\d+", url) else "post"
+        return f"- {p['day'] if dated(p) else 'date unknown'} · {p['account']}{' (reply)' if p.get('reply') else ''} · {link} · "
+    brief = "(text left out: the review has no room for it)"
+    ordered = [(title, p) for title, group in groups for p in group]
+    counts = {title: len(group) for title, group in groups}
+    # Each post's link first, as far as the room goes (1,000 characters are kept for the titles and the
+    # warning), then each post's text, in order, until one does not fit.
+    room -= len("\n".join(out)) + 1000
+    listable = 0
+    while listable < len(ordered) and len(start(ordered[listable][1]) + brief) + 1 <= room:
+        room -= len(start(ordered[listable][1]) + brief) + 1
+        listable += 1
+    shown, left_out, current = [], 0, None
+    for title, p in ordered[:listable]:
+        if title != current:
+            shown += ([""] if current else []) + [f"**{title}** ({counts[title]})", ""]
+            current = title
+        lines = [start(p) + safe(p.get("text", "")) + (" (only its first words: Desearch did not return the rest)"
+                                                       if p.get("partial") else "") + also(p)]
+        if p.get("quoted_id"):
+            quote = p.get("quote")
+            lines.append(f"  - quoting {safe(quote.get('account') or 'an account')}: {safe(quote.get('text', ''))}{also(quote)}"
+                         if isinstance(quote, dict) else "  - quoting a post Desearch did not return")
+        extra = len("\n".join(lines)) - len(start(p) + brief)
+        if extra <= room and not left_out:  # once one post does not fit, the rest of the order is cut too
+            shown += lines
+            room -= extra
+        else:
+            shown.append(start(p) + brief)
+            left_out += 1
+    if listable < len(ordered):
+        shown += ["", f"Not listed, for lack of room: {len(ordered) - listable} more posts."]
+    shown.append("")
+    if left_out or listable < len(ordered):
+        out += [f"**Not every post is shown whole:** the review has no room for them. Listed by their link only: {left_out} of "
+                f"the {len(posts)} posts. Not listed: {len(ordered) - listable}. They are the last in the order below; "
+                "read them on X.", ""]
+    out += shown
     if not posts and not unread:
         out += ["No posts this week.", ""]
     return out
@@ -386,10 +438,13 @@ def main() -> int:
     today, since = now.date(), cutoff.date()
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     title = f"Weekly review: {since:%d %B} to {today:%d %B %Y}"
-    body = "\n".join([f"What changed in Bittensor from {since:%d %B} to {today:%d %B %Y}, and what in the book it may affect.", ""]
-                     + chain_part(local_or_site("status.json"), local_or_site("runtimes.json"), cutoff)
-                     + code_part(cutoff, token) + x_part(options.x, since) + refresh_part(today) + how_part())
-    body = fit(body)
+    before = ([f"What changed in Bittensor from {since:%d %B} to {today:%d %B %Y}, and what in the book it may affect.", ""]
+              + chain_part(local_or_site("status.json"), local_or_site("runtimes.json"), cutoff) + code_part(cutoff, token))
+    after = refresh_part(today) + how_part()
+    # X takes the room the other parts leave. fit() cuts, and says so, only if they leave X less than its
+    # introduction and warnings (about 1,000 characters).
+    room = LIMIT - len("\n".join(before + after)) - 2
+    body = fit("\n".join(before + x_part(options.x, since, room) + after))
     if not options.issue:
         print(f"# {title}\n\n{body}")
         return 0

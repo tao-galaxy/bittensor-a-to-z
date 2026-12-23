@@ -15,7 +15,8 @@ jobs:
   x:
     name: Read X through Desearch
     runs-on: ubuntu-latest
-    # Worst case: 2 accounts x 3 tries x 120 s, plus pauses, about 12.5 minutes.
+    # Worst case: 2 accounts x 3 tries x 120 s, plus pauses, about 12.5 minutes. The posts read by
+    # their address afterwards start only in the first 10 minutes, so they never add to it.
     timeout-minutes: 15
     # The Desearch key is a secret of the x-reader environment, which only main can use.
     # This job installs nothing and runs Python's standard library only, so no installed
