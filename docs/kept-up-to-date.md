@@ -49,6 +49,7 @@ Anyone can correct the book at any time, through the same process, and a fix doe
 - Market figures are not refreshed.
 - A change to how a mechanism works is caught only if a release changes code the book cites. A change elsewhere in the code can be missed.
 - Chapter 24's map of the subnets describes each one as of the date it gives.
+- On X, the words of every post are read, with the post each one quotes. Articles, images, videos and Spaces are not: the review only says that a post has one.
 
 If you find something the process missed, click **Report a problem** at the bottom of the page, or fix it yourself.
 

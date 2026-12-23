@@ -31,7 +31,7 @@ import urllib.request
 import yaml
 
 from book import PAGES, ROOT, SITE_URL
-from read_x import EXCERPT as QUOTE, accounts
+from read_x import PER_ACCOUNT, accounts
 
 ORDER = {page.title: number for number, page in enumerate(PAGES)}
 
@@ -39,6 +39,8 @@ CODE = "RaoFoundation/subtensor"  # formerly opentensor/subtensor; the old name 
 LABEL = "weekly-review"
 REFRESH_AFTER = 180  # days after which a figure read from a source is due for a refresh
 LIMIT = 60000        # characters of the review; GitHub refuses an issue longer than 65,536
+QUOTE = 1200         # characters of a post the review shows; longer posts are rare
+X_ROOM = 34000       # characters of the review X may take; past it, posts are listed by their link only
 ALWAYS_CHANGES = {("System", "Version")}  # holds the version number itself, so it changes every time
 # Names too common to say anything: one is in every file, the other changes in every release.
 TOO_COMMON = {"bittensor", "validate", "runtime/src/lib.rs"}
@@ -50,7 +52,9 @@ MONTHS = "January|February|March|April|May|June|July|August|September|October|No
 READ_DATE = re.compile(rf"\bread\b[^;]*?(\d{{1,2}} (?:{MONTHS}) \d{{4}})")
 # Words that suggest a post announces a change to the protocol.
 CHANGE_WORDS = re.compile(r"\b(upgrade|runtime|release|mainnet|testnet|proposal|vote|governance|fee|fees|halving|emission|"
-                          r"lending|short|shorts|coldkey|hotkey|parameter|deprecat\w*|migration|launch\w*|live|change\w*)\b", re.I)
+                          r"lending|short|shorts|coldkey|hotkey|parameter|deprecat\w*|migration|launch\w*|live|change\w*|"
+                          r"burn\w*|tax\w*|pool\w*|supply|stak\w*|feature\w*|native|introduc\w*|announc\w*|"
+                          r"enabl\w*|switch\w*|activat\w*)\b", re.I)
 
 
 def fetch(url: str, token: str | None = None):
@@ -86,6 +90,12 @@ def safe(text: str) -> str:
     if len(text) > QUOTE:
         text = text[:QUOTE].rsplit(" ", 1)[0] + " …"
     return f"`{text}`" if text else "(no text)"
+
+
+def also(post: dict) -> str:
+    """What a post holds that the review cannot show."""
+    parts = [part for part in post.get("unread_parts") or [] if isinstance(part, str)][:3]
+    return f" (also {' and '.join(parts)}, not read)" if parts else ""
 
 
 def fit(body: str) -> str:
@@ -305,29 +315,46 @@ def x_part(path: str | None, since: datetime.date) -> list:
         return out + ["X was not read this week.", ""]
     listed = {name.lower() for name in accounts()}
     unread = [name for name in x.get("unread", []) if str(name).lower() in listed]
+    full = [name for name in x.get("full", []) if str(name).lower() in listed]
     # Only the accounts listed, on a real date: nothing Desearch returns reaches the issue unchecked.
     posts = [p for p in x.get("posts", []) if str(p.get("account", "")).lower() in listed
-             and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(p.get("day", ""))) and p["day"] >= since.isoformat()
-             and not p.get("repost") and not str(p.get("text", "")).startswith("RT @")]
-    out += [f"Posts from {', '.join(sorted({p['account'] for p in posts}) or ['the accounts listed'])}, read through "
-            f"[Desearch](https://desearch.ai) on {x.get('read_on')} (cost ${x.get('cost_usd', 0):.4f}). Reposts are left out. "
+             and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(p.get("day", ""))) and p["day"] >= since.isoformat()]
+    out += [f"Every post from {', '.join(sorted({p['account'] for p in posts}) or ['the accounts listed'])} in the week, "
+            f"read through [Desearch](https://desearch.ai) on {x.get('read_on')} (cost ${x.get('cost_usd', 0):.4f}): "
+            "the posts that may announce a change first, then the others, then reposts. A quote post is followed by "
+            "the post it quotes. Articles, images, videos and Spaces are not read: a post that has one says so. "
             "A post says where to look: it is never a source for a protocol fact until the chain or the code confirms it. "
-            f"Each post is shown as data, at most {QUOTE} characters of it.", ""]
+            f"Each post is shown as data, at most {QUOTE:,} characters of it.", ""]
     if unread:
         out += [f"Not read, or nothing found: {', '.join(unread)}. Desearch gives the same answer when an account has "
                 "no posts and when it fails briefly; the workflow run's log says more.", ""]
-    flagged = [p for p in posts if CHANGE_WORDS.search(p.get("text", "")) and not p.get("reply")]
-    rest = [p for p in posts if p not in flagged]
-    for title, group, limit in (("May announce a change", flagged, 25), ("Other posts", rest, 15)):
+    if full:
+        out += [f"**Possibly incomplete:** {', '.join(full)} reached the {PER_ACCOUNT} posts read per account, so "
+                "older posts of the week may be missing.", ""]
+    own = [p for p in posts if not p.get("repost")]
+    flagged = [p for p in own if not p.get("reply") and CHANGE_WORDS.search(
+        p.get("text", "") + " " + str((p.get("quote") or {}).get("text", "")))]
+    groups = (("May announce a change", flagged), ("Other posts", [p for p in own if p not in flagged]),
+              ("Reposts", [p for p in posts if p.get("repost")]))
+    room = X_ROOM
+    for title, group in groups:
         if not group:
             continue
         out += [f"**{title}** ({len(group)})", ""]
-        for p in group[:limit]:
+        for p in group:
             url = p.get("url", "")
             link = f"[post]({url})" if re.fullmatch(r"https://(x|twitter)\.com/[\w/]+", url) else "post"
-            out.append(f"- {p['day']} · {p['account']}{' (reply)' if p.get('reply') else ''} · {link} · {safe(p.get('text', ''))}")
-        if len(group) > limit:
-            out.append(f"- and {len(group) - limit} more")
+            kind = " (reply)" if p.get("reply") else ""
+            if room <= 0:  # the review is full: the post is still named, by its link
+                out.append(f"- {p['day']} · {p['account']}{kind} · {link} · (text left out: the review is full)")
+                continue
+            lines = [f"- {p['day']} · {p['account']}{kind} · {link} · {safe(p.get('text', ''))}{also(p)}"]
+            if p.get("quoted_id"):
+                quote = p.get("quote")
+                lines.append(f"  - quoting {safe(quote.get('account') or 'an account')}: {safe(quote.get('text', ''))}{also(quote)}"
+                             if quote else "  - quoting a post Desearch did not return")
+            out += lines
+            room -= sum(len(line) for line in lines)
         out.append("")
     if not posts and not unread:
         out += ["No posts this week.", ""]
