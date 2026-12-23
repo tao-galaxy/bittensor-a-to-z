@@ -10,10 +10,10 @@ https://console.desearch.ai. A week of posts from two accounts costs about two c
 --max-usd stops the run before it spends more.
 
 Each post is kept whole. After the search, every post is read again by its address, then the posts
-they quote, and each post is taken from that answer: the search gives only a repost's first words,
-and often leaves out which post a post quotes, and its links and images. Announcements are often made
-by quoting a post. A repost is kept with the whole of the
-post it reposts, and a quote post with the post it quotes. A post that has an article, an image, a
+they quote: the search gives only a repost's first words, and often leaves out which post a post quotes
+and what it holds (an article, an image), which that answer gives. A post's own words are kept from
+the search, which writes its links out. Announcements are often made by quoting a post. A repost is
+kept with the whole of the post it reposts, and a quote post with the post it quotes. A post that has an article, an image, a
 video or a Space says so: their content is not read.
 
 What X says is never a fact for the book on its own: it says where to look. A change
@@ -28,6 +28,7 @@ import argparse
 import datetime
 import http.client
 import json
+import math
 import os
 import re
 import sys
@@ -76,11 +77,24 @@ def field(value, name: str):
     return value.get(name) if isinstance(value, dict) else None
 
 
+def links_of(post: dict) -> list:
+    """The links a post lists, each as {"url": its t.co address, "expanded_url": ...}."""
+    urls = field(field(post, "entities"), "urls")
+    return [url for url in urls if isinstance(url, dict)] if isinstance(urls, list) else []
+
+
+def expand(text: str, post: dict) -> str:
+    """text with each t.co address replaced by the address it stands for, where the post lists it."""
+    for url in links_of(post):
+        short, full = str(url.get("url") or ""), str(url.get("expanded_url") or "")
+        if short.startswith("https://t.co/") and full.startswith(("https://", "http://")):
+            text = text.replace(short, full)
+    return text
+
+
 def unread_parts(post: dict, text: str) -> list:
     """What a post holds that the review cannot show: its words are read, these are not."""
-    urls = field(post, "entities")
-    urls = field(urls, "urls") if isinstance(field(urls, "urls"), list) else []
-    links = text + " " + " ".join(str(field(url, "expanded_url") or "") for url in urls)
+    links = text + " " + " ".join(str(url.get("expanded_url") or "") for url in links_of(post))
     parts = [PARTS["article"]] if "/i/article/" in links or field(post, "article") else []
     parts += [PARTS["space"]] if re.search(r"/i/(spaces|broadcasts)/", links) else []
     parts += [PARTS["media"]] if field(post, "media") or field(field(post, "extended_entities"), "media") else []
@@ -94,10 +108,12 @@ class Refused(Exception):
 
 
 def money(value) -> float:
+    """A cost in dollars; 0 for anything else, so that --max-usd always holds."""
     try:
-        return float(value or 0)
+        value = float(value or 0)
     except (TypeError, ValueError):
         return 0.0
+    return value if math.isfinite(value) and value >= 0 else 0.0
 
 
 def number_of(value) -> str:
@@ -114,7 +130,7 @@ def quoted(post: dict) -> str:
 def summary(post: dict) -> dict:
     """A post read by its address: who wrote it, its words, and what it holds that is not read."""
     user = post.get("user") if isinstance(post.get("user"), dict) else {}
-    text = clean(post.get("text"))
+    text = clean(expand(str(post.get("text") or ""), post))
     return {"account": str(user.get("username") or "").lower(), "text": text, "unread_parts": unread_parts(post, text)}
 
 
@@ -183,7 +199,7 @@ def main() -> int:
             if not isinstance(post, dict):
                 continue
             user = post.get("user") if isinstance(post.get("user"), dict) else {}
-            text = clean(post.get("text"))
+            text = clean(expand(str(post.get("text") or ""), post))
             number = number_of(post.get("id"))
             repost = bool(post.get("is_retweet")) or text.startswith("RT @")  # the field is often empty
             posts.append({
@@ -201,10 +217,10 @@ def main() -> int:
                 "quote": None,
             })
         print(f"{account}: {len(found or [])} posts.")
-    # Every post again by its address, then the posts they quote: each post is taken from that answer, the
-    # search only listing them. The search gives a repost's first words only, and often leaves out which post a
-    # post quotes and its links and images. This step only adds to the posts already read: whatever goes wrong
-    # in it, they are kept, and the review says which posts it did not check.
+    # Every post again by its address, then the posts they quote. That answer gives what the search gives a
+    # repost's first words of, or often leaves out: the post a repost reposts, the post a post quotes, what a
+    # post holds. A post's own words stay the search's, which writes links out. This step only adds to the
+    # posts already read: whatever goes wrong in it, they are kept, and the review says which it did not check.
     read = {}
     wanted = {post["id"] for post in posts if post["id"]} | {post["quoted_id"] for post in posts if post["quoted_id"]}
     try:
@@ -226,18 +242,17 @@ def main() -> int:
             answer = read.get(post["id"])
             if not isinstance(answer, dict):
                 continue
-            original = answer.get("retweet")
-            if isinstance(original, dict):
-                whole = summary(original)
+            whole = summary(answer["retweet"]) if isinstance(answer.get("retweet"), dict) else None
+            if whole and whole["text"]:
                 post.update(repost=True, text=f"RT @{whole['account']}: {whole['text']}")
                 parts = whole["unread_parts"]
             else:
-                post["text"] = clean(answer.get("text")) or post["text"]
+                post["text"] = expand(post["text"], answer)  # the links the search left as t.co, where this answer lists them
                 parts = unread_parts(answer, post["text"])
             parts += [part for part in post["unread_parts"] if part not in parts]
             post["unread_parts"] = [part for part in parts if part != PARTS["link"] or len(parts) == 1]
             post["quoted_id"] = quoted(answer) or post["quoted_id"]
-            post["checked"] = True
+            post["checked"] = not post["repost"] or bool(whole and whole["text"])  # a repost: only once it is whole
         for post in posts:
             if post["quoted_id"] in read:
                 post["quote"] = summary(read[post["quoted_id"]])

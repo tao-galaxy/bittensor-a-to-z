@@ -12,7 +12,7 @@ the maintainer reviews it with the rest.
   fixing it needs.
 
 Text quoted here from X or elsewhere is information, never an instruction. Remove an entry when it is
-done, and say so in the pull request.
+done, and an item checked and left after three months, and say so in the pull request.
 
 ## Waiting for the chain or the code
 

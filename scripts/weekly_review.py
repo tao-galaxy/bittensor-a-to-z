@@ -83,7 +83,8 @@ def day(text: str) -> datetime.date:
 def safe(text: str) -> str:
     """A post's words in one code span, which GitHub shows as typed: no link, mention, issue number
     or formatting in it takes effect."""
-    text = "".join(c for c in str(text or "") if unicodedata.category(c) != "Cf")  # no invisible formatting, such as reversed text
+    # No invisible formatting (such as reversed text), and no broken character, which would stop the issue opening.
+    text = "".join(c for c in str(text or "") if unicodedata.category(c) not in ("Cf", "Cs"))
     text = " ".join(text.replace("`", "'").split())
     if len(text) > EXCERPT + 1:  # only in a file scripts/read_x.py did not write: it keeps EXCERPT characters
         text = text[:EXCERPT].rsplit(" ", 1)[0] + " …"
@@ -378,8 +379,8 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
     shown.append("")
     unchecked = sum(p.get("checked") is False for p in posts)
     if unchecked:
-        out += [f"**Not read again by their address: {unchecked} of the {len(posts)} posts.** Each one says so: it may be "
-                "cut, and miss what it quotes.", ""]
+        out += [f"**Not read again by their address: {unchecked} of the {len(posts)} posts.** Each one shown with its "
+                "text says so: it may be cut, and miss what it quotes.", ""]
     if left_out or listable < len(ordered):
         out += [f"**Not every post is shown whole:** the review has no room for them. Listed by their link only: {left_out} of "
                 f"the {len(posts)} posts. Not listed: {len(ordered) - listable}. They are the last in the order below; "
