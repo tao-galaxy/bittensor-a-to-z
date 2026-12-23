@@ -363,7 +363,7 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
             current = title
         lines = [start(p) + safe(p.get("text"))
                  + (" (only its first words: Desearch did not return the rest)" if p.get("partial") else "")
-                 + (" (not read again by its address: what it quotes may be missing)" if p.get("checked") is False else "")
+                 + (" (not read again by its address: what it quotes or holds may be missing)" if p.get("checked") is False else "")
                  + also(p)]
         if p.get("quoted_id"):
             quote = p.get("quote")
@@ -382,7 +382,7 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
     unchecked = sum(p.get("checked") is False for p in posts)
     if unchecked:
         out += [f"**Not read again by their address: {unchecked} of the {len(posts)} posts.** Each one shown with its "
-                "text says so: what it quotes may be missing.", ""]
+                "text says so: what it quotes or holds may be missing.", ""]
     if left_out or listable < len(ordered):
         out += [f"**Not every post is shown whole:** the review has no room for them. Listed by their link only: {left_out} of "
                 f"the {len(posts)} posts. Not listed: {len(ordered) - listable}. They are the last in the order below; "
