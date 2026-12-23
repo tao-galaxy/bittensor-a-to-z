@@ -23,7 +23,7 @@ Rules (timings, fees, limits) are written without a date and checked against the
 | TAO staked | 7.48 million: 5.52 million on root, 1.96 million equivalent in subnet tokens | 7, 9 |
 | Combined value of all subnet tokens | 4.87 million TAO | 13 |
 | Trade fee | about 0.05% | 13 |
-| Yearly tax on pools | 18% of both sides, on 21 December 2026 | 13 |
+| Yearly tax on pools | 18% a year of both sides | 12, 13 |
 | Share of new TAO used for chain buys | 72% | 14 |
 | Gate threshold | about 0.9% of all subnets' combined claims | 14 |
 | Concentration of new TAO | top 10 subnets 64.9%, top 20 86.0%; 32 subnets none | 14 |
@@ -45,4 +45,4 @@ Rules (timings, fees, limits) are written without a date and checked against the
 | Live software version | 490 on 16 November 2026; each later version is listed in Appendix H | 11 |
 
 [^ts-limit]: Chain storage `SubtensorModule.SubnetLimit` = 160, read through the Taostats RPC on 11 December 2026; Taostats subnet registrations (`/v1/subnets/registrations`), read 11 December 2026: subnets 129 to 136 registered from 26 November to 9 December 2026.
-[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,709 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral) and `MechanismCountCurrent` (competitions). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first readings were on 22 and 23 December 2026, at blocks 9,779,626 to 9,785,183 (software versions 601 and 602). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral), `MechanismCountCurrent` (competitions) and `SubnetTAO` (the TAO in its pool). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

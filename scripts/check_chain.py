@@ -38,7 +38,7 @@ from book import PAGES, ROOT, SITE_URL, Page
 
 CHECKS = ROOT / "facts" / "checks.yml"
 APPENDIX_B = "appendix-b-key-numbers-with-dates"
-READS = {"storage", "constant", "runtime_version", "subnets", "count", "values", "issued_per_block"}
+READS = {"storage", "constant", "runtime_version", "subnets", "count", "values", "sum", "issued_per_block"}
 NAMED = re.compile(r"^[A-Za-z]+\.[A-Za-z][A-Za-z0-9]*$")  # Yuma3On has a digit
 # A change to these can change any check's result.
 MACHINERY = {"facts/checks.yml", "scripts/chain.py", "scripts/check_chain.py", "requirements.txt"}
@@ -79,7 +79,7 @@ def validate(checks) -> list:
         else:
             how, what = next(iter(read.items()))
             target = what.get("map") if how == "count" and isinstance(what, dict) else what
-            if how in ("storage", "constant", "values", "count") and not (isinstance(target, str) and NAMED.match(target)):
+            if how in ("storage", "constant", "values", "count", "sum") and not (isinstance(target, str) and NAMED.match(target)):
                 problems.append(f"{name}: {how} must name Pallet.Item, as the chain spells it.")
             if how == "count" and not (isinstance(what, dict) and "equals" in what):
                 problems.append(f"{name}: count needs map and equals.")
@@ -120,6 +120,8 @@ def read(chain, spec):
         return sum(1 for value in chain.per_subnet(*what["map"].split(".")).values() if value == what["equals"])
     if how == "values":
         return sorted(set(chain.per_subnet(*what.split(".")).values()))
+    if how == "sum":
+        return sum(chain.per_subnet(*what.split(".")).values())
     if how == "issued_per_block":
         return chain.issued_per_block()
     raise ValueError(how)

@@ -53,7 +53,7 @@ When an owner registers a subnet, the TAO they pay becomes the starting content 
 - **trades**, as people buy and sell;
 - **the network's own additions**, as new TAO and new tokens arrive (Chapter 14);
 - **loans**, when a trader's short or buying long (Chapter 7) takes TAO and tokens out of the pool, in its own ratio, and puts them back when it ends;[^code-lending]
-- **a yearly tax**: every block, the chain removes the same tiny fraction of what each drawer holds, burning the TAO and recycling the tokens (Chapter 12), at a rate of 18% a year on 21 December 2026. The price does not move, but the pool becomes shallower unless new funds arrive.[^code-pooltax]
+- **a yearly tax**: every block, the chain removes the same tiny fraction of what each drawer holds, burning the TAO and recycling the tokens (Chapter 12), at a rate of 18% a year. The price does not move, but the pool becomes shallower unless new funds arrive.[^code-pooltax]
 
 No outside party can deposit funds to deepen a pool, as is common on other crypto exchanges.[^docs-pools]
 
