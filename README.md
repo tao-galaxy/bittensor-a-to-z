@@ -4,7 +4,7 @@
 
 **[Read it online](https://taogalaxy-open.github.io/bittensor-a-to-z/)** · [Download the PDF](https://github.com/taogalaxy-open/bittensor-a-to-z/releases/latest/download/May-the-Best-Mind-Win-Edition-1.pdf) · **[Contribute](CONTRIBUTING.md)**
 
-> **Status: Edition 1, in open review.** We are looking for people who know a part of Bittensor well to read the chapter about it and correct it, before the public launch. Everyone whose change is accepted can be named in the book.
+> **Status: Edition 1, December 2026, kept up to date every week.** We are looking for people who know a part of Bittensor well to read the chapter about it and correct it. Everyone whose change is accepted can be named in the book.
 
 ## Why this book exists
 
