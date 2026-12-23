@@ -24,9 +24,9 @@ done, and say so in the pull request.
 
 | Date | What | Why it was left |
 |---|---|---|
-| 23 December 2026 | Version 602, apart from basket redemption: faster registration-price calculation, a fee discount for `redeem_basket`, `close_gamma_deposit` free when it succeeds, hotkey-swap clean-up, new boot-node addresses | The book does not describe any of these at that level |
+| 23 December 2026 | Version 602 (https://github.com/RaoFoundation/subtensor/releases/tag/v602), apart from basket redemption (#3507): the registration price's decay cached (#3494), the fee of a successful `close_gamma_deposit` refunded (#3498), shield carriers decrypted only for the author's own key (#3499), basket read APIs and a selective mechagraph (#3506), one `PoolLiquidityTaxed` event per subnet and epoch (#3504), new boot nodes (#3550), SDK and CI changes | The book does not describe any of these at that level |
 | 23 December 2026 | Chapter 9 describes claiming on root without redemption | Still true; Chapter 16 has redemption. A mention in Chapter 9 is the maintainer's call |
-| 23 December 2026 | An article by @opentensor on X, 20 December 2026, https://x.com/i/article/2134590128790097920 | Articles are not read (only the words of posts are) |
+| 23 December 2026 | An article by @opentensor on X, 20 December 2026, https://x.com/i/article/2134590128790097920 (post https://x.com/opentensor/status/2134592852411715709) | Not read: Desearch returned no text for it, read by its address on 23 December 2026. A person has to read it on X |
 
 ## Gaps in the book
 
@@ -35,5 +35,5 @@ done, and say so in the pull request.
 | 22 December 2026 | Chapter 7 | "In November 2026 there was no waiting period to unstake" keeps its date | Confirm in the code that unstaking still has no wait, then write it as a rule |
 | 22 December 2026 | Chapter 20 | The ranges "between 82 and 2,500" slots and "from 1 to 65,535 blocks" of immunity are not checked; the counts beside them are | A check of the lowest and highest value across subnets |
 | 22 December 2026 | Chapter 21 | "Liquid alpha works only with Yuma 3", but 2 of the 8 subnets with it on (74 and 111) had Yuma 3 off | Read in the code which consensus uses `LiquidAlphaOn` |
-| 22 December 2026 | Chapter 5 | Subnet 18 had 257 slots on Yuma consensus with one competition, above the limit the chapter states (256) | Read in the code how the limit is enforced, and when |
+| 23 December 2026 | Chapter 5 | Above the limit the chapter states (256 slots divided by the competitions), all on Yuma consensus: subnet 18 had 257 slots with one competition, and subnets 44, 87, 89 and 93 had 256 with two (block 9,785,271) | Read in the code how the limit is enforced, and when |
 | 22 December 2026 | Chapter 24 | The title "A map of today's subnets" heads the census of 18 November 2026 | The maintainer's call |
