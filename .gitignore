@@ -6,5 +6,6 @@ __pycache__/
 facts/status.json
 facts/runtimes.json
 x.json
+.env
 # Built on every publish from the same text as the site (scripts/build_pdf.py).
 docs/assets/May-the-Best-Mind-Win-Edition-1.pdf
