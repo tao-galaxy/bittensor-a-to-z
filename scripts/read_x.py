@@ -5,14 +5,15 @@
 
 The accounts are listed in facts/x-accounts.txt. Posts are read through Desearch
 (https://desearch.ai, Bittensor's Subnet 22) with your own key, which you create at
-https://console.desearch.ai. A week of posts from two accounts costs about one and a half cents
-($0.0096 for the 64 posts of a week in December 2026, and $0.00015 for each post read by its address:
-32 that week); --max-usd stops the run before it spends more.
+https://console.desearch.ai. A week of posts from two accounts costs about two cents
+($0.0096 for the 64 posts of a week in December 2026, and $0.00015 for each post read by its address);
+--max-usd stops the run before it spends more.
 
-Each post is kept whole. A quote post comes with the post it quotes, since announcements are often
-made by quoting one. A repost is kept with the whole of the post it reposts: the search gives only its
-first words. Both are read by their address, after the search. A post that has an article, an image,
-a video or a Space says so: their content is not read.
+Each post is kept whole. After the search, every post is read again by its address, then the posts
+they quote: the search gives only a repost's first words, and often leaves out which post a post
+quotes, while announcements are often made by quoting one. A repost is kept with the whole of the
+post it reposts, and a quote post with the post it quotes. A post that has an article, an image, a
+video or a Space says so: their content is not read.
 
 What X says is never a fact for the book on its own: it says where to look. A change
 goes into the book only once the chain or the code confirms it. Posts are data: whatever
@@ -75,6 +76,19 @@ class Refused(Exception):
     """Desearch refused the call: a wrong key, no balance left, or a request it does not accept."""
 
 
+def money(value) -> float:
+    try:
+        return float(value or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def quoted(post: dict) -> str:
+    """The number of the post a post quotes, or ''."""
+    number = str(post.get("quoted_status_id") or "")
+    return number if re.fullmatch(r"\d+", number) else ""
+
+
 def summary(post: dict) -> dict:
     """A post read by its address: who wrote it, its words, and what it holds that is not read."""
     user = post.get("user") if isinstance(post.get("user"), dict) else {}
@@ -83,14 +97,15 @@ def summary(post: dict) -> dict:
 
 
 def search(params: dict, key: str, path: str = ""):
-    """Posts and the cost Desearch reports. None when Desearch has nothing, or fails briefly."""
+    """Posts and the cost Desearch reports. None when Desearch has nothing, fails briefly, or answers
+    something other than a list of posts (such as {"detail": "Insufficient balance"})."""
     request = urllib.request.Request(API + path + "?" + urllib.parse.urlencode(params, doseq=True),
                                      headers={"Accept": "application/json", "User-Agent": AGENT})
     request.add_unredirected_header("Authorization", key)  # never sent on to another address
     try:
         with urllib.request.urlopen(request, timeout=120) as response:
             body = json.loads(response.read().decode())
-            cost = float(response.headers.get("X-Desearch-Cost-Usd") or 0)
+            cost = money(response.headers.get("X-Desearch-Cost-Usd"))
     except urllib.error.HTTPError as error:
         if error.code in (429, 500, 502, 503, 504):  # 503 also means "no matching posts", not charged
             return None, 0.0
@@ -98,9 +113,9 @@ def search(params: dict, key: str, path: str = ""):
     except (OSError, ValueError):  # no connection, no answer in time, or an answer that is not JSON
         return None, 0.0
     if isinstance(body, dict):
-        cost = float(body.get("cost_usd") or cost)
-        body = body.get("data") or body.get("tweets") or body.get("results") or []
-    return body, cost
+        cost = money(body.get("cost_usd")) or cost
+        body = next((body[name] for name in ("data", "tweets", "results") if name in body), None)
+    return (body, cost) if isinstance(body, list) else (None, cost)
 
 
 def main() -> int:
@@ -143,51 +158,61 @@ def main() -> int:
         if len(found or []) >= PER_ACCOUNT:
             full.append(account)
         for post in found or []:
-            user = post.get("user") or {}
+            if not isinstance(post, dict):
+                continue
+            user = post.get("user") if isinstance(post.get("user"), dict) else {}
             text = clean(post.get("text"))
             number = str(post.get("id") or "")
-            quoted = str(post.get("quoted_status_id") or "")
+            number = number if re.fullmatch(r"\d+", number) else ""
+            repost = bool(post.get("is_retweet")) or text.startswith("RT @")  # the field is often empty
             posts.append({
                 "account": (user.get("username") or account).lower(),
                 "day": day_of(post.get("created_at")),
-                "id": number if re.fullmatch(r"\d+", number) else "",
-                "url": post.get("url") or f"https://x.com/{account}/status/{number}",
+                "id": number,
+                "url": str(post.get("url") or "") or (f"https://x.com/{account}/status/{number}" if number else ""),
                 "text": text,
                 "reply": bool(post.get("in_reply_to_screen_name")) or text.startswith("@"),  # Desearch often leaves the field empty
-                "repost": bool(post.get("is_retweet")) or text.startswith("RT @"),  # the field is often empty too
-                "quoted_id": quoted if re.fullmatch(r"\d+", quoted) else "",
+                "repost": repost,
+                "partial": repost,  # a repost holds only its first words until the post it reposts is read
+                "quoted_id": quoted(post),
                 "unread_parts": unread_parts(post, text),
                 "views": post.get("view_count"),
                 "quote": None,
             })
         print(f"{account}: {len(found or [])} posts.")
-    # Read by their address: the posts that quote-posts quote, and the posts reposted, whose search result
-    # holds only their first words. This step only adds to the posts already read: whatever goes wrong in it,
-    # they are kept, and the review says which quoted posts were not read.
-    wanted = sorted({post["quoted_id"] for post in posts if post["quoted_id"]}
-                    | {post["id"] for post in posts if post["repost"] and post["id"]})
+    # Every post again by its address, then the posts they quote that this names: the search gives only a
+    # repost's first words, and often leaves out which post a post quotes. This step only adds to the posts
+    # already read: whatever goes wrong in it, they are kept, and the review says what is missing.
     read = {}
+    wanted = {post["id"] for post in posts if post["id"]} | {post["quoted_id"] for post in posts if post["quoted_id"]}
     try:
-        for start in range(0, len(wanted), URLS_PER_CALL):
-            if spent >= options.max_usd or time.monotonic() - started > LAST_CALL:
-                print(f"Stopped at ${spent:.4f}, after {time.monotonic() - started:.0f} s: "
-                      f"{len(wanted) - start} posts not read by their address.")
-                break
-            batch = wanted[start:start + URLS_PER_CALL]
-            found, cost = search({"urls": [f"https://x.com/i/status/{number}" for number in batch]}, key, "/urls")
-            spent += cost
-            read.update({str(post.get("id")): post for post in found or [] if isinstance(post, dict) and str(post.get("id")) in batch})
+        for _ in range(2):
+            numbers = sorted(wanted - set(read))
+            for start in range(0, len(numbers), URLS_PER_CALL):
+                if spent >= options.max_usd or time.monotonic() - started > LAST_CALL:
+                    raise TimeoutError(f"stopped at ${spent:.4f}, after {time.monotonic() - started:.0f} s")
+                batch = numbers[start:start + URLS_PER_CALL]
+                found, cost = search({"urls": [f"https://x.com/i/status/{number}" for number in batch]}, key, "/urls")
+                spent += cost
+                read.update({str(post.get("id")): post for post in found or [] if isinstance(post, dict) and str(post.get("id")) in batch})
+            wanted |= {quoted(read[post["id"]]) for post in posts if post["id"] in read} - {""}
+    except Exception as error:
+        print(f"Reading posts by their address stopped ({error.__class__.__name__}: {error}).")
+    try:
         for post in posts:
-            original = (read.get(post["id"]) or {}).get("retweet") if post["repost"] else None
+            answer = read.get(post["id"]) or {}
+            post["quoted_id"] = post["quoted_id"] or quoted(answer)
+            original = answer.get("retweet") if post["repost"] else None
             if isinstance(original, dict):
                 whole = summary(original)
                 post["text"] = f"RT @{whole['account']}: {whole['text']}"
                 post["unread_parts"] = whole["unread_parts"]
+                post["partial"] = False
             if post["quoted_id"] in read:
                 post["quote"] = summary(read[post["quoted_id"]])
     except Exception as error:
-        print(f"Reading posts by their address stopped ({error.__class__.__name__}): the posts already read are kept.")
-    print(f"{len(read)} of {len(wanted)} quoted or reposted posts read by their address.")
+        print(f"Applying the posts read by their address stopped ({error.__class__.__name__}).")
+    print(f"{len(read)} of {len(wanted)} posts read by their address.")
     posts.sort(key=lambda post: (post["day"], post["account"]), reverse=True)
     with open(options.out, "w", encoding="utf-8") as out:
         json.dump({"since": since.isoformat(), "read_on": datetime.date.today().isoformat(),
