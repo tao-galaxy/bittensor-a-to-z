@@ -159,7 +159,7 @@ def imprint() -> str:
     today = datetime.now(timezone.utc)
     made = f"{today.day} {MONTHS[today.month - 1]} {today.year}"
     return (f'<section class="imprint"><p class="name">{esc(BOOK["title"])}</p><p><em>{esc(BOOK["subtitle"])}</em></p>'
-            f'<p>{esc(BOOK["edition"])}. This copy was made on {made}, from the same text as the website. Facts as of {esc(BOOK["facts_as_of"])}, unless the text gives another date.</p>'
+            f'<p>{esc(BOOK["edition"])}. This copy was made on {made}, from the same text as the website. Every figure carries the date it was read.</p>'
             f'<p><strong>This is an open book.</strong> Anyone can correct it or improve it. The latest text, and how to contribute, are at<br><a href="{SITE}">{SITE.removeprefix("https://").rstrip("/")}</a></p>'
             f'<p>Published by {esc(BOOK["publisher"])}, which builds software for investors in Bittensor subnet tokens and whose founders plan to launch a subnet. This book explains a technology and its economy. It is not financial, investment, legal or tax advice.</p>'
             f'<p>© 2026 {esc(BOOK["publisher"])} and contributors. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>: you may copy, share and adapt this book, including for commercial use, with credit and a link to the original. Quotations from third parties remain the property of their authors.</p>'

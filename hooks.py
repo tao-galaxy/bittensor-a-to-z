@@ -123,7 +123,7 @@ def on_page_markdown(markdown, page, config, files):
     if page.file.src_uri == "index.md":
         slots = {
             "%%subtitle%%": BOOK["subtitle"],
-            "%%edition%%": f"{BOOK['edition']}. Facts as of {BOOK['facts_as_of']}.",
+            "%%edition%%": f"{BOOK['edition']}. Every figure carries the date it was read.",
             "%%pdf%%": f"assets/{config['extra']['pdf']}",
             "%%contents%%": contents(),
         }
@@ -212,7 +212,7 @@ def facts_line(slug: str, repository: str) -> str:
     changed = [html.escape(r["label"]) for r in read if r["holds"] is False]
     held = len(read) - len(changed)
     older = sorted({r["date"] for r in read if r.get("date", STATUS["date"]) != STATUS["date"]})
-    checked = (f'<a href="../contribute/#facts-checked-against-the-chain">Checked against the chain</a> '
+    checked = (f'<a href="../kept-up-to-date/">Checked against the chain</a> '
                f'on {html.escape(STATUS["date"])} (software version {int(STATUS["runtime"])})')
     if not changed:
         text = "the protocol fact this page states as current still holds" if len(read) == 1 else \
@@ -224,7 +224,7 @@ def facts_line(slug: str, repository: str) -> str:
         text += f" ({len([r for r in read if r.get('date', STATUS['date']) in older])} of them last read on {html.escape(older[0])})"
     if len(rules) > len(read):
         text += f"; {len(rules) - len(read)} more could not be read"
-    issues = f' <a href="{repository}/issues?q=is%3Aopen+label%3Aout-of-date">See the open issues</a>.' if changed else ""
+    issues = f' <a href="{repository}/issues?q=label%3Aweekly-review">See the weekly review</a>.' if changed else ""
     return f'<p class="book-facts">{checked}: {text}.{issues}</p>'
 
 

@@ -2,7 +2,7 @@
 title: "About this book"
 ---
 
-**What it is.** A guide to how Bittensor works, for readers who start from nothing. It was first written from the network as it stood on 16–18 November 2026, and it is updated continuously as Bittensor changes. Wherever a figure can change, its date is given: the date says when it was true.
+**What it is.** A guide to how Bittensor works, for readers who start from nothing. It was first written from the network as it stood on 16–18 November 2026, and a weekly check against the chain flags what has changed. Wherever a figure can change, its date is given: the date says when it was read. The next page, [How this book is kept up to date](kept-up-to-date.md), explains how.
 
 **Not advice.** This book explains a technology and its economy. It is not financial, investment, legal or tax advice. Subnet tokens are volatile and can lose most or all of their value, as several examples in this book show. Do your own research, and never put in money you cannot afford to lose.
 
@@ -10,7 +10,7 @@ title: "About this book"
 
 **How it was made.** The book was researched and drafted with the help of AI (Claude, by Anthropic), from the chain's public records, its source code, the official documentation and public statements, and checked against the live chain. Every fact carries a numbered note giving its source, so you can check it yourself. Appendix G describes the method. Your own AI can read the book, and help you improve it: see [Use this book with your AI](use-with-ai.md).
 
-**This book is open.** Anyone can correct it or improve it, and the rules are the same for everyone, including the people who started it. The next page, [Contribute to this book](contribute.md), explains how. An accepted change appears on the website within minutes, and in the PDF with the next edition. The people who helped are named in [Contributors](contributors.md).
+**This book is open.** Anyone can correct it or improve it, and the rules are the same for everyone, including the people who started it. [Contribute to this book](contribute.md) explains how. An accepted change appears on the website and in the PDF within minutes. The people who helped are named in [Contributors](contributors.md).
 
 **Licence.** Edition 1, December 2026. © 2026 taogalaxy and contributors, published under the Creative Commons Attribution 4.0 licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). You may copy, share and adapt this book, including for commercial use, as long as you credit taogalaxy and link to the original. Quotations from third parties remain the property of their authors.
 
@@ -30,7 +30,7 @@ It is built in seven parts and a conclusion, each answering a question raised by
 - **The conclusion** looks at where Bittensor is heading and what it still has to prove.
 - **The appendices** collect a glossary, the key numbers with their dates, common misconceptions, how to check facts yourself, and the sources. They end with a list of key resources for newcomers, with what each one is for, and an account of how the book was made. Numbered notes give the source of each fact: at the end of each page on the website, and at the end of the book in the PDF.
 
-Bittensor changes quickly. Unless a date is given, facts and figures in this book describe the network as of 16–18 November 2026.
+Bittensor changes quickly. Every figure in this book carries the date it was read.
 
 One example runs through the whole book: **WeatherNet**, an imaginary competition that pays people to forecast tomorrow's weather. Every new idea is shown on WeatherNet first, so there is always something concrete to hold on to. Real competitions appear in boxes marked *In practice*.
 
