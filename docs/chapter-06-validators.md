@@ -26,11 +26,11 @@ Stake alone would not stop a dishonest validator, so the network adds a second s
 
 Validators, together with the stakers behind them, share a large slice of every subnet's new tokens: 41% by default. A validator's slice depends on its stake, and also on how well its past scores matched what the majority eventually agreed. Scoring good miners early, before others recognise them, is rewarded.
 
-Validators also keep a commission, called their **take**, on what their stakers earn: between 0% and 18% in November 2026, set by each validator.[^ts-net]
+Validators also keep a commission, called their **take**, on what their stakers earn: between 0% and 18%, set by each validator.[^ts-net]
 
 ### Two problems validators create
 
-- **Lazy copying.** A validator could skip the expensive work of testing miners and simply copy the scores that others send, which are public. Many subnets therefore use **commit-reveal**: validators submit their scores in a hidden form, and the scores are revealed only after a delay, by which time copying them is stale. In November 2026, 93 subnets had it switched on.[^ts-subnets] Validators' pay pushes in the same direction. Each validator builds up **bonds**, a running record of the miners it backed, and backing a good miner before the others do earns more (Chapter 21).[^docs-validating] A copier, always a step behind, misses that.
+- **Lazy copying.** A validator could skip the expensive work of testing miners and simply copy the scores that others send, which are public. Many subnets therefore use **commit-reveal**: validators submit their scores in a hidden form, and the scores are revealed only after a delay, by which time copying them is stale. In December 2026, 101 subnets had it switched on.[^chain-weekly] Validators' pay pushes in the same direction. Each validator builds up **bonds**, a running record of the miners it backed, and backing a good miner before the others do earns more (Chapter 21).[^docs-validating] A copier, always a step behind, misses that.
 - **Concentration.** Because influence follows stake, a few validators with large stake can dominate a subnet's judgement. This is especially true when a subnet is new, as Chapter 8 explains.
 
 ### In practice
@@ -54,3 +54,4 @@ Validation costs vary enormously. On some subnets a validator only needs an ordi
 [^ts-net]: Taostats, network statistics and parameters (supply, emission per block, staking totals, TAO price, network settings), read 16 November 2026, blocks 9,520,195 to 9,520,258. https://taostats.io
 
 [^docs-validating]: Bittensor documentation, "Validating" guide (https://www.bittensor.com/docs/guides/validating); Learn Bittensor, "Weight copying in Bittensor" (https://guides.learnbittensor.org/learn/weight-copying-in-bittensor).
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,709 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral) and `MechanismCountCurrent` (competitions). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

@@ -34,12 +34,12 @@ import urllib.request
 
 import yaml
 
-from book import PAGES, ROOT, SITE_URL
+from book import PAGES, ROOT, SITE_URL, Page
 
 CHECKS = ROOT / "facts" / "checks.yml"
 APPENDIX_B = "appendix-b-key-numbers-with-dates"
 READS = {"storage", "constant", "runtime_version", "subnets", "count", "values", "issued_per_block"}
-NAMED = re.compile(r"^[A-Za-z]+\.[A-Za-z]+$")
+NAMED = re.compile(r"^[A-Za-z]+\.[A-Za-z][A-Za-z0-9]*$")  # Yuma3On has a digit
 # A change to these can change any check's result.
 MACHINERY = {"facts/checks.yml", "scripts/chain.py", "scripts/check_chain.py", "requirements.txt"}
 
@@ -58,7 +58,7 @@ def validate(checks) -> list:
     if not isinstance(checks, list):
         return ["facts/checks.yml: must be a list of checks, each starting with '- id:'."]
     problems, seen = [], set()
-    pages = {page.slug: words(page.text) for page in PAGES}
+    pages = {page.slug: words(page.text) for page in PAGES + [Page("index", None)]}  # the landing page too
     rows = appendix_rows()
     for number, check in enumerate(checks, 1):
         name = f"facts/checks.yml, check {number}"

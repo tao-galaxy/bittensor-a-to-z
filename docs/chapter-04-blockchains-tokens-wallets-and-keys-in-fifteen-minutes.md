@@ -74,7 +74,7 @@ Because the chain is public and the rules are written in its software, a long li
 - read everything recorded on the chain, including every subnet's scores and payments;
 - buy any subnet's token;
 - stake tokens behind any validator, without that validator's consent;
-- register as a miner on any subnet that accepts registrations, which in November 2026 was all 128 of them, by paying the fee.[^ts-subnets]
+- register as a miner on any subnet that accepts registrations, which in December 2026 was all 142 of them, by paying the fee.[^chain-weekly]
 
 And without your key, nobody can sign anything on your behalf.
 
@@ -83,7 +83,7 @@ And without your key, nobody can sign anything on your behalf.
 Most actions on the chain carry a small fee. Three details are worth knowing now.
 
 - **Ordinary transaction fees go to block producers.** Since an upgrade on 21 December 2026, the operator that produced the block receives them.[^code-fees] Before that they left circulation. In November 2026 they were recycled, that is, returned to the pool of tokens yet to be created;[^docs-fees] from 16 December 2026 they were burned, that is, gone for good (Chapter 12).[^code-removal]
-- **Buying or selling a subnet's token** costs a small swap fee, about 0.05% of the amount in November 2026.[^docs-pools] Some actions, such as sending scores, carry no fee at all.
+- **Buying or selling a subnet's token** costs a small swap fee, about 0.05% of the amount.[^docs-pools] Some actions, such as sending scores, carry no fee at all.
 - **A tip does not buy a faster place in the queue.** A sender can add a tip to a transaction, but every ordinary transaction has the same priority, so paying more does not get it into a block sooner.[^code-priority]
 
 ### How people actually use Bittensor
@@ -127,7 +127,6 @@ With the vocabulary of Part II, the book can now introduce everyone who takes pa
 
 [^code-proxy]: Subtensor version 490, `common/src/proxy.rs` and the proxy filters (what each kind of proxy may sign).
 
-[^ts-subnets]: Taostats, subnet data (each subnet's settings, emission, token split, registration prices), read 16 November 2026, blocks about 9,520,200 to 9,520,750, with chain storage read the same day.
 
 [^docs-fees]: Bittensor documentation, "Transactions" (https://www.bittensor.com/docs/concepts/transactions) (fees are recycled).
 
@@ -148,3 +147,4 @@ With the vocabulary of Part II, the book can now introduce everyone who takes pa
 [^docs-protected]: Bittensor documentation, "Protected accounts", subtensor version 600, `docs/guides/protected-accounts.mdx`, https://github.com/RaoFoundation/subtensor/blob/v600/docs/guides/protected-accounts.mdx ; release notes "The V500 Upgrade" (section "Coldkey swaps and recovery"). Read 21 December 2026.
 
 [^code-fees]: Subtensor version 601, `pallets/transaction-fee/src/lib.rs`, `TransactionFeeHandler`, `on_nonzero_unbalanced` and `deposit_alpha_fee` (a transaction fee, paid in TAO or in a subnet's tokens sold for TAO, goes to the account of the block's producer; only if no producer's account can receive it is it removed under `RemovalMode`, which is set to burn; in version 600 every fee was removed that way), https://github.com/RaoFoundation/subtensor/blob/v601/pallets/transaction-fee/src/lib.rs ; Bittensor release notes, "The V601 Upgrade", https://www.bittensor.com/releases/v601-upgrade ; chain: in blocks 9,773,900 and 9,777,784, under version 601, each fee is deposited to an account listed in `AdminUtils.AuthorityAccount` (the block producers' accounts); in block 9,773,891, under version 600, none is. Read 22 December 2026.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,709 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral) and `MechanismCountCurrent` (competitions). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

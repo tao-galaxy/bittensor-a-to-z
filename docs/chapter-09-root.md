@@ -21,7 +21,7 @@ On 16 November 2026, 5.52 million TAO were staked on root, far more than the equ
 Root's validators are paid a cut of every subnet's new tokens, taken off the top of the validators' share before the subnet's own validators are paid. The size of the cut depends on how young the subnet is:
 
 - **On a young subnet,** which has issued few tokens so far, root's cut is large. By the formula, it is about 27% of the subnet's new tokens once half a million have been issued, about 20% at one million, and close to 41% on a brand-new subnet (estimates).
-- **On a large, older subnet,** root's cut is small: about 5% on one of the largest.[^code-split]
+- **On a large, older subnet,** root's cut is small: about 5% on one of the largest in November 2026.[^code-split]
 
 Chapter 15 gives the exact formula. The idea is that root's TAO counts as backing in every subnet, and that backing matters most where a subnet's own stake is still thin.
 

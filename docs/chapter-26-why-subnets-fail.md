@@ -45,7 +45,7 @@ Since July 2026, subnets whose claim on new TAO falls below the gate's threshold
 
 ### 8. Removal
 
-Once protected time ends, the subnet with the lowest average price is removed at the next registration. Between early October and mid-November 2026, twelve subnets were removed this way, one for each new registration.[^ts-reg]
+Once protected time ends, the subnet with the lowest average price is removed at the next registration made while all places are taken. Between early October and mid-November 2026, twelve subnets were removed this way, one for each new registration.[^ts-reg]
 
 ### 9. The rules change under it
 
@@ -66,7 +66,7 @@ The census of 18 November 2026 found 13 dormant subnets and 11 empty shells, abo
 ### Summary
 
 - The commonest pattern: a working mechanism with **no customer revenue that can be found**; the token holds while the story holds (Ridges −82%, Numinous −69% from their peaks).
-- **An owner selling out and leaving** (Templar fell 52% the day the tokens held under its owner key were sold), **a commodity in a crowded market** (Polaris lost its place) and **withholding miners' pay** (25 subnets at 100%) are the next most visible.
+- **An owner selling out and leaving** (Templar fell 52% the day the tokens held under its owner key were sold), **a commodity in a crowded market** (Polaris lost its place) and **withholding miners' pay** (25 subnets at 100% in November 2026) are the next most visible.
 - Gamed tests, copying validators, the gate and removal finish off weak subnets.
 - Rule changes and TAO's own price explain part of every decline.
 

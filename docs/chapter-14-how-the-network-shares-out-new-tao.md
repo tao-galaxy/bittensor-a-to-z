@@ -6,7 +6,7 @@ title: "Chapter 14. How the network shares out new TAO"
 
 ### Price as the signal
 
-The network needs a rule for dividing new TAO among 128 subnets. It cannot judge whether weather forecasts are worth more than computing power. Instead, it lets the market judge: since June 2026, a subnet's share of new TAO depends on the price of its token.[^runtime] The more people are willing to pay for a subnet's token, the larger its share.
+The network needs a rule for dividing new TAO among its subnets, 142 in December 2026.[^chain-weekly] It cannot judge whether weather forecasts are worth more than computing power. Instead, it lets the market judge: since June 2026, a subnet's share of new TAO depends on the price of its token.[^runtime] The more people are willing to pay for a subnet's token, the larger its share.
 
 ### A slow average
 
@@ -31,7 +31,7 @@ Since July 2026, each subnet's claim passes through a **gate** that favours larg
 | Half the threshold | about 11% |
 | A quarter of the threshold | about 1.5% |
 
-For comparison, an equal split among 128 subnets would give each about 0.8%, just below the threshold. So the gate takes TAO away from most subnets: about three quarters of them in November 2026. The network then divides the 3,600 TAO a day in proportion to the claims that remain after the gate, so the TAO taken from small subnets goes to the others, and the whole amount is always shared out.[^ts-subnets]
+For comparison, an equal split among the 128 subnets of November 2026 would have given each about 0.8%, just below the threshold. So the gate takes TAO away from most subnets: about three quarters of them in November 2026. The network then divides the 3,600 TAO a day in proportion to the claims that remain after the gate, so the TAO taken from small subnets goes to the others, and the whole amount is always shared out.[^ts-subnets]
 
 ### Other conditions
 
@@ -97,3 +97,4 @@ Across the network, only 28% of new TAO was added to pools by injection; the oth
 [^ts-subnets]: Taostats, subnet data (each subnet's settings, emission, token split, registration prices), read 16 November 2026, blocks about 9,520,200 to 9,520,750, with chain storage read the same day.
 
 [^keynote]: Jacob Steeves (Const), "Harness the Exploit, Fight the Cabal", keynote at Exploit 26, Montreal, 28 September 2026. Recording: https://stream.vidaio.io/vod.html?talk=agenda-50eab18502bea516b3b4422dcea635fa
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,709 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral) and `MechanismCountCurrent` (competitions). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

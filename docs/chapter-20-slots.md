@@ -8,7 +8,7 @@ title: "Chapter 20. Slots"
 
 Every subnet has a fixed number of numbered places, which Bittensor calls **UIDs** and this book calls slots. Every participant who does work in a subnet, miner or validator, occupies one slot with one hotkey.
 
-In November 2026, 116 subnets had 256 slots, four had 64, and eight had between 82 and 2,500.[^ts-subnets] The largest number belongs to subnets using a different scoring system, Null consensus (Chapter 21), which allows more slots.
+In December 2026, 127 subnets had 256 slots, three had 64, and twelve had between 82 and 2,500.[^chain-weekly] The largest number belongs to subnets using a different scoring system, Null consensus (Chapter 21), which allows more slots.
 
 ### The price of a slot
 
@@ -20,11 +20,11 @@ Taking a slot costs a registration fee in TAO. The fee buys the subnet's own tok
 
 So the price stays low when few people register and climbs quickly during a rush: ten registrations in quick succession make the next one about ten times dearer. In November 2026, slot prices ranged from 0.0005 to 3.16 TAO, with a median of 0.022 TAO, about four dollars.[^ts-subnets]
 
-On three subnets, part of the price is a **deposit** (collateral) rather than a fee: it is returned gradually as the miner earns, and lost if the miner is removed first (Chapter 8).
+On four subnets in December 2026, part of the price was a **deposit** (collateral) rather than a fee: it is returned gradually as the miner earns, and lost if the miner is removed first (Chapter 8).[^chain-weekly]
 
 ### Protection for newcomers
 
-A newcomer cannot be removed for a set period after registering, its **immunity**. On 67 subnets this was 5,000 blocks, about 17 hours; elsewhere it ranged from 3,600 to 65,535 blocks (12 hours to 9 days).[^ts-subnets] Immunity gives a new miner time to be tested and scored before competing for survival.
+A newcomer cannot be removed for a set period after registering, its **immunity**. In December 2026 this was 5,000 blocks, about 17 hours, on 80 subnets; elsewhere it ranged from 1 to 65,535 blocks (12 seconds to 9 days).[^chain-weekly] Immunity gives a new miner time to be tested and scored before competing for survival.
 
 ### Who gets removed
 
@@ -37,7 +37,7 @@ Owners can also shrink their subnet, at most once every 30 days and never below 
 
 ### Validator seats
 
-Validators occupy slots like miners. What makes a slot a validator is a **permit**, which the network grants to the participants with the most **stake weight**, up to a limit: 64 per subnet on 122 subnets.[^ts-subnets] A participant also needs a stake weight above 1,000. The owner's slot always gets a permit.
+Validators occupy slots like miners. What makes a slot a validator is a **permit**, which the network grants to the participants with the most **stake weight**, up to a limit: 64 per subnet on 130 subnets in December 2026.[^chain-weekly] A participant also needs a stake weight above 1,000. The owner's slot always gets a permit.
 
 Stake weight combines two things: the subnet's own tokens staked behind the hotkey, plus 0.18 for every TAO staked behind the same hotkey on root (Chapter 9). Stake can also be lent: a validator can pass part of its stake weight in a subnet to up to five other hotkeys, its **children**, which is how root validators back new owners by default.[^code-parent]
 
@@ -62,7 +62,7 @@ Slot design shapes behaviour. Cheap slots and short immunity mean constant turno
 ### Summary
 
 - A subnet has a fixed number of slots (**UIDs**), usually 256; miners and validators each occupy one per hotkey.
-- The slot price floats: it rises with each registration and halves every 72 minutes on most subnets (median 0.022 TAO in November 2026). Three subnets take part of it as a deposit.
+- The slot price floats: it rises with each registration and halves every 72 minutes on most subnets (median 0.022 TAO in November 2026). Four subnets took part of it as a deposit in December 2026.
 - Newcomers are **immune** for a set period, about 17 hours on most subnets; after that the lowest earner is removed when someone new registers. The owner's hotkey is never removed.
 - **Validator permits** go to the slots with the most stake weight (subnet tokens plus 0.18 × root TAO), up to 64 on most subnets.
 
@@ -79,3 +79,4 @@ Slot design shapes behaviour. Cheap slots and short immunity mean constant turno
 [^code-mech]: Subtensor version 490, `subnets/mechanism.rs` (several competitions per subnet); chain storage read 16 November 2026.
 
 [^code-prune]: Subtensor version 490, `subnets/registration.rs`, `get_neuron_to_prune`: an unprotected participant is removed only if more than `MinNonImmuneUids` (10 by default) unprotected slots exist before the removal. Read 16 December 2026. https://github.com/RaoFoundation/subtensor/blob/v490/pallets/subtensor/src/subnets/registration.rs . The documentation page on the immunity period says "10 or fewer"; the code decides.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,709 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral) and `MechanismCountCurrent` (competitions). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.

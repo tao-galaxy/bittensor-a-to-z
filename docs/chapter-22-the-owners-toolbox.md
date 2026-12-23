@@ -22,7 +22,7 @@ The settings an owner can change include:
 | Number of slots | How many miners and validators can take part (Chapter 20) |
 | Slot price rules and deposit | The slot price's floor and ceiling, and how fast it rises and falls; what share is a deposit |
 | Immunity | How long newcomers are protected |
-| Round length (tempo) | How often pay is calculated (360 blocks on 124 subnets) |
+| Round length (tempo) | How often pay is calculated (360 blocks on 137 subnets in December 2026)[^chain-weekly] |
 | Commit-reveal | Whether weights are hidden until the round ends |
 | Activity cutoff | How long a validator can go without sending weights before it counts as inactive |
 | Yuma version | Yuma 3, liquid alpha, or Null consensus (Chapter 21) |
@@ -34,7 +34,7 @@ Some settings are reserved for the network's administrators (Chapter 11), among 
 
 ### Several competitions in one subnet
 
-An owner can run more than one competition, which Bittensor calls **mechanisms**. In November 2026 the chain allowed up to 8 per subnet, and 8 subnets used 2.[^code-mech] Each competition has its own weights and its own Yuma calculation, while sharing slots and stake. The owner sets how the subnet's new tokens divide between competitions, and that division applies equally to the miners', validators' and root's shares. A validator that ignores one competition loses that competition's share of its pay.
+An owner can run more than one competition, which Bittensor calls **mechanisms**. The chain allows up to 8 per subnet;[^code-mech] in December 2026, 10 subnets used 2.[^chain-weekly] Each competition has its own weights and its own Yuma calculation, while sharing slots and stake. The owner sets how the subnet's new tokens divide between competitions, and that division applies equally to the miners', validators' and root's shares. A validator that ignores one competition loses that competition's share of its pay.
 
 ### Publishing data and selling services
 
@@ -105,3 +105,4 @@ Parts I to V explained how Bittensor is designed to work. The next question is w
 [^codesurvey]: Survey of validator code in the public repositories of the 32 subnets receiving the most TAO, made during the research for this book on 17 November 2026 (30 of the 32 publish code). Not published.
 
 [^ts-subnets]: Taostats, subnet data (each subnet's settings, emission, token split, registration prices), read 16 November 2026, blocks about 9,520,200 to 9,520,750, with chain storage read the same day.
+[^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first reading was on 22 December 2026, at blocks 9,779,626 to 9,779,709 (software version 601). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral) and `MechanismCountCurrent` (competitions). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.
