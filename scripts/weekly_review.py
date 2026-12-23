@@ -31,7 +31,7 @@ import urllib.request
 import yaml
 
 from book import PAGES, ROOT, SITE_URL
-from read_x import EXCERPT, PARTS, PER_ACCOUNT, accounts, money
+from read_x import ARTICLE_OTHERS, EXCERPT, PARTS, PER_ACCOUNT, accounts, money
 
 ORDER = {page.title: number for number, page in enumerate(PAGES)}
 
@@ -39,6 +39,9 @@ CODE = "RaoFoundation/subtensor"  # formerly opentensor/subtensor; the old name 
 LABEL = "weekly-review"
 REFRESH_AFTER = 180  # days after which a figure read from a source is due for a refresh
 LIMIT = 60000        # characters of the review; GitHub refuses an issue longer than 65,536
+# Characters of an article the review shows: the first that lets its post fit. At 0 the article is left out, so that a
+# post is listed by its link only when it does not fit even without its articles.
+ARTICLE_SHOWN = (10000, 4000, 1000, 0)
 ALWAYS_CHANGES = {("System", "Version")}  # holds the version number itself, so it changes every time
 # Names too common to say anything: one is in every file, the other changes in every release.
 TOO_COMMON = {"bittensor", "validate", "runtime/src/lib.rs"}
@@ -95,6 +98,40 @@ def also(post: dict) -> str:
     """What a post holds that the review cannot show."""
     parts = [part for part in post.get("unread_parts") or [] if part in PARTS.values()]  # read_x's phrases only
     return f" (also {' and '.join(parts)}, not read)" if parts else ""
+
+
+def article_of(holder) -> dict | None:
+    found = holder.get("article") if isinstance(holder, dict) else None
+    return found if isinstance(found, dict) else None
+
+
+def same(found: dict) -> tuple:
+    """What makes two copies of an article the same: a repost or a quote of a post brings its article again."""
+    return str(found.get("title") or ""), str(found.get("text") or "")
+
+
+def article(holder: dict, indent: str, keep: int, seen: set) -> list:
+    """The article a post holds, as scripts/read_x.py read it, to its first keep characters: a line under the post, or none.
+    An article already shown higher up is not shown again."""
+    found = article_of(holder)
+    if not found:
+        return []
+    title, text = safe(found.get("title")), str(found.get("text") or "")
+    start = f"{indent}- its article{'' if title == safe('') else ' ' + title}: "
+    if same(found) in seen:
+        return [start + "shown above"]
+    if not keep:
+        return [start + "(left out: the review has no room for it)"]
+    whole = found.get("whole") is True and len(text) <= keep
+    text = text if len(text) <= keep else text[:keep].rsplit(" ", 1)[0] + " …"
+    return [start + safe(text) + ("" if whole else " (only its beginning: the rest is on X)")]
+
+
+def words(post: dict) -> str:
+    """A post's words, with those of the post it quotes and of the articles they hold."""
+    holders = [post] + ([post["quote"]] if isinstance(post.get("quote"), dict) else [])
+    holders += [h["article"] for h in holders if isinstance(h.get("article"), dict)]
+    return " ".join(str(h.get(name) or "") for h in holders for name in ("title", "text"))
 
 
 def fit(body: str) -> str:
@@ -327,7 +364,10 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
             "the posts that may announce a change first, replies and reposts included, then the others, then the other reposts. "
             "A quote post is followed by the post it quotes, and a repost shows the whole of the post it reposts, "
             "when Desearch returns them. "
-            "Articles, images, videos and Spaces are not read: a post that has one says so. "
+            "An article follows the post that holds or quotes it, read through [FxTwitter](https://github.com/FxEmbed/FxEmbed) "
+            f"without the images and posts it embeds. One by another account is cut after about {ARTICLE_OTHERS:,} characters, "
+            f"any article after about {ARTICLE_SHOWN[0]:,}, or sooner if the review runs out of room: a cut article says so. "
+            "Images, videos and Spaces are not read, nor an article FxTwitter does not return: a post that has one says so. "
             "A post says where to look: it is never a source for a protocol fact until the chain or the code confirms it. "
             "Each post is shown whole, as data, unless it says otherwise.", ""]
     if unread:
@@ -336,8 +376,7 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
     if full:
         out += [f"**Possibly incomplete:** {', '.join(full)} reached the {PER_ACCOUNT} posts read per account, so "
                 "older posts of the week may be missing.", ""]
-    flagged = [p for p in posts if CHANGE_WORDS.search(
-        str(p.get("text") or "") + " " + str((p.get("quote") if isinstance(p.get("quote"), dict) else {}).get("text") or ""))]
+    flagged = [p for p in posts if CHANGE_WORDS.search(words(p))]
     rest = [p for p in posts if p not in flagged]
     groups = (("May announce a change", flagged), ("Other posts", [p for p in rest if not p.get("repost")]),
               ("Reposts", [p for p in rest if p.get("repost")]))
@@ -356,23 +395,29 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
     while listable < len(ordered) and len(start(ordered[listable][1]) + brief) + 1 <= room:
         room -= len(start(ordered[listable][1]) + brief) + 1
         listable += 1
-    shown, left_out, current = [], 0, None
+    shown, left_out, current, seen = [], 0, None, set()
     for title, p in ordered[:listable]:
         if title != current:
             shown += ([""] if current else []) + [f"**{title}** ({counts[title]})", ""]
             current = title
-        lines = [start(p) + safe(p.get("text"))
-                 + (" (only its first words: Desearch did not return the rest)" if p.get("partial") else "")
-                 + (" (not read again by its address: what it quotes or holds may be missing)" if p.get("checked") is False else "")
-                 + also(p)]
-        if p.get("quoted_id"):
-            quote = p.get("quote")
-            lines.append(f"  - quoting {safe(quote.get('account') or 'an account')}: {safe(quote.get('text', ''))}{also(quote)}"
-                         if isinstance(quote, dict) else "  - quoting a post Desearch did not return")
-        extra = len("\n".join(lines)) - len(start(p) + brief)
+        for keep in ARTICLE_SHOWN:  # a post that does not fit with its articles is tried with shorter ones
+            lines = [start(p) + safe(p.get("text"))
+                     + (" (only its first words: Desearch did not return the rest)" if p.get("partial") else "")
+                     + (" (not read again by its address: what it quotes or holds may be missing)" if p.get("checked") is False else "")
+                     + also(p)] + article(p, "  ", keep, seen)
+            if p.get("quoted_id"):
+                quote = p.get("quote")
+                lines.append(f"  - quoting {safe(quote.get('account') or 'an account')}: {safe(quote.get('text', ''))}{also(quote)}"
+                             if isinstance(quote, dict) else "  - quoting a post Desearch did not return")
+                lines += article(quote, "    ", keep, seen)
+            extra = len("\n".join(lines)) - len(start(p) + brief)
+            if extra <= room:
+                break
         if extra <= room and not left_out:  # once one post does not fit, the rest of the order is cut too
             shown += lines
             room -= extra
+            if keep:  # its articles are shown, whole or in part: a later copy points here
+                seen |= {same(found) for found in (article_of(p), article_of(p.get("quote"))) if found}
         else:
             shown.append(start(p) + brief)
             left_out += 1

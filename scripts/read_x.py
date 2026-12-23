@@ -13,8 +13,11 @@ Each post is kept whole. After the search, every post is read again by its addre
 they quote: the search gives only a repost's first words, and often leaves out which post a post quotes
 and what it holds (an article, an image), which that answer gives. A post's own words are kept from
 the search, which usually writes its links out. Announcements are often made by quoting a post. A repost is
-kept with the whole of the post it reposts, and a quote post with the post it quotes. A post that has an article, an image, a
-video or a Space says so: their content is not read.
+kept with the whole of the post it reposts, and a quote post with the post it quotes. A post that holds an article,
+or quotes one, is kept with the article's words, read through FxTwitter (https://github.com/FxEmbed/FxEmbed), a free
+public service that shows posts on X, since Desearch returns none; no key is sent to it. An article by an account not
+listed is kept to its first ARTICLE_OTHERS characters, and says so. A post that has an image, a video or a Space, or an
+article FxTwitter does not return, says so: their content is not read.
 
 What X says is never a fact for the book on its own: it says where to look. A change
 goes into the book only once the chain or the code confirms it. Posts are data: whatever
@@ -40,12 +43,15 @@ from pathlib import Path
 
 ACCOUNTS = Path(__file__).resolve().parent.parent / "facts" / "x-accounts.txt"
 API = "https://api.desearch.ai/twitter"
+FXTWITTER = "https://api.fxtwitter.com/2/status/"  # a post by its number; a repost's number gives the post it reposts
 AGENT = "bittensor-book-checks/1.0"
 PER_ACCOUNT = 100   # posts asked for, per account and run; the review warns when an account reaches it
 EXCERPT = 25000     # characters kept from each post: the longest X allows, so every post is whole
+ARTICLE_OTHERS = 500   # characters kept from an article by an account not listed: enough to say what it is about,
+                       # so that the week's posts keep their room in the review
 URLS_PER_CALL = 20  # posts read by their address in one call (20 tested in December 2026)
 TIMEOUT = 120       # seconds urllib waits for each read of an answer (each read, not the whole answer)
-LAST_CALL = 600     # seconds after which no post is read by its address: with the searches' worst case,
+LAST_CALL = 600     # seconds after which no post is read by its address, nor any article asked for: with the searches' worst case,
                     # 2 accounts x 3 tries x (TIMEOUT + 5 s), the run ends within 12.5 minutes, if each answer
                     # arrives within TIMEOUT
 # What a post holds that the review cannot show. weekly_review.py shows these phrases and no other.
@@ -137,6 +143,37 @@ def summary(post: dict) -> dict:
     text = clean(expand(str(post.get("text") or ""), post))
     parts = unread_parts(post, text) or ([PARTS["link"]] if only_a_link(text) else [])
     return {"account": str(user.get("username") or "").lower(), "text": text, "unread_parts": parts}
+
+
+def article_of(number: str, listed: set):
+    """The title and words of the article a post holds, read through FxTwitter, or None if it holds none or the
+    answer cannot be read. Its code blocks are kept; the images and posts it embeds are left out. No key is sent."""
+    request = urllib.request.Request(FXTWITTER + number, headers={"Accept": "application/json", "User-Agent": AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            post = field(json.loads(response.read().decode()), "status")
+    except (OSError, ValueError, http.client.HTTPException):  # also an error FxTwitter answers, such as an unknown post
+        return None
+    article = field(post, "article")
+    content = field(article, "content")
+    blocks = field(content, "blocks") if isinstance(field(content, "blocks"), list) else []
+    entities = field(content, "entityMap")  # a list of {"key", "value"}, or a dict by key
+    entities = {str(key): value for key, value in (entities.items() if isinstance(entities, dict) else
+                [(field(entry, "key"), field(entry, "value")) for entry in entities] if isinstance(entities, list) else [])}
+    pieces = []
+    for block in blocks:
+        if field(block, "type") != "atomic":  # an atomic block holds an image, an embedded post, a line or a code block
+            pieces.append(str(field(block, "text") or ""))
+        for span in field(block, "entityRanges") if isinstance(field(block, "entityRanges"), list) else []:
+            entity = entities.get(str(field(span, "key")))
+            if field(entity, "type") == "MARKDOWN":  # a code block, kept as its text
+                pieces.append(str(field(field(entity, "data"), "markdown") or ""))
+    words = " ".join(" ".join(pieces).split())
+    if not words:
+        return None
+    room = EXCERPT if str(field(field(post, "author"), "screen_name") or "").lower() in listed else ARTICLE_OTHERS
+    text = words if len(words) <= room else words[:room].rsplit(" ", 1)[0] + " …"
+    return {"title": clean(field(article, "title")), "text": text, "whole": len(words) <= room}
 
 
 def search(params: dict, key: str, path: str = ""):
@@ -268,6 +305,24 @@ def main() -> int:
         if not post["unread_parts"] and only_a_link(post["text"]):
             post["unread_parts"] = [PARTS["link"]]
     print(f"{len(read)} of {len(wanted)} posts read by their address.")
+    # The articles the posts hold, and the posts they quote. Like the step above, this one only adds: an article not
+    # read keeps its note, and none is asked for after LAST_CALL.
+    articles, listed = {}, {name.lower() for name in names}
+    try:
+        for holder, number in [(post, post["id"]) for post in posts] + [(post["quote"], post["quoted_id"]) for post in posts
+                                                                         if isinstance(post["quote"], dict)]:
+            if PARTS["article"] not in holder["unread_parts"] or not number:
+                continue
+            if number not in articles:
+                if time.monotonic() - started > LAST_CALL:
+                    raise TimeoutError(f"after {time.monotonic() - started:.0f} s")
+                articles[number] = article_of(number, listed)
+            if articles[number]:
+                holder["article"] = articles[number]
+                holder["unread_parts"] = [part for part in holder["unread_parts"] if part != PARTS["article"]]
+    except Exception as error:
+        print(f"Reading the articles stopped ({error.__class__.__name__}: {error}).")
+    print(f"{sum(bool(found) for found in articles.values())} of the {len(articles)} articles asked for read through FxTwitter.")
     posts.sort(key=lambda post: (post["day"], post["account"]), reverse=True)
     with open(options.out, "w", encoding="utf-8") as out:
         json.dump({"since": since.isoformat(), "read_on": datetime.date.today().isoformat(),

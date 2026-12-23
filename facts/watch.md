@@ -18,6 +18,7 @@ done, and an item checked and left after three months, and say so in the pull re
 
 | Since | What | Source | What would confirm it |
 |---|---|---|---|
+| 20 December 2026 | Finality and governance running on signatures designed to resist quantum computers, like block production | The Opentensor Foundation's article "Bittensor Ecosystem Highlights :: December 14–20, 2026", https://x.com/opentensor/status/2134592852411715709 | The keys of the chain's finality voters and of its governance, read in chain storage, or the code that switched them. Chapter 4 and Appendix H state block production only |
 | 17 December 2026 | Proof-of-human as a native feature of Bittensor, so that mechanisms can pay for work only people can do | Const on X, https://x.com/const_reborn/status/2133582273031381291 | A call or storage item for it in a subtensor release, and the chain running that release |
 
 ## Checked and left
@@ -26,7 +27,7 @@ done, and an item checked and left after three months, and say so in the pull re
 |---|---|---|
 | 23 December 2026 | Version 602 (https://github.com/RaoFoundation/subtensor/releases/tag/v602), apart from basket redemption (#3507): the registration price's decay cached (#3494), the fee of a successful `close_gamma_deposit` refunded (#3498), shield carriers decrypted only for the author's own key (#3499), basket read APIs and a selective mechagraph (#3506), one `PoolLiquidityTaxed` event per subnet and epoch (#3504), new boot nodes (#3550), SDK and CI changes | The book does not describe any of these at that level |
 | 23 December 2026 | Chapter 9 describes claiming on root without redemption | Still true; Chapter 16 has redemption. A mention in Chapter 9 is the maintainer's call |
-| 23 December 2026 | An article by the Opentensor Foundation on X, 20 December 2026, https://x.com/i/article/2134590128790097920 (post https://x.com/opentensor/status/2134592852411715709) | Not read: Desearch returned no text for it, read by its address on 23 December 2026. A person has to read it on X |
+| 23 December 2026 | The Opentensor Foundation's article "Bittensor Ecosystem Highlights :: December 14–20, 2026", https://x.com/opentensor/status/2134592852411715709, read through FxTwitter | The pool tax (about 1,000 TAO a day burned since 16 December) is in Chapters 12 and 13, from the code: the tokens it takes from each pool are recycled, where the article says they are burned. Block producers' post-quantum keys are in Chapter 4 and Appendix H. Its claim on finality and governance waits above. Its subnet news is left: Chapter 24 describes the subnets as of the date it gives |
 
 ## Gaps in the book
 
