@@ -42,8 +42,8 @@ theme:
 extra:
   # The book's PDF. scripts/build_pdf.py writes it to docs/assets/ on every
   # publish (publish.yml), from the same text as the site; it is not kept in
-  # git. For a change merged into main, publish.yml also attaches it, under
-  # this name, to a release: the site's download buttons lead to the latest
+  # git. On main, publish.yml also attaches it, under this name, to a release
+  # for the newest change: the site's download buttons lead to the latest
   # release (scripts/book.py), where GitHub counts downloads.
   pdf: May-the-Best-Mind-Win-Edition-1.pdf
   generator: false

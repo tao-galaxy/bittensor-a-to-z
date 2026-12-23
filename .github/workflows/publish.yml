@@ -4,7 +4,7 @@
 # record of the chain's software versions the weekly review (weekly.yml) reads, stay current.
 # A failed check of the text or the site publishes nothing. A fact that no longer
 # holds on the chain publishes the site with that fact marked; the weekly review lists it.
-# A change merged into main also attaches its PDF to a release, where GitHub counts downloads.
+# On main, the newest change also gets its PDF attached to a release, where GitHub counts downloads.
 name: Publish
 
 on:
@@ -87,12 +87,12 @@ jobs:
           path: site
       # For the release job. If these fail, the site is still published and the release job fails.
       - name: Name the PDF
-        if: github.event_name == 'push'
+        if: github.ref == 'refs/heads/main'
         id: pdf
         continue-on-error: true
         run: python -c 'import sys; sys.path.insert(0, "scripts"); from book import PDF_NAME; print("name=" + PDF_NAME)' >> "$GITHUB_OUTPUT"
       - name: Keep the PDF for the release
-        if: github.event_name == 'push' && steps.pdf.outputs.name != ''
+        if: github.ref == 'refs/heads/main' && steps.pdf.outputs.name != ''
         continue-on-error: true
         timeout-minutes: 5
         uses: actions/upload-artifact@v4
@@ -120,11 +120,14 @@ jobs:
   release:
     name: Attach the PDF to a release
     needs: deploy
-    # Only for a change merged into main, once the site is live. The site's download
-    # buttons lead to the latest release, where GitHub counts downloads; each copy keeps
-    # its own release, so no count is lost when a new copy comes. If it fails, re-run it
-    # only in the newest run: an older run's copy would become the latest.
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.deploy.result == 'success' }}
+    # Only on main, once the site is live. The site's download buttons lead to the latest
+    # release, where GitHub counts downloads; each copy keeps its own release, so no count
+    # is lost when a new copy comes. Every run tries, so a change whose own run was
+    # cancelled while waiting (GitHub keeps one run waiting, and a Monday run or a manual
+    # run on main replaces it) gets its copy from the run that took its place; a change
+    # that has one already is left alone. If it fails, re-run it only in the newest run:
+    # an older run's copy would become the latest.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.deploy.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -143,7 +146,7 @@ jobs:
           tag="pdf-${SHA:0:7}"
           # Done only if published from this commit: a failed upload can leave a draft behind.
           if [ "$(gh api "repos/$GH_REPO/releases/tags/$tag" --jq .target_commitish 2>/dev/null)" = "$SHA" ]; then
-            echo "$tag is published already: a re-run of this job."
+            echo "$tag is published already: nothing to do."
             exit 0
           fi
           gh release create "$tag" pdf/*.pdf --target "$SHA" --latest \
