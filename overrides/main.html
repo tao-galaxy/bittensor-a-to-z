@@ -84,7 +84,7 @@
         <a class="md-button md-button--primary" href="{{ repository }}/edit/main/docs/{{ page.file.src_uri }}">Edit this page</a>
         {% endif %}
         <a class="md-button" href="{{ repository }}/issues/new?template=problem.yml&amp;page={{ (page.title | striptags) | urlencode }}">Report a problem</a>
-        <a class="md-button" href="{{ ('assets/' ~ config.extra.pdf) | url }}">Download the PDF</a>
+        <a class="md-button" href="{{ config.extra.pdf_download }}">Download the PDF</a>
       </p>
     </div>
   {% endif %}

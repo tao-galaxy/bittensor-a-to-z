@@ -4,6 +4,7 @@
 # record of the chain's software versions the weekly review (weekly.yml) reads, stay current.
 # A failed check of the text or the site publishes nothing. A fact that no longer
 # holds on the chain publishes the site with that fact marked; the weekly review lists it.
+# A change merged into main also attaches its PDF to a release, where GitHub counts downloads.
 name: Publish
 
 on:
@@ -84,6 +85,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # For the release job. If these fail, the site is still published and the release job fails.
+      - name: Name the PDF
+        if: github.event_name == 'push'
+        id: pdf
+        continue-on-error: true
+        run: echo "name=$(grep -oP '^\s+pdf:\s*\K\S+' mkdocs.yml)" >> "$GITHUB_OUTPUT"
+      - name: Keep the PDF for the release
+        if: github.event_name == 'push' && steps.pdf.outputs.name != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf
+          path: docs/assets/${{ steps.pdf.outputs.name }}
+          if-no-files-found: error
+          retention-days: 7
 
   deploy:
     needs: build
@@ -99,3 +115,33 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  release:
+    name: Attach the PDF to a release
+    needs: deploy
+    # Only for a change merged into main, once the site is live. The site's download
+    # buttons lead to the latest release, where GitHub counts downloads; each copy keeps
+    # its own release, so no count is lost when a new copy comes.
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pdf
+          path: pdf
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          tag="pdf-${SHA:0:7}"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "$tag exists already: a re-run of this job."
+            exit 0
+          fi
+          gh release create "$tag" pdf/*.pdf --target "$SHA" --latest \
+            --title "The book on $(LC_ALL=C date -u '+%-d %B %Y')" \
+            --notes "The PDF as published from commit $SHA. The site's \"Download the PDF\" buttons always lead to the latest copy."
