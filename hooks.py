@@ -16,6 +16,8 @@
   the title of each page that states a checked rule, a column with the chain's
   values in Appendix B, and the file itself at facts/status.json on the site,
   with the record of the chain's software versions (facts/runtimes.json).
+- The "Download the PDF" buttons: they lead to the copy publish.yml attaches
+  to the repository's latest release, where GitHub counts downloads.
 
 The book's words are never changed: only metadata and markup are added.
 """
@@ -65,6 +67,9 @@ def on_config(config):
         else:
             nav.append({part: [entry]})
     config["nav"] = nav
+    # The copy on the site stays at assets/, for links already shared.
+    extra = config["extra"]
+    extra["pdf_download"] = f"{extra['repository']}/releases/latest/download/{quote(extra['pdf'])}"
     global STATUS
     STATUS = chain_status()
     return config
@@ -124,7 +129,7 @@ def on_page_markdown(markdown, page, config, files):
         slots = {
             "%%subtitle%%": BOOK["subtitle"],
             "%%edition%%": f"{BOOK['edition']}. Every figure carries the date it was read.",
-            "%%pdf%%": f"assets/{config['extra']['pdf']}",
+            "%%pdf%%": config["extra"]["pdf_download"],
             "%%contents%%": contents(),
         }
         for slot, value in slots.items():

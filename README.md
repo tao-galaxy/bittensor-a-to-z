@@ -2,7 +2,7 @@
 
 **Bittensor, and the race to build AI in the open.** A free, open book that explains Bittensor from zero, to readers who know nothing about it and nothing about crypto. Anyone can correct it, and a weekly check against Bittensor's chain flags what has changed.
 
-**[Read it online](https://taogalaxy-open.github.io/bittensor-a-to-z/)** · [Download the PDF](https://taogalaxy-open.github.io/bittensor-a-to-z/assets/May-the-Best-Mind-Win-Edition-1.pdf) · **[Contribute](CONTRIBUTING.md)**
+**[Read it online](https://taogalaxy-open.github.io/bittensor-a-to-z/)** · [Download the PDF](https://github.com/taogalaxy-open/bittensor-a-to-z/releases/latest/download/May-the-Best-Mind-Win-Edition-1.pdf) · **[Contribute](CONTRIBUTING.md)**
 
 > **Status: Edition 1, in open review.** We are looking for people who know a part of Bittensor well to read the chapter about it and correct it, before the public launch. Everyone whose change is accepted can be named in the book.
 
@@ -199,8 +199,20 @@ request, and Allan decides what goes in.
 ## Publishing a new edition
 
 The PDF needs no step of its own: `publish.yml` rebuilds it from the same
-text every time it publishes the site, and it is not kept in git. A new
-edition changes its label and its cover:
+text every time it publishes the site, and it is not kept in git. For a
+change merged into `main`, it also attaches that copy to a release (tagged
+`pdf-` and the commit), and the site's "Download the PDF" buttons lead to the
+latest release, so GitHub counts every download. The total so far:
+
+```
+gh api --paginate repos/taogalaxy-open/bittensor-a-to-z/releases --jq '.[].assets[].download_count' | awk '{n += $1} END {print n + 0}'
+```
+
+It counts downloads, not people: a second download, a bot or a browser
+opening the PDF each count once. The copy the site still serves at
+`assets/`, for links shared before the releases, is not counted.
+
+A new edition changes its label and its cover:
 
 1. Set the edition and the date of the facts in `book/book.json`, and the
    edition words in `mkdocs.yml` (`copyright`, `site_description`) and
@@ -209,7 +221,8 @@ edition changes its label and its cover:
    `python3 tools/make_images.py`, to redraw the cover and the share card.
    For a PDF under a new name, change `extra.pdf` in `mkdocs.yml` and
    `.gitignore`, and add the last copy under the old name to `docs/assets/`
-   (`git add -f`), so links people already shared keep working.
+   (`git add -f`), so links people already shared keep working. Links to
+   the latest release name the file too, and a new name breaks them.
 3. Open a pull request with the result.
 
 ## Building locally
