@@ -18,6 +18,7 @@
 #         subnets: true                 how many subnets exist, root excluded
 #         count: {map: Pallet.Item, equals: X}   how many subnets have that value
 #         values: Pallet.Item           the set of different values across subnets
+#         sum: Pallet.Item              the total across subnets, root not counted
 #         issued_per_block: true        new TAO per block, measured over the last 200 blocks
 # scale:  divide the raw value by this (1e9 RAO per TAO; 655.35 for a share out of 65,535)
 # expect: the value the book states, after scaling; `within` allows a margin
@@ -144,6 +145,8 @@
   show: "{value}"
   book:
     - {page: chapter-13-subnet-tokens-pools-and-prices, text: "burning the TAO and recycling the tokens"}
+    - {page: chapter-12-where-tao-comes-from, text: "Since 16 December 2026, a tax on subnet pools burns TAO too"}
+    - {page: chapter-12-where-tao-comes-from, text: "A tax on subnet pools burns TAO"}
 
 - id: shorts-take-from-pool
   kind: rule
@@ -252,6 +255,20 @@
   book:
     - {page: chapter-22-the-owners-toolbox, text: "The chain allows up to 8 per subnet;"}
 
+# The tax on every subnet pool, in basis points (1,800 is 18% a year).
+- id: pool-tax
+  kind: rule
+  label: Yearly tax on pools
+  read: {storage: SubtensorModule.PoolLiquidityTaxBps}
+  scale: 100
+  expect: 18
+  show: "{value:g}% a year"
+  appendix_b: Yearly tax on pools
+  book:
+    - {page: chapter-13-subnet-tokens-pools-and-prices, text: "at a rate of 18% a year."}
+    - {page: chapter-12-where-tao-comes-from, text: "adding up to 18% a year (Chapter 13)."}
+    - {page: appendix-b-key-numbers-with-dates, text: "| Yearly tax on pools | 18% a year of both sides |"}
+
 # Kappa is a share out of 65,535: 32,767 is 0.5.
 - id: kappa
   kind: rule
@@ -312,13 +329,19 @@
   book:
     - {page: appendix-b-key-numbers-with-dates, text: "about 11.9 million (December 2026)"}
 
-- id: pool-tax
+# The TAO in the subnet pools, in millions: the pool tax burns 18% a year of it, about
+# 0.054% a day (the rate compounds), so about 1,000 TAO a day at 1.8 million.
+- id: pool-tao
   kind: dated
-  label: Yearly tax on pools
-  read: {storage: SubtensorModule.PoolLiquidityTaxBps}
-  scale: 100
-  show: "{value:g}% a year"
-  appendix_b: Yearly tax on pools
+  label: TAO in the subnet pools
+  read: {sum: SubtensorModule.SubnetTAO}
+  scale: 1000000000000000
+  expect: 1.8
+  within: 0.05
+  show: "{value:.2f} million TAO"
+  book:
+    - {page: chapter-12-where-tao-comes-from, text: "In December 2026 the pools held about 1.8 million TAO, so the tax burned about 1,000 TAO a day, more than a quarter of the 3,600 created."}
+    - {page: chapter-12-where-tao-comes-from, text: "about 1,000 a day in December 2026"}
 
 - id: slots-256
   kind: dated
