@@ -123,10 +123,10 @@ jobs:
     # Only on main, once the site is live. The site's download buttons lead to the latest
     # release, where GitHub counts downloads; each copy keeps its own release, so no count
     # is lost when a new copy comes. Every run tries, so a change whose own run was
-    # cancelled while waiting (GitHub keeps one run waiting, and a Monday or manual run
-    # replaces it) gets its copy from the run that took its place; a change that has one
-    # already is left alone. If it fails, re-run it only in the newest run: an older
-    # run's copy would become the latest.
+    # cancelled while waiting (GitHub keeps one run waiting, and a Monday run or a manual
+    # run on main replaces it) gets its copy from the run that took its place; a change
+    # that has one already is left alone. If it fails, re-run it only in the newest run:
+    # an older run's copy would become the latest.
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.deploy.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
