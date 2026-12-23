@@ -31,7 +31,7 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
 import agent_files  # noqa: E402
-from book import BOOK, PAGES  # noqa: E402
+from book import BOOK, PAGES, PDF_DOWNLOAD  # noqa: E402
 
 LEARN_LINE = re.compile(r"^\*\*What you will learn:\*\*\s*(.+)$", re.M)
 DESCRIPTION_LIMIT = 300
@@ -68,8 +68,7 @@ def on_config(config):
             nav.append({part: [entry]})
     config["nav"] = nav
     # The copy on the site stays at assets/, for links already shared.
-    extra = config["extra"]
-    extra["pdf_download"] = f"{extra['repository']}/releases/latest/download/{quote(extra['pdf'])}"
+    config["extra"]["pdf_download"] = PDF_DOWNLOAD
     global STATUS
     STATUS = chain_status()
     return config

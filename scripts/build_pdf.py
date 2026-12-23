@@ -26,7 +26,7 @@ from pathlib import Path
 
 import markdown
 
-from book import BOOK, PAGES, ROOT
+from book import BOOK, PAGES, PDF_NAME, ROOT
 
 ASSETS = ROOT / "docs" / "assets"
 STYLE = ROOT / "scripts" / "pdf"
@@ -237,8 +237,7 @@ def find_pages(pdf: Path, contents: list) -> dict:
 
 def main() -> None:
     arguments = [a for a in sys.argv[1:] if a != "--cover"]
-    name = re.search(r"^\s+pdf:\s*(\S+)", (ROOT / "mkdocs.yml").read_text(encoding="utf-8"), re.M).group(1)
-    out = Path(arguments[0]).resolve() if arguments else ASSETS / name
+    out = Path(arguments[0]).resolve() if arguments else ASSETS / PDF_NAME
     body, contents, rules = to_html()
     print_to(out, document(body, contents, rules, {}))
     for slug in nearly_empty(out, contents):
