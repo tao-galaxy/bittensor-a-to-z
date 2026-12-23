@@ -199,10 +199,11 @@ request, and Allan decides what goes in.
 ## Publishing a new edition
 
 The PDF needs no step of its own: `publish.yml` rebuilds it from the same
-text every time it publishes the site, and it is not kept in git. For a
-change merged into `main`, it also attaches that copy to a release (tagged
-`pdf-` and the commit), and the site's "Download the PDF" buttons lead to the
-latest release, so GitHub counts every download. The total so far:
+text every time it publishes the site, and it is not kept in git. When it
+publishes `main` and the newest change has no release yet, it attaches that
+copy to one (tagged `pdf-` and the commit), and the site's "Download the PDF"
+buttons lead to the latest release, so GitHub counts every download. The
+total so far:
 
 ```
 gh api --paginate repos/taogalaxy-open/bittensor-a-to-z/releases --jq '.[].assets[].download_count' | awk '{n += $1} END {print n + 0}'
