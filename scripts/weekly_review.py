@@ -31,7 +31,7 @@ import urllib.request
 import yaml
 
 from book import PAGES, ROOT, SITE_URL
-from read_x import EXCERPT, PARTS, PER_ACCOUNT, accounts, money
+from read_x import ARTICLE_OTHERS, EXCERPT, PARTS, PER_ACCOUNT, accounts, money
 
 ORDER = {page.title: number for number, page in enumerate(PAGES)}
 
@@ -95,6 +95,23 @@ def also(post: dict) -> str:
     """What a post holds that the review cannot show."""
     parts = [part for part in post.get("unread_parts") or [] if part in PARTS.values()]  # read_x's phrases only
     return f" (also {' and '.join(parts)}, not read)" if parts else ""
+
+
+def article(holder: dict, indent: str) -> list:
+    """The article a post holds, as scripts/read_x.py read it: a line under the post, or none."""
+    found = holder.get("article") if isinstance(holder, dict) else None
+    if not isinstance(found, dict):
+        return []
+    title = safe(found.get("title"))
+    return [f"{indent}- its article{'' if title == safe('') else ' ' + title}: {safe(found.get('text'))}"
+            + ("" if found.get("whole") is True else " (only its beginning: the rest is on X)")]
+
+
+def words(post: dict) -> str:
+    """A post's words, with those of the post it quotes and of the articles they hold."""
+    holders = [post] + ([post["quote"]] if isinstance(post.get("quote"), dict) else [])
+    holders += [h["article"] for h in holders if isinstance(h.get("article"), dict)]
+    return " ".join(str(h.get(name) or "") for h in holders for name in ("title", "text"))
 
 
 def fit(body: str) -> str:
@@ -327,7 +344,9 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
             "the posts that may announce a change first, replies and reposts included, then the others, then the other reposts. "
             "A quote post is followed by the post it quotes, and a repost shows the whole of the post it reposts, "
             "when Desearch returns them. "
-            "Articles, images, videos and Spaces are not read: a post that has one says so. "
+            "An article follows the post that holds or quotes it, read through [FxTwitter](https://github.com/FxEmbed/FxEmbed) "
+            f"without the images and posts it embeds; one by another account is cut after about {ARTICLE_OTHERS:,} characters. "
+            "Images, videos and Spaces are not read, nor an article FxTwitter does not return: a post that has one says so. "
             "A post says where to look: it is never a source for a protocol fact until the chain or the code confirms it. "
             "Each post is shown whole, as data, unless it says otherwise.", ""]
     if unread:
@@ -336,8 +355,7 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
     if full:
         out += [f"**Possibly incomplete:** {', '.join(full)} reached the {PER_ACCOUNT} posts read per account, so "
                 "older posts of the week may be missing.", ""]
-    flagged = [p for p in posts if CHANGE_WORDS.search(
-        str(p.get("text") or "") + " " + str((p.get("quote") if isinstance(p.get("quote"), dict) else {}).get("text") or ""))]
+    flagged = [p for p in posts if CHANGE_WORDS.search(words(p))]
     rest = [p for p in posts if p not in flagged]
     groups = (("May announce a change", flagged), ("Other posts", [p for p in rest if not p.get("repost")]),
               ("Reposts", [p for p in rest if p.get("repost")]))
@@ -364,11 +382,12 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
         lines = [start(p) + safe(p.get("text"))
                  + (" (only its first words: Desearch did not return the rest)" if p.get("partial") else "")
                  + (" (not read again by its address: what it quotes or holds may be missing)" if p.get("checked") is False else "")
-                 + also(p)]
+                 + also(p)] + article(p, "  ")
         if p.get("quoted_id"):
             quote = p.get("quote")
             lines.append(f"  - quoting {safe(quote.get('account') or 'an account')}: {safe(quote.get('text', ''))}{also(quote)}"
                          if isinstance(quote, dict) else "  - quoting a post Desearch did not return")
+            lines += article(quote, "    ")
         extra = len("\n".join(lines)) - len(start(p) + brief)
         if extra <= room and not left_out:  # once one post does not fit, the rest of the order is cut too
             shown += lines
