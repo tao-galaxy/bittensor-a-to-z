@@ -10,9 +10,10 @@ https://console.desearch.ai. A week of posts from two accounts costs about two c
 --max-usd stops the run before it spends more.
 
 Each post is kept whole. After the search, every post is read again by its address, then the posts
-they quote: the search gives only a repost's first words, and often leaves out which post a post
-quotes, while announcements are often made by quoting one. A repost is kept with the whole of the
-post it reposts, and a quote post with the post it quotes. A post that has an article, an image, a
+they quote: the search gives only a repost's first words, and often leaves out which post a post quotes
+and what it holds (an article, an image), which that answer gives. A post's own words are kept from
+the search, which usually writes its links out. Announcements are often made by quoting a post. A repost is
+kept with the whole of the post it reposts, and a quote post with the post it quotes. A post that has an article, an image, a
 video or a Space says so: their content is not read.
 
 What X says is never a fact for the book on its own: it says where to look. A change
@@ -25,7 +26,9 @@ if Desearch ever answered with a redirect, the key would not follow it.
 """
 import argparse
 import datetime
+import http.client
 import json
+import math
 import os
 import re
 import sys
@@ -41,7 +44,13 @@ AGENT = "bittensor-book-checks/1.0"
 PER_ACCOUNT = 100   # posts asked for, per account and run; the review warns when an account reaches it
 EXCERPT = 25000     # characters kept from each post: the longest X allows, so every post is whole
 URLS_PER_CALL = 20  # posts read by their address in one call (20 tested in December 2026)
-LAST_CALL = 600     # seconds after which no post is read by its address: the run ends within 12.5 minutes
+TIMEOUT = 120       # seconds urllib waits for each read of an answer (each read, not the whole answer)
+LAST_CALL = 600     # seconds after which no post is read by its address: with the searches' worst case,
+                    # 2 accounts x 3 tries x (TIMEOUT + 5 s), the run ends within 12.5 minutes, if each answer
+                    # arrives within TIMEOUT
+# What a post holds that the review cannot show. weekly_review.py shows these phrases and no other.
+PARTS = {"article": "an article", "space": "a Space or a live video", "media": "an image or a video",
+         "link": "a link Desearch did not write out"}
 
 
 def accounts() -> list:
@@ -63,13 +72,38 @@ def clean(text) -> str:
     return text[:EXCERPT] + ("…" if len(text) > EXCERPT else "")
 
 
+def field(value, name: str):
+    """value[name] if value is a dict: Desearch's answers do not always have the shape they usually have."""
+    return value.get(name) if isinstance(value, dict) else None
+
+
+def links_of(post: dict) -> list:
+    """The links a post lists, each as {"url": its t.co address, "expanded_url": ...}."""
+    urls = field(field(post, "entities"), "urls")
+    return [url for url in urls if isinstance(url, dict)] if isinstance(urls, list) else []
+
+
+def expand(text: str, post: dict) -> str:
+    """text with each t.co address replaced by the address it stands for, where the post lists it."""
+    for url in links_of(post):
+        short, full = str(url.get("url") or ""), str(url.get("expanded_url") or "")
+        if short.startswith("https://t.co/") and full.startswith(("https://", "http://")):
+            text = text.replace(short, full)
+    return text
+
+
 def unread_parts(post: dict, text: str) -> list:
     """What a post holds that the review cannot show: its words are read, these are not."""
-    links = text + " " + " ".join(str(u.get("expanded_url") or "") for u in (post.get("entities") or {}).get("urls") or [])
-    parts = ["an article"] if "/i/article/" in links else []
-    parts += ["a Space or a live video"] if re.search(r"/i/(spaces|broadcasts)/", links) else []
-    parts += ["an image or a video"] if post.get("media") or (post.get("extended_entities") or {}).get("media") else []
+    links = text + " " + " ".join(str(url.get("expanded_url") or "") for url in links_of(post))
+    parts = [PARTS["article"]] if "/i/article/" in links or field(post, "article") else []
+    parts += [PARTS["space"]] if re.search(r"/i/(spaces|broadcasts)/", links) else []
+    parts += [PARTS["media"]] if field(post, "media") or field(field(post, "extended_entities"), "media") else []
     return parts
+
+
+def only_a_link(text: str) -> bool:
+    """True if the words are only t.co links Desearch did not write out (often an article or a Space)."""
+    return bool(re.fullmatch(r"(https://t\.co/\w+\s*)+", text.strip()))
 
 
 class Refused(Exception):
@@ -77,23 +111,32 @@ class Refused(Exception):
 
 
 def money(value) -> float:
+    """A cost in dollars; 0 for anything that is not a finite positive number, so that a malformed cost never
+    switches --max-usd off. A cost Desearch does not report counts as 0 too."""
     try:
-        return float(value or 0)
+        value = float(value or 0)
     except (TypeError, ValueError):
         return 0.0
+    return value if math.isfinite(value) and value >= 0 else 0.0
+
+
+def number_of(value) -> str:
+    """A post's number, or '' if value is not one."""
+    value = str(value or "")
+    return value if re.fullmatch(r"\d+", value) else ""
 
 
 def quoted(post: dict) -> str:
     """The number of the post a post quotes, or ''."""
-    number = str(post.get("quoted_status_id") or "")
-    return number if re.fullmatch(r"\d+", number) else ""
+    return number_of(post.get("quoted_status_id"))
 
 
 def summary(post: dict) -> dict:
     """A post read by its address: who wrote it, its words, and what it holds that is not read."""
     user = post.get("user") if isinstance(post.get("user"), dict) else {}
-    text = clean(post.get("text"))
-    return {"account": str(user.get("username") or "").lower(), "text": text, "unread_parts": unread_parts(post, text)}
+    text = clean(expand(str(post.get("text") or ""), post))
+    parts = unread_parts(post, text) or ([PARTS["link"]] if only_a_link(text) else [])
+    return {"account": str(user.get("username") or "").lower(), "text": text, "unread_parts": parts}
 
 
 def search(params: dict, key: str, path: str = ""):
@@ -103,14 +146,14 @@ def search(params: dict, key: str, path: str = ""):
                                      headers={"Accept": "application/json", "User-Agent": AGENT})
     request.add_unredirected_header("Authorization", key)  # never sent on to another address
     try:
-        with urllib.request.urlopen(request, timeout=120) as response:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             body = json.loads(response.read().decode())
             cost = money(response.headers.get("X-Desearch-Cost-Usd"))
     except urllib.error.HTTPError as error:
         if error.code in (429, 500, 502, 503, 504):  # 503 also means "no matching posts", not charged
             return None, 0.0
         raise Refused(f"Desearch answered HTTP {error.code}.") from None
-    except (OSError, ValueError):  # no connection, no answer in time, or an answer that is not JSON
+    except (OSError, ValueError, http.client.HTTPException):  # no connection or answer in time, a broken answer, not JSON
         return None, 0.0
     if isinstance(body, dict):
         cost = money(body.get("cost_usd")) or cost
@@ -161,9 +204,8 @@ def main() -> int:
             if not isinstance(post, dict):
                 continue
             user = post.get("user") if isinstance(post.get("user"), dict) else {}
-            text = clean(post.get("text"))
-            number = str(post.get("id") or "")
-            number = number if re.fullmatch(r"\d+", number) else ""
+            text = clean(expand(str(post.get("text") or ""), post))
+            number = number_of(post.get("id"))
             repost = bool(post.get("is_retweet")) or text.startswith("RT @")  # the field is often empty
             posts.append({
                 "account": (user.get("username") or account).lower(),
@@ -174,15 +216,17 @@ def main() -> int:
                 "reply": bool(post.get("in_reply_to_screen_name")) or text.startswith("@"),  # Desearch often leaves the field empty
                 "repost": repost,
                 "partial": repost,  # a repost holds only its first words until the post it reposts is read
+                "checked": False,  # read again by its address, which names the post it quotes
                 "quoted_id": quoted(post),
                 "unread_parts": unread_parts(post, text),
                 "views": post.get("view_count"),
                 "quote": None,
             })
         print(f"{account}: {len(found or [])} posts.")
-    # Every post again by its address, then the posts they quote that this names: the search gives only a
-    # repost's first words, and often leaves out which post a post quotes. This step only adds to the posts
-    # already read: whatever goes wrong in it, they are kept, and the review says what is missing.
+    # Every post again by its address, then the posts they quote. That answer gives what the search gives a
+    # repost's first words of, or often leaves out: the post a repost reposts, the post a post quotes, what a
+    # post holds. A post's own words stay the search's, which usually writes links out. This step only adds to the
+    # posts already read: whatever goes wrong in it, they are kept, and the review says which it did not check.
     read = {}
     wanted = {post["id"] for post in posts if post["id"]} | {post["quoted_id"] for post in posts if post["quoted_id"]}
     try:
@@ -194,24 +238,35 @@ def main() -> int:
                 batch = numbers[start:start + URLS_PER_CALL]
                 found, cost = search({"urls": [f"https://x.com/i/status/{number}" for number in batch]}, key, "/urls")
                 spent += cost
-                read.update({str(post.get("id")): post for post in found or [] if isinstance(post, dict) and str(post.get("id")) in batch})
+                read.update({number_of(post.get("id")): post for post in found or []
+                             if isinstance(post, dict) and number_of(post.get("id")) in batch})
             wanted |= {quoted(read[post["id"]]) for post in posts if post["id"] in read} - {""}
     except Exception as error:
         print(f"Reading posts by their address stopped ({error.__class__.__name__}: {error}).")
     try:
         for post in posts:
-            answer = read.get(post["id"]) or {}
-            post["quoted_id"] = post["quoted_id"] or quoted(answer)
-            original = answer.get("retweet") if post["repost"] else None
-            if isinstance(original, dict):
-                whole = summary(original)
-                post["text"] = f"RT @{whole['account']}: {whole['text']}"
-                post["unread_parts"] = whole["unread_parts"]
-                post["partial"] = False
+            answer = read.get(post["id"])
+            if not isinstance(answer, dict):
+                continue
+            whole = summary(answer["retweet"]) if isinstance(answer.get("retweet"), dict) else None
+            if whole and (whole["text"] or whole["unread_parts"]):  # its words, or an image with none
+                account = whole["account"] or "".join(re.findall(r"^RT @(\w+)", post["text"]))
+                post.update(repost=True, partial=False, text=f"RT @{account}: {whole['text']}".strip())
+                parts = whole["unread_parts"]
+            else:
+                post["text"] = clean(expand(post["text"], answer))  # the links the search left as t.co, where listed here
+                parts = unread_parts(answer, post["text"])
+            post["unread_parts"] = parts + [part for part in post["unread_parts"] if part not in parts]
+            post["quoted_id"] = quoted(answer) or post["quoted_id"]
+            post["checked"] = True
+        for post in posts:
             if post["quoted_id"] in read:
                 post["quote"] = summary(read[post["quoted_id"]])
     except Exception as error:
         print(f"Applying the posts read by their address stopped ({error.__class__.__name__}).")
+    for post in posts:  # decided on the words as they are now, whatever the step above managed
+        if not post["unread_parts"] and only_a_link(post["text"]):
+            post["unread_parts"] = [PARTS["link"]]
     print(f"{len(read)} of {len(wanted)} posts read by their address.")
     posts.sort(key=lambda post: (post["day"], post["account"]), reverse=True)
     with open(options.out, "w", encoding="utf-8") as out:

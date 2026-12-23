@@ -31,7 +31,7 @@ import urllib.request
 import yaml
 
 from book import PAGES, ROOT, SITE_URL
-from read_x import EXCERPT, PER_ACCOUNT, accounts
+from read_x import EXCERPT, PARTS, PER_ACCOUNT, accounts, money
 
 ORDER = {page.title: number for number, page in enumerate(PAGES)}
 
@@ -83,7 +83,8 @@ def day(text: str) -> datetime.date:
 def safe(text: str) -> str:
     """A post's words in one code span, which GitHub shows as typed: no link, mention, issue number
     or formatting in it takes effect."""
-    text = "".join(c for c in text if unicodedata.category(c) != "Cf")  # no invisible formatting, such as reversed text
+    # No invisible formatting (such as reversed text), and no broken character, which would stop the issue opening.
+    text = "".join(c for c in str(text or "") if unicodedata.category(c) not in ("Cf", "Cs"))
     text = " ".join(text.replace("`", "'").split())
     if len(text) > EXCERPT + 1:  # only in a file scripts/read_x.py did not write: it keeps EXCERPT characters
         text = text[:EXCERPT].rsplit(" ", 1)[0] + " …"
@@ -92,7 +93,7 @@ def safe(text: str) -> str:
 
 def also(post: dict) -> str:
     """What a post holds that the review cannot show."""
-    parts = [part for part in post.get("unread_parts") or [] if isinstance(part, str)][:3]
+    parts = [part for part in post.get("unread_parts") or [] if part in PARTS.values()]  # read_x's phrases only
     return f" (also {' and '.join(parts)}, not read)" if parts else ""
 
 
@@ -321,9 +322,9 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
         return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(p.get("day", ""))))
     posts = [p for p in x.get("posts", []) if isinstance(p, dict) and str(p.get("account", "")).lower() in listed
              and (not dated(p) or p["day"] >= since.isoformat())]
-    out += [f"Every post from {', '.join(sorted({p['account'] for p in posts}) or ['the accounts listed'])} in the week, "
-            f"read through [Desearch](https://desearch.ai) on {x.get('read_on')} (cost ${x.get('cost_usd', 0):.4f}): "
-            "the posts that may announce a change first, reposts included, then the others, then the other reposts. "
+    out += [f"The posts from {', '.join(sorted({p['account'] for p in posts}) or ['the accounts listed'])} in the week, "
+            f"read through [Desearch](https://desearch.ai) on {x.get('read_on')} (cost ${money(x.get('cost_usd')):.4f}): "
+            "the posts that may announce a change first, replies and reposts included, then the others, then the other reposts. "
             "A quote post is followed by the post it quotes, and a repost shows the whole of the post it reposts, "
             "when Desearch returns them. "
             "Articles, images, videos and Spaces are not read: a post that has one says so. "
@@ -331,12 +332,12 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
             "Each post is shown whole, as data, unless it says otherwise.", ""]
     if unread:
         out += [f"Not read, or nothing found: {', '.join(unread)}. Desearch gives the same answer when an account has "
-                "no posts and when it fails briefly; the workflow run's log says more.", ""]
+                "no posts and when it fails briefly.", ""]
     if full:
         out += [f"**Possibly incomplete:** {', '.join(full)} reached the {PER_ACCOUNT} posts read per account, so "
                 "older posts of the week may be missing.", ""]
-    flagged = [p for p in posts if not p.get("reply") and CHANGE_WORDS.search(
-        p.get("text", "") + " " + str((p.get("quote") or {}).get("text", "")))]
+    flagged = [p for p in posts if CHANGE_WORDS.search(
+        str(p.get("text") or "") + " " + str((p.get("quote") if isinstance(p.get("quote"), dict) else {}).get("text") or ""))]
     rest = [p for p in posts if p not in flagged]
     groups = (("May announce a change", flagged), ("Other posts", [p for p in rest if not p.get("repost")]),
               ("Reposts", [p for p in rest if p.get("repost")]))
@@ -360,8 +361,10 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
         if title != current:
             shown += ([""] if current else []) + [f"**{title}** ({counts[title]})", ""]
             current = title
-        lines = [start(p) + safe(p.get("text", "")) + (" (only its first words: Desearch did not return the rest)"
-                                                       if p.get("partial") else "") + also(p)]
+        lines = [start(p) + safe(p.get("text"))
+                 + (" (only its first words: Desearch did not return the rest)" if p.get("partial") else "")
+                 + (" (not read again by its address: what it quotes or holds may be missing)" if p.get("checked") is False else "")
+                 + also(p)]
         if p.get("quoted_id"):
             quote = p.get("quote")
             lines.append(f"  - quoting {safe(quote.get('account') or 'an account')}: {safe(quote.get('text', ''))}{also(quote)}"
@@ -374,8 +377,12 @@ def x_part(path: str | None, since: datetime.date, room: int = LIMIT) -> list:
             shown.append(start(p) + brief)
             left_out += 1
     if listable < len(ordered):
-        shown += ["", f"Not listed, for lack of room: {len(ordered) - listable} more posts."]
+        shown += ["", f"Posts not listed, for lack of room: {len(ordered) - listable}."]
     shown.append("")
+    unchecked = sum(p.get("checked") is False for p in posts)
+    if unchecked:
+        out += [f"**Not read again by their address: {unchecked} of the {len(posts)} posts.** Each one shown with its "
+                "text says so: what it quotes or holds may be missing.", ""]
     if left_out or listable < len(ordered):
         out += [f"**Not every post is shown whole:** the review has no room for them. Listed by their link only: {left_out} of "
                 f"the {len(posts)} posts. Not listed: {len(ordered) - listable}. They are the last in the order below; "
