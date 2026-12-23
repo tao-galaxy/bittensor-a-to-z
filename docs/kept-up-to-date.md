@@ -27,14 +27,15 @@ When the figure changes, the sentence gets the new figure and the new month. For
     - figures that moved and rules that no longer hold, with the sentences that state them;
     - new releases of the chain's software, with the pages that cite what they change;
     - announcements on X from the Opentensor Foundation and Const.
-3. **An AI agent prepares the changes.** The same morning, an AI agent (Claude, by Anthropic), run by taogalaxy, works through the review. It confirms each change on the chain or in the code before writing anything, because an announcement or a release note is a lead, not proof. It then does three things:
+3. **An AI agent prepares the changes.** The same morning, an AI agent (Claude, by Anthropic), run by taogalaxy, works through the review. It confirms each change on the chain or in the code before writing anything, because an announcement or a release note is a lead, not proof. It starts from what earlier runs left in `facts/watch.md`, its memory from one week to the next. It then:
     - rewrites each affected sentence with the new figure and month;
     - records changes to Bittensor's rules in [Appendix H](appendix-h-what-changed-in-bittensor.md);
+    - notes in `facts/watch.md` the announcements not confirmed yet, what it checked and left, and the gaps it found;
     - proposes everything as one pull request.
 
     If nothing needs changing, it says so on the review.
 
-4. **A person decides.** Allan reads the pull request. He either accepts it or explains in public why not. The agent never accepts its own changes.
+4. **A person decides.** Allan reads the pull request before the next Monday's run, which starts from `facts/watch.md` as accepted. He either accepts it or explains in public why not. The agent never accepts its own changes.
 5. **The book is republished.** A few minutes after a change is accepted, the website and the PDF are rebuilt from the same text. The first pages of the PDF give the day it was made.
 
 A change on the chain reaches the book within a week, plus the time the review takes.
@@ -60,6 +61,7 @@ If you find something the process missed, click **Report a problem** at the bott
 | Each week's review | [Issues labelled *weekly-review*](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=label%3Aweekly-review) |
 | The figures and rules checked against the chain | [`facts/checks.yml`](https://github.com/taogalaxy-open/bittensor-a-to-z/blob/main/facts/checks.yml) |
 | The agent's instructions | [`AGENTS.md`](https://github.com/taogalaxy-open/bittensor-a-to-z/blob/main/AGENTS.md) |
+| What the agent is waiting on, what it checked and left, and the gaps it found | [`facts/watch.md`](https://github.com/taogalaxy-open/bittensor-a-to-z/blob/main/facts/watch.md) |
 | Every proposed change, and every decision | [Pull requests](https://github.com/taogalaxy-open/bittensor-a-to-z/pulls?q=is%3Apr) |
 | Changes to Bittensor's rules | [Appendix H](appendix-h-what-changed-in-bittensor.md) |
 | Every change ever made to the book | [The history of the text](https://github.com/taogalaxy-open/bittensor-a-to-z/commits/main) |
