@@ -147,7 +147,7 @@ def summary(post: dict) -> dict:
 
 def article_of(number: str, listed: set):
     """The title and words of the article a post holds, read through FxTwitter, or None if it holds none or the
-    answer cannot be read. The images and posts the article embeds are left out. No key is sent."""
+    answer cannot be read. Its code blocks are kept; the images and posts it embeds are left out. No key is sent."""
     request = urllib.request.Request(FXTWITTER + number, headers={"Accept": "application/json", "User-Agent": AGENT})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
@@ -155,10 +155,20 @@ def article_of(number: str, listed: set):
     except (OSError, ValueError, http.client.HTTPException):  # also an error FxTwitter answers, such as an unknown post
         return None
     article = field(post, "article")
-    blocks = field(field(article, "content"), "blocks")
-    words = " ".join(str(field(block, "text") or "") for block in blocks if field(block, "type") != "atomic"
-                     ) if isinstance(blocks, list) else ""  # an atomic block holds an image, an embedded post or a line
-    words = " ".join(words.split())
+    content = field(article, "content")
+    blocks = field(content, "blocks") if isinstance(field(content, "blocks"), list) else []
+    entities = field(content, "entityMap")  # a list of {"key", "value"}, or a dict by key
+    entities = {str(key): value for key, value in (entities.items() if isinstance(entities, dict) else
+                [(field(entry, "key"), field(entry, "value")) for entry in entities] if isinstance(entities, list) else [])}
+    pieces = []
+    for block in blocks:
+        if field(block, "type") != "atomic":  # an atomic block holds an image, an embedded post, a line or a code block
+            pieces.append(str(field(block, "text") or ""))
+        for span in field(block, "entityRanges") if isinstance(field(block, "entityRanges"), list) else []:
+            entity = entities.get(str(field(span, "key")))
+            if field(entity, "type") == "MARKDOWN":  # a code block, kept as its text
+                pieces.append(str(field(field(entity, "data"), "markdown") or ""))
+    words = " ".join(" ".join(pieces).split())
     if not words:
         return None
     room = EXCERPT if str(field(field(post, "author"), "screen_name") or "").lower() in listed else ARTICLE_OTHERS
