@@ -37,7 +37,7 @@ jobs:
         # Reads a public node: no key. A rule that no longer holds fails only if this pull request changes its page.
         run: python scripts/check_chain.py --changed-since "$BASE"
       - name: Build the PDF
-        # Before the site, as publish.yml does, so the site serves it and its link is checked.
+        # Before the site, as publish.yml does, so the site serves it and check_site.py finds it.
         run: |
           sudo apt-get install -y -qq poppler-utils > /dev/null
           python scripts/build_pdf.py

@@ -36,7 +36,7 @@ The principles behind it:
 - **The chain is the ground truth.** When the documentation, an announcement and the chain disagree, the book follows the chain and the code, and says so.
 - **Subnets and trends are dated examples.** The chapters on revenue (18) and on today's subnets (24 to 26) use real subnets, each with its date, to show how subnets earn, succeed and fail. No script can check them. The mechanisms they illustrate change more slowly than the examples, and refreshing an example is one of the most useful contributions.
 - **Anyone can do what we do.** Each step can be run by anyone, with the AI model and the keys of their choice. The chain check needs no key at all.
-- **The site and the PDF always have the same text.** The PDF is rebuilt every time the site is published, and its second page says the day that copy was made.
+- **The site and the PDF always have the same text.** The PDF is rebuilt from the same text with every change, and its second page says the day that copy was made.
 
 Every Monday, the chain is read and an issue labelled [weekly-review](https://github.com/taogalaxy-open/bittensor-a-to-z/issues?q=label%3Aweekly-review) brings everything together: the rules that no longer hold and the figures that moved, with their sentences; what changed in the code and on X during the week, with the pages it may affect; and the figures whose notes say they were read longest ago. The same morning, an agent run by the maintainers (Claude, by Anthropic) works from it, following [the weekly run in `AGENTS.md`](AGENTS.md#the-weekly-run), and opens a draft pull request, which Allan reviews like any other. Anyone can work from the review too, or produce it with their own AI and keys. Confirmed changes are listed in [Appendix H, What changed in Bittensor](docs/appendix-h-what-changed-in-bittensor.md).
 
@@ -222,7 +222,8 @@ A new edition changes its label and its cover:
    For a PDF under a new name, change `extra.pdf` in `mkdocs.yml` and
    `.gitignore`, and add the last copy under the old name to `docs/assets/`
    (`git add -f`), so links people already shared keep working. Links to
-   the latest release name the file too, and a new name breaks them.
+   the latest release name the file too: a new name breaks those already
+   shared, and needs the Download link at the top of this README changed.
 3. Open a pull request with the result.
 
 ## Building locally

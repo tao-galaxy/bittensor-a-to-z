@@ -15,11 +15,14 @@ It fails (exit code 1) and lists every problem if any of these is wrong:
     on a phone carries its column's name;
   - every bare web address in the notes became a link;
   - every page carries the licence, "Not financial advice", the canonical
-    address, a description and the share image;
+    address, a description, the share image, and a "Download the PDF" button
+    leading to the copy attached to the latest release (book.PDF_DOWNLOAD);
   - every link inside the site leads to a page that exists, and the landing
-    page has no slot left unfilled. The PDF (extra.pdf in mkdocs.yml) is built
-    by scripts/build_pdf.py, not kept in git: without --with-pdf, a PDF not
-    built yet is reported in one line and is not a problem;
+    page has no slot left unfilled;
+  - the site serves the PDF (extra.pdf in mkdocs.yml) at assets/ too, for
+    links shared before the releases. scripts/build_pdf.py builds it; it is
+    not kept in git: without --with-pdf, a PDF not built yet is reported in
+    one line and is not a problem;
   - the files for AI agents are there: llms.txt lists every page, and each
     page is also served as plain Markdown, with its notes.
 """
@@ -29,10 +32,10 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
 
-from book import PAGES, ROOT, SITE_URL, Page
+from book import PAGES, PDF_DOWNLOAD, PDF_NAME, ROOT, SITE_URL, Page
 
 SITE = ROOT / "site"
-PDF = SITE / "assets" / re.search(r"^\s+pdf:\s*(\S+)", (ROOT / "mkdocs.yml").read_text(encoding="utf-8"), re.M).group(1)
+PDF = SITE / "assets" / PDF_NAME
 
 FENCE = re.compile(r"^```.*?^```", re.M | re.S)
 BARE_URL = re.compile(r"(?<!\]\()https?://[^\s)]+")
@@ -106,6 +109,7 @@ def check_every_page(path: Path, problems: list[str]) -> None:
         "share image": f'<meta property="og:image" content="{SITE_URL}assets/social-card.png"',
         "large share card": '<meta name="twitter:card" content="summary_large_image"',
         "link to taogalaxy.com": 'href="https://taogalaxy.com"',
+        "download button leading to the latest release": f'href="{PDF_DOWNLOAD}">Download the PDF<',
     }
     for label, text in required.items():
         if text not in html:
@@ -121,8 +125,6 @@ def check_every_page(path: Path, problems: list[str]) -> None:
         target = (path.parent / unquote(href)).resolve()
         if target.is_dir():
             target = target / "index.html"
-        if target == PDF:
-            continue  # checked once, in main()
         if not target.exists():
             problems.append(f"{name}: broken link to {href}")
 
@@ -166,7 +168,7 @@ def main() -> int:
         if "--with-pdf" in sys.argv:
             problems.append(f"{PDF.relative_to(SITE).as_posix()}: missing. Build it first: python3 scripts/build_pdf.py")
         else:
-            print("Note: the PDF was not built here, so its link was not checked (publish.yml builds it first).")
+            print("Note: the PDF was not built here, so its copy at assets/ was not checked (publish.yml builds it first).")
 
     robots = SITE / "robots.txt"
     if not robots.exists() or f"Sitemap: {SITE_URL}sitemap.xml" not in robots.read_text(encoding="utf-8"):

@@ -7,6 +7,7 @@ previous and next, the menu) is worked out from those two.
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -43,8 +44,17 @@ class Page:
         return "".join(out + [NOTE_DEFINITION.sub("", self.text[end:])]).strip()
 
 
+MKDOCS = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
 # The site's address in mkdocs.yml, which the share tags, the sitemap and the checks use.
-SITE_URL = re.search(r"^site_url:\s*(\S+)", (ROOT / "mkdocs.yml").read_text(encoding="utf-8"), re.M).group(1)
+SITE_URL = re.search(r"^site_url:\s*(\S+)", MKDOCS, re.M).group(1)
+# The PDF's file name (extra.pdf), and where the site's "Download the PDF" buttons
+# lead: the copy publish.yml attaches to the repository's latest release, where
+# GitHub counts downloads.
+PDF_NAME = re.search(r"^\s+pdf:\s*(\S+)", MKDOCS, re.M).group(1)
+PDF_DOWNLOAD = (
+    re.search(r"^\s+repository:\s*(\S+)", MKDOCS, re.M).group(1)
+    + "/releases/latest/download/" + quote(PDF_NAME)
+)
 
 BOOK = json.loads((ROOT / "book" / "book.json").read_text(encoding="utf-8"))
 PAGES = [Page(slug, part["title"]) for part in BOOK["parts"] for slug in part["pages"]]

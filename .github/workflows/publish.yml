@@ -90,10 +90,11 @@ jobs:
         if: github.event_name == 'push'
         id: pdf
         continue-on-error: true
-        run: echo "name=$(grep -oP '^\s+pdf:\s*\K\S+' mkdocs.yml)" >> "$GITHUB_OUTPUT"
+        run: python -c 'import sys; sys.path.insert(0, "scripts"); from book import PDF_NAME; print("name=" + PDF_NAME)' >> "$GITHUB_OUTPUT"
       - name: Keep the PDF for the release
         if: github.event_name == 'push' && steps.pdf.outputs.name != ''
         continue-on-error: true
+        timeout-minutes: 5
         uses: actions/upload-artifact@v4
         with:
           name: pdf
@@ -121,9 +122,11 @@ jobs:
     needs: deploy
     # Only for a change merged into main, once the site is live. The site's download
     # buttons lead to the latest release, where GitHub counts downloads; each copy keeps
-    # its own release, so no count is lost when a new copy comes.
+    # its own release, so no count is lost when a new copy comes. If it fails, re-run it
+    # only in the newest run: an older run's copy would become the latest.
     if: ${{ !cancelled() && github.event_name == 'push' && needs.deploy.result == 'success' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
@@ -138,10 +141,11 @@ jobs:
           SHA: ${{ github.sha }}
         run: |
           tag="pdf-${SHA:0:7}"
-          if gh release view "$tag" > /dev/null 2>&1; then
-            echo "$tag exists already: a re-run of this job."
+          # Done only if published from this commit: a failed upload can leave a draft behind.
+          if [ "$(gh api "repos/$GH_REPO/releases/tags/$tag" --jq .target_commitish 2>/dev/null)" = "$SHA" ]; then
+            echo "$tag is published already: a re-run of this job."
             exit 0
           fi
           gh release create "$tag" pdf/*.pdf --target "$SHA" --latest \
-            --title "The book on $(LC_ALL=C date -u '+%-d %B %Y')" \
+            --title "The book on $(LC_ALL=C date -u '+%-d %B %Y, %H:%M UTC')" \
             --notes "The PDF as published from commit $SHA. The site's \"Download the PDF\" buttons always lead to the latest copy."
