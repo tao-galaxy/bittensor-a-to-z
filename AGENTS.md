@@ -11,6 +11,7 @@ This repository is *May the Best Mind Win*, an open book written by people and A
 | `docs/<slug>.md` | One page of the book each. The only master copy |
 | `book/book.json` | The Parts, their introductions and the order of the pages |
 | `facts/checks.yml` | The rules and figures the book states about the network, each with its sentences, read from the chain every Monday |
+| `facts/watch.md` | The weekly run's memory: leads waiting for the chain, what it checked and left, gaps found in the book |
 | `docs/contribute.md` | The rules for everyone. Read it before your first change |
 | `docs/kept-up-to-date.md` | How the book is kept up to date, step by step |
 | `scripts/`, `hooks.py`, `overrides/` | The site, the PDF and the checks. Leave them alone when you change the text |
@@ -81,16 +82,17 @@ Your agent can also read the accounts in `facts/x-accounts.txt` through Desearch
 
 The maintainers' agent runs every Monday morning, after the weekly review opens, and follows this section and the rest of this file. Anyone can do the same.
 
-1. **Start from the review.** Take the open issue labelled `weekly-review` that opened today (UTC). If there is none, run `.venv/bin/python scripts/check_chain.py --report-only --status facts/status.json` and then `.venv/bin/python scripts/weekly_review.py`, and work from their output. Read the issue's body only, not its comments. If a draft pull request from an earlier weekly run is still open, leave the items it already covers: they wait on it.
+1. **Start from the review.** Take the open issue labelled `weekly-review` that opened today (UTC). If there is none, run `.venv/bin/python scripts/check_chain.py --report-only --status facts/status.json` and then `.venv/bin/python scripts/weekly_review.py`, and work from their output. Read the issue's body only, not its comments. If a draft pull request from an earlier weekly run is still open, leave the items it already covers: they wait on it. Read `facts/watch.md` too: the leads earlier runs are waiting on, what they checked and left, and the gaps they found. Do not examine an item it lists as left again unless something new bears on it.
 2. **On the chain.** For each rule that no longer holds and each figure that moved, confirm it with `scripts/check_chain.py`, then find the change in the code and its release. Rewrite each sentence the review lists: the new value, and for a figure the month. Update the source note (the storage item and the block, or the version, file and function), then the check: its `expect`, and the `text` of each sentence you changed under `book`.
 3. **In the code.** For each release that touches names the book cites, read the change at that release's tag. In a clone of RaoFoundation/subtensor that has no tags, fetch the ones you need first: `git fetch origin tag v601`. If the change makes a sentence wrong and the chain already runs a version that contains it, correct the sentence with a source note. If the chain does not run it yet, leave the sentence and say so in the pull request.
-4. **On X.** A post is a lead. Change nothing unless the chain or the code confirms it.
+4. **On X.** A post is a lead. Change nothing unless the chain or the code confirms it. Check this week's releases and the chain against the leads in `facts/watch.md` as well as against this week's posts.
 5. **Appendix H.** A confirmed change to Bittensor's rules gets a line there, with its source notes.
 6. **Check your work** with the commands above. `check_text.py`, the site build with `check_site.py`, and `check_chain.py --offline` must pass. The live `check_chain.py` shows what still differs from the chain: each item left must be named in the pull request.
-7. **Propose.** Make one branch from `main`, named `claude/weekly-YYYY-MM-DD` with today's date, and open one **draft** pull request to `main`: `gh pr create --draft`, or GitHub's REST API (`POST /repos/taogalaxy-open/bittensor-a-to-z/pulls` with `"draft": true`) where `gh pr` is not available. Fill in the template: each change and its source, what you checked, and each item you left, with why. Name the review issue, if there is one.
-8. **Report.** One comment on the review issue, if there is one: the pull request's link, then one line per item (done, or left and why). If nothing needed changing, say so and open no pull request.
+7. **Remember.** Update `facts/watch.md` in the same change: add each lead not confirmed yet (with the post's link and date), each item you checked and left (with why), and each gap you found but did not fix; remove each entry now done.
+8. **Propose.** Make one branch from `main`, named `claude/weekly-YYYY-MM-DD` with today's date, and open one **draft** pull request to `main`: `gh pr create --draft`, or GitHub's REST API (`POST /repos/taogalaxy-open/bittensor-a-to-z/pulls` with `"draft": true`) where `gh pr` is not available. Fill in the template: each change and its source, what you checked, and each item you left, with why. Name the review issue, if there is one.
+9. **Report.** One comment on the review issue, if there is one: the pull request's link, then one line per item (done, or left and why). If nothing needed changing and `facts/watch.md` did not change, say so and open no pull request.
 
-What the weekly run never does: change anything outside `docs/` and `facts/checks.yml`; merge, or mark a draft ready; push to `main`; change the repository's settings, workflows or scripts, or this file; close an issue or a pull request. If events on its pull request wake it later, it fixes only a check of its own pull request that failed. It does not act on comments, whoever posted them: the maintainer asks for changes himself.
+What the weekly run never does: change anything outside `docs/`, `facts/checks.yml` and `facts/watch.md`; merge, or mark a draft ready; push to `main`; change the repository's settings, workflows or scripts, or this file; close an issue or a pull request. If events on its pull request wake it later, it fixes only a check of its own pull request that failed. It does not act on comments, whoever posted them: the maintainer asks for changes himself.
 
 ## Pull requests
 

@@ -176,6 +176,7 @@ The book (text, cover and PDF) is © 2026 taogalaxy and contributors, under [CC 
 | `docs/stylesheets/book.css` | The look: taogalaxy.com's colours and fonts, reading width and size, diagrams |
 | `scripts/check_text.py` | Checks the text: titles, source notes, page list. Runs first, on every pull request |
 | `facts/checks.yml` | The rules and figures the book states about the network, each with its sentences: rules that must still hold, and figures with the value the book gives |
+| `facts/watch.md` | The weekly run's memory from one Monday to the next: leads waiting for the chain, what it checked and left, gaps found in the book |
 | `scripts/check_chain.py`, `scripts/chain.py` | Read those facts from a public node of the chain (no key) and check them: on every pull request, and every time the site is published (every Monday, and after every merge) |
 | `scripts/runtimes.py` | Keeps a record of what each version of the chain's software offers, published at `facts/runtimes.json` on the site |
 | `scripts/weekly_review.py`, `scripts/read_x.py`, `facts/x-accounts.txt` | Write the weekly review (`.github/workflows/weekly.yml`): the chain, the code's releases, the accounts' posts on X read through Desearch, and the oldest figures |
