@@ -33,7 +33,7 @@ Rules (timings, fees, limits) are written without a date and checked against the
 | Validator permits | 64 on 130 subnets (December 2026); stake weight above 1,000 | 6, 20 |
 | Weight of root TAO in each subnet | 0.18 per TAO | 9, 20 |
 | Validator take | 0–18% | 6 |
-| Round length | 360 blocks (about 72 minutes) on 137 subnets (December 2026) | 21 |
+| Round length | 360 blocks (about 72 minutes) on 138 subnets (December 2026) | 21 |
 | Commit-reveal | on in 101 subnets (December 2026) | 21 |
 | Coldkey swap delay | 5 days (36,000 blocks); none since 10 December 2026 | 4 |
 | Subnets with paying customers | 23, according to Const (September 2026) | 10 |
