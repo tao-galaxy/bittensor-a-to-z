@@ -35,7 +35,7 @@ When the figure changes, the sentence gets the new figure and the new month. For
 
     If nothing needs changing, it says so on the review.
 
-4. **A person decides.** Allan reads the pull request before the next Monday's run, which starts from `facts/watch.md` as accepted. He either accepts it or explains in public why not. The agent never accepts its own changes.
+4. **A person decides.** Allan reads the pull request. He either accepts it or explains in public why not. The next Monday's run starts from `facts/watch.md` as accepted. The agent never accepts its own changes.
 5. **The book is republished.** A few minutes after a change is accepted, the website and the PDF are rebuilt from the same text. The first pages of the PDF give the day it was made.
 
 A change on the chain reaches the book within a week, plus the time the review takes.
@@ -50,7 +50,7 @@ Anyone can correct the book at any time, through the same process, and a fix doe
 - Market figures are not refreshed.
 - A change to how a mechanism works is caught only if a release changes code the book cites. A change elsewhere in the code can be missed.
 - Chapter 24's map of the subnets describes each one as of the date it gives.
-- On X, the words of every post are read, with the post each one quotes or reposts when Desearch returns it. Articles, images, videos and Spaces are not: the review only says that a post has one. In a week with more posts than one issue can hold (about 60,000 characters), the posts least likely to announce a change are listed by their link only, or only counted, and the review says how many.
+- On X, the words of every post are read, with the post each one quotes or reposts when Desearch returns it. Articles, images, videos and Spaces are not: the review only says that a post has one. In a week with more posts than one issue can hold (about 60,000 characters, with the rest of the review), the posts least likely to announce a change are listed by their link only, or only counted, and the review says how many.
 
 If you find something the process missed, click **Report a problem** at the bottom of the page, or fix it yourself.
 
