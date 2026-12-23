@@ -26,7 +26,7 @@ done, and say so in the pull request.
 |---|---|---|
 | 23 December 2026 | Version 602 (https://github.com/RaoFoundation/subtensor/releases/tag/v602), apart from basket redemption (#3507): the registration price's decay cached (#3494), the fee of a successful `close_gamma_deposit` refunded (#3498), shield carriers decrypted only for the author's own key (#3499), basket read APIs and a selective mechagraph (#3506), one `PoolLiquidityTaxed` event per subnet and epoch (#3504), new boot nodes (#3550), SDK and CI changes | The book does not describe any of these at that level |
 | 23 December 2026 | Chapter 9 describes claiming on root without redemption | Still true; Chapter 16 has redemption. A mention in Chapter 9 is the maintainer's call |
-| 23 December 2026 | An article by @opentensor on X, 20 December 2026, https://x.com/i/article/2134590128790097920 (post https://x.com/opentensor/status/2134592852411715709) | Not read: Desearch returned no text for it, read by its address on 23 December 2026. A person has to read it on X |
+| 23 December 2026 | An article by the Opentensor Foundation on X, 20 December 2026, https://x.com/i/article/2134590128790097920 (post https://x.com/opentensor/status/2134592852411715709) | Not read: Desearch returned no text for it, read by its address on 23 December 2026. A person has to read it on X |
 
 ## Gaps in the book
 

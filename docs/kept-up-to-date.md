@@ -35,7 +35,7 @@ When the figure changes, the sentence gets the new figure and the new month. For
 
     If nothing needs changing, it says so on the review.
 
-4. **A person decides.** Allan reads the pull request. He either accepts it or explains in public why not. The agent never accepts its own changes.
+4. **A person decides.** Allan reads the pull request before the next Monday's run, which starts from `facts/watch.md` as accepted. He either accepts it or explains in public why not. The agent never accepts its own changes.
 5. **The book is republished.** A few minutes after a change is accepted, the website and the PDF are rebuilt from the same text. The first pages of the PDF give the day it was made.
 
 A change on the chain reaches the book within a week, plus the time the review takes.
