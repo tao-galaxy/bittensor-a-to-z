@@ -22,7 +22,7 @@ The settings an owner can change include:
 | Number of slots | How many miners and validators can take part (Chapter 20) |
 | Slot price rules and deposit | The slot price's floor and ceiling, and how fast it rises and falls; what share is a deposit |
 | Immunity | How long newcomers are protected |
-| Round length (tempo) | How often pay is calculated (360 blocks on 137 subnets in December 2026)[^chain-weekly] |
+| Round length (tempo) | How often pay is calculated (360 blocks on 138 subnets in December 2026)[^chain-weekly] |
 | Commit-reveal | Whether weights are hidden until the round ends |
 | Activity cutoff | How long a validator can go without sending weights before it counts as inactive |
 | Yuma version | Yuma 3, liquid alpha, or Null consensus (Chapter 21) |
