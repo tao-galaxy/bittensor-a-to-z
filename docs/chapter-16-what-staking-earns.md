@@ -35,7 +35,7 @@ Staking on root (Chapter 9) works differently, and since August 2026 it looks mo
 - **You stake TAO**, one for one, with no trade and no slippage, and can take it back one for one.
 - **Each root validator runs one fund**, called a basket. Every time it earns its cut of a subnet's new tokens, those tokens are added to the basket, unsold.
 - **Stakers own shares of the basket**, called beta (β). A share starts at 1 TAO and is valued at what selling the basket's contents would actually fetch, not at the pools' quoted prices.
-- **To receive TAO, a staker claims.** Claiming sells the staker's slice of each holding in the basket at the pools' prices, and adds the TAO to their root stake. Nothing is claimed automatically, and unclaimed earnings do not expire.[^docs-root]
+- **To receive TAO, a staker claims.** Claiming sells the staker's slice of each holding in the basket at the pools' prices, and adds the TAO to their root stake. Nothing is claimed automatically, and unclaimed earnings do not expire.[^docs-root] Since 22 December 2026, a staker can also **redeem** instead: the same sale, but the TAO is paid to their coldkey as TAO that is not staked, and their root stake stays as it was.[^code-redeem]
 - **The validator can trade the basket,** within strict limits: at most 10% of the basket's value a day, no holding above 12% of the basket or 10% of a pool's tokens, and only at prices close to recent averages. Baskets of two validators therefore differ, and choosing a root validator is choosing a fund manager.[^docs-root]
 
 So root stakers keep their TAO principal, but their earnings are a mix of subnet tokens, chosen partly by the formula and partly by their validator.
@@ -81,3 +81,5 @@ This book gives no typical yield, because yields change daily and differ widely 
 [^docs-root]: Bittensor documentation, "Root Reborn" (https://www.bittensor.com/docs/guides/root-reborn), "Beta tokens" (https://www.bittensor.com/docs/concepts/beta-tokens) and "Basket trading" (https://www.bittensor.com/docs/guides/basket-trading) guides; subtensor version 490.
 
 [^ts-basket]: Taostats event index, `BasketSwapped` events, read 16 November 2026; chain storage (basket settings), same day.
+
+[^code-redeem]: Subtensor version 602, `pallets/subtensor/src/macros/dispatches.rs`, `redeem_basket`, and `pallets/subtensor/src/staking/claim_root.rs`, `do_redeem_basket` and `execute_basket_redemption` (the same sale as a claim; the TAO goes to the caller's balance instead of being staked on root), https://github.com/RaoFoundation/subtensor/blob/v602/pallets/subtensor/src/staking/claim_root.rs ; Bittensor release notes, "The V602 Upgrade" (which still called it proposed), https://www.bittensor.com/releases/v602-upgrade ; chain: the call `SubtensorModule.redeem_basket` is present from version 602. Read 23 December 2026.
