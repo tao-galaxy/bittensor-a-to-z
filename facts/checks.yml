@@ -75,6 +75,28 @@
     - {page: chapter-19-the-life-of-a-subnet, text: "For its first 60 days (432,000 blocks)"}
     - {page: appendix-b-key-numbers-with-dates, text: "| Protection of a new subnet | 60 days (432,000 blocks) |"}
 
+# The stored time counts for a full TAO per block: the code (`get_lock_reduction_interval`) multiplies it by the
+# new TAO per block, 0.5 since the first halving, so 28,800 blocks stored are 14,400 in practice.
+- id: registration-price-fall
+  kind: rule
+  label: Stored time for a new subnet's price to fall back, before halvings
+  read: {storage: SubtensorModule.NetworkLockReductionInterval}
+  expect: 28800
+  show: "{value:,.0f} blocks"
+  book:
+    - {page: chapter-19-the-life-of-a-subnet, text: "after two days (14,400 blocks)"}
+    - {page: chapter-19-the-life-of-a-subnet, text: "falling back over two days"}
+
+- id: registration-price-floor
+  kind: rule
+  label: Lowest price of a new subnet
+  read: {storage: SubtensorModule.NetworkMinLockCost}
+  scale: 1000000000
+  expect: 1
+  show: "{value:g} TAO"
+  book:
+    - {page: chapter-19-the-life-of-a-subnet, text: "never below 1 TAO."}
+
 - id: owner-cut
   kind: rule
   label: Owner's default share of new subnet tokens
