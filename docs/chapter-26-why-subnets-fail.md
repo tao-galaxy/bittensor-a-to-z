@@ -29,7 +29,7 @@ The same product carries Lium. What differed, as far as public figures show, was
 
 ### 4. Withholding miners' pay
 
-An owner who routes miners' pay to their own keys, where it is burned or recycled, stops the competition, and since June 2026 also loses the subnet's share of new TAO. In November 2026, 25 subnets were doing this with all of their miners' pay. Some do it deliberately while rebuilding; others have simply stopped. During his dispute with Covenant AI in April 2026 (Chapter 23), Const said he had sold "some of my alpha holdings" in its three subnets "because they were not running, and were on near 100% burn code".[^x-20260410]
+An owner who routes miners' pay to their own keys, where it is burned or recycled, stops the competition, and from June to December 2026 also lost the subnet's share of new TAO (Chapter 14). In November 2026, 25 subnets were doing this with all of their miners' pay. Some do it deliberately while rebuilding; others have simply stopped. During his dispute with Covenant AI in April 2026 (Chapter 23), Const said he had sold "some of my alpha holdings" in its three subnets "because they were not running, and were on near 100% burn code".[^x-20260410]
 
 ### 5. Miners who game the test
 
@@ -49,7 +49,7 @@ Once protected time ends, the subnet with the lowest average price is removed at
 
 ### 9. The rules change under it
 
-The way TAO is shared changed three times in less than a year (Chapter 14), and the split of new tokens changed in October 2026 (Chapter 15). A subnet whose economics depended on the old rules can find them gone. Some of the falls above may owe as much to these changes, and to TAO's own fall in price, as to the subnets themselves.
+The way TAO is shared changed four times between November 2025 and mid-December 2026 (Chapter 14), and the split of new tokens changed in October 2026 (Chapter 15). A subnet whose economics depended on the old rules can find them gone. Some of the falls above may owe as much to these changes, and to TAO's own fall in price, as to the subnets themselves.
 
 ### WeatherNet
 
