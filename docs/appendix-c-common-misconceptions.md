@@ -11,7 +11,7 @@ title: "Appendix C. Common misconceptions"
 | Once you have a slot, you keep it. | The lowest earner can be replaced once immunity ends. | 5 |
 | Every validator has an equal vote. | Influence follows stake, and outlying scores are trimmed. | 6 |
 | Staking is a fixed-interest deposit. | Returns depend on validator earnings and the token's price. | 7 |
-| Owning a subnet is permanent. | Subnets can be removed, penalised or taken over by holders. | 8 |
+| Owning a subnet is permanent. | Subnets can be removed, cut off from new TAO or taken over by holders. | 8 |
 | Root stakers choose which subnets get new TAO. | Prices decide; root earns from all subnets without allocating. | 9 |
 | Large rewards mean large revenue. | Rewards come from the network; revenue from customers. | 10 |
 | Bittensor's rules are fixed, like Bitcoin's. | They are upgraded often, by a small group. | 11 |

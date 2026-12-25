@@ -18,7 +18,7 @@ Each term is followed by the chapter where it is explained.
 | Buying long | Borrowing TAO from a subnet's pool to buy more of its token, against a deposit | 7 |
 | Chain buy | The network spending a subnet's share of new TAO on its token | 14 |
 | Children (child keys) | Hotkeys to which a validator lends part of its stake weight | 20 |
-| Claim (on new TAO) | A subnet's average price, reduced if its owner withholds miners' pay; it sets the subnet's share of new TAO | 14 |
+| Claim (on new TAO) | Set by a subnet's average price; it decides the subnet's share of new TAO | 14 |
 | Claim (root staking) | Turning a root staker's slice of a basket into TAO | 9, 16 |
 | Coldkey | The key that owns funds and subnets; kept offline | 4 |
 | Collateral (deposit) | Part of a slot's price held as a deposit, returned as the miner earns | 8, 20 |

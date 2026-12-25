@@ -67,7 +67,7 @@ The settings and software leave an owner with a handful of decisions that shape 
 
 ### What an owner must not do
 
-Routing miners' pay to the owner's own keys is allowed by the rules but penalised: the subnet loses its share of new TAO in the same proportion (Chapter 14), and the tokens are burned or recycled. In November 2026, 25 subnets were doing this with all of their miners' pay, and 39 with some of it.[^ts-subnets]
+Routing miners' pay to the owner's own keys is allowed by the rules, and the tokens are burned or recycled. Since December 2026 it no longer costs the subnet any of its new TAO (Chapter 14),[^code-withheld] but it stops paying the miners whose work the subnet exists to buy. In November 2026, 25 subnets were doing this with all of their miners' pay, and 39 with some of it.[^ts-subnets]
 
 ### WeatherNet
 
@@ -88,7 +88,7 @@ Owners have gained tools quickly. Between June and November 2026 the chain added
 - Up to 8 **competitions** can share a subnet's slots; a validator that skips one loses its share.
 - **Commitments** let participants seal data until a set time; **services** and gamma let a subnet sell on the chain.
 - The real defence against cheating is in the software: hidden tasks, judges and anti-cheating checks.
-- Routing miners' pay to the owner costs the subnet its new TAO.
+- Routing miners' pay to the owner no longer costs the subnet its new TAO, but it leaves the miners unpaid.
 
 ### What comes next
 
@@ -106,3 +106,5 @@ Parts I to V explained how Bittensor is designed to work. The next question is w
 
 [^ts-subnets]: Taostats, subnet data (each subnet's settings, emission, token split, registration prices), read 16 November 2026, blocks about 9,520,200 to 9,520,750, with chain storage read the same day.
 [^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first readings were on 22 and 23 December 2026, at blocks 9,779,626 to 9,785,183 (software versions 601 and 602). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral), `MechanismCountCurrent` (competitions) and `SubnetTAO` (the TAO in its pool). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.
+
+[^code-withheld]: Subtensor version 506, `pallets/subtensor/src/coinbase/subnet_emissions.rs`, `get_shares` (withheld miners' pay "does not lower its share"; until version 502, `scale_price_shares_by_miner_burn` lowered it), https://github.com/RaoFoundation/subtensor/blob/v506/pallets/subtensor/src/coinbase/subnet_emissions.rs ; and `pallets/subtensor/src/subnets/emission_weights.rs`, `validate_subnet_emission_weights` (no lowest share for miners and no highest share for burn and recycle; version 502 had both), https://github.com/RaoFoundation/subtensor/blob/v506/pallets/subtensor/src/subnets/emission_weights.rs ; both unchanged on these points in version 602, which the chain ran at block 9,801,668. Chain: the runtime version is 502 at block 9,729,424 and 506 at block 9,729,425 (15 December 2026). Bittensor documentation, "Emissions" (https://www.bittensor.com/docs/concepts/emissions) and "Emission weights" (https://www.bittensor.com/docs/concepts/emission-weights), agrees; its guide "eTAO" (https://www.bittensor.com/docs/guides/etao) still gave the old limits. Read 25 December 2026.
