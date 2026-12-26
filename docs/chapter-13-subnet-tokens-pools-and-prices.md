@@ -61,7 +61,7 @@ No outside party can deposit funds to deepen a pool, as is common on other crypt
 
 When a subnet is removed to make room for a new one (Chapter 8), its pool is closed. The TAO in the pool is divided by the number of tokens that count, and each of those tokens receives the same amount. Tokens that people have staked count. So do the tokens the network itself has bought (Chapter 14). Burned tokens do not.
 
-Whether the tokens inside the pool count depends on when the subnet was registered. For a subnet registered after 4 June 2026, they do, and nobody receives their part. Holders then get less than the token's last price suggested, often far less. For an older subnet, the tokens in the pool do not count, so each holder's part is larger. It can even be more than the last price, if few tokens are staked compared with the TAO in the pool.[^docs-subnets][^code-dissolve]
+Whether the tokens inside the pool count depends on when the subnet was registered. For a subnet registered after 4 June 2026, they do, and nobody receives their part. Holders then get less than the token's last price suggested, often far less. For an older subnet, the tokens in the pool do not count, so each holder's part is larger. It can even be more than the last price, if fewer tokens are staked or held by the network than sit in the pool.[^docs-subnets][^code-dissolve]
 
 ### WeatherNet
 
