@@ -18,7 +18,7 @@ Each term is followed by the chapter where it is explained.
 | Buying long | Borrowing TAO from a subnet's pool to buy more of its token, against a deposit | 7 |
 | Chain buy | The network spending a subnet's share of new TAO on its token | 14 |
 | Children (child keys) | Hotkeys to which a validator lends part of its stake weight | 20 |
-| Claim (on new TAO) | Set by a subnet's average price; it decides the subnet's share of new TAO | 14 |
+| Claim (on new TAO) | Set by a subnet's average price, lowered for recent purchases; it decides the subnet's share of new TAO | 14 |
 | Claim (root staking) | Turning a root staker's slice of a basket into TAO | 9, 16 |
 | Coldkey | The key that owns funds and subnets; kept offline | 4 |
 | Collateral (deposit) | Part of a slot's price held as a deposit, returned as the miner earns | 8, 20 |
@@ -44,7 +44,7 @@ Each term is followed by the chapter where it is explained.
 | Market value | A token's number of units multiplied by its last price | 13 |
 | Mechanism (competition) | One of several competitions inside one subnet | 22 |
 | Miner | A participant who does a subnet's work | 5 |
-| Moving average | A slow average of a token's price, used to share new TAO | 14 |
+| Moving average | An average that follows a token's price with a delay of hours to days, used to share new TAO | 14 |
 | Null consensus | A variant in which the most-staked participant alone sets miners' pay | 21 |
 | Overfit | Becoming good at a test without becoming good at the task | 29 |
 | Owner | The person or team that registered a subnet and writes its rules | 8 |

@@ -22,7 +22,7 @@ Some powers are reserved for the network's administrators. They act through a ke
 
 ### The rules change often
 
-Rules that seem fundamental have changed several times in a short period. The chain has run 192 versions of its software between its first block in March 2023 and December 2026, roughly one a week.[^ts-runtime-hist] Most versions are small, but some rewrote how the whole economy works. How new TAO is shared between subnets alone changed four times between late 2025 and mid-December 2026 (Chapter 14). Anyone building on Bittensor should expect the rules to keep moving, and should read the current version rather than rely on older explanations, including this book's. Chapter 23 tells the history of these changes, and the crises that came with them, once the rest of the economy has been explained.
+Rules that seem fundamental have changed several times in a short period. The chain has run 192 versions of its software between its first block in March 2023 and December 2026, roughly one a week.[^ts-runtime-hist] Most versions are small, but some rewrote how the whole economy works. How new TAO is shared between subnets alone changed at least six times between late 2025 and December 2026 (Chapter 14). Anyone building on Bittensor should expect the rules to keep moving, and should read the current version rather than rely on older explanations, including this book's. Chapter 23 tells the history of these changes, and the crises that came with them, once the rest of the economy has been explained.
 
 ### Towards decentralisation
 

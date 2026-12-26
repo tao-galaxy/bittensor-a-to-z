@@ -495,3 +495,36 @@
   show: "{value} subnets"
   book:
     - {page: chapter-22-the-owners-toolbox, text: "in December 2026, 10 subnets used 2."}
+
+# The average price behind each subnet's share of new TAO. The code's default for this
+# setting (0.000003) is 100 times slower than the value stored on the chain (0.0003).
+- id: price-average-step
+  kind: rule
+  label: Speed of the average price
+  read: {storage: SubtensorModule.SubnetMovingAlpha}
+  expect: {bits: 1288490}   # 1,288,490 / 2^32 = 0.0003 a block
+  book:
+    - {page: chapter-14-how-the-network-shares-out-new-tao, text: "the average covers half of the distance to a new price in about 9 hours, and 90% of it in about 30 hours"}
+    - {page: chapter-14-how-the-network-shares-out-new-tao, text: "takes four to five days to reach half of the price"}
+    - {page: chapter-03-a-day-in-the-life-of-one-subnet, text: "as a moving average that follows it within a day or two"}
+
+- id: recent-purchases-discount
+  kind: rule
+  label: Recent purchases count for less in a subnet's share
+  read: {storage: SubtensorModule.FlowPriceMaturityLambda}
+  expect: {bits: 18446744073709551616}   # 2^64 / 2^64 = 1, the full discount
+  book:
+    - {page: chapter-14-how-the-network-shares-out-new-tao, text: "If recent purchases make up 10% of the pool, the average counts for 10% less."}
+    - {page: chapter-19-the-life-of-a-subnet, text: "it counts recent money in the pool for less"}
+
+- id: gate-rank
+  kind: rule
+  label: Rank that sets the gate's threshold
+  read: {storage: SubtensorModule.EmissionBarRank}
+  expect: 48
+  show: "the {value}th largest claim"
+  appendix_b: Gate threshold
+  book:
+    - {page: chapter-14-how-the-network-shares-out-new-tao, text: "The threshold is the claim of the 48th largest subnet"}
+    - {page: chapter-14-how-the-network-shares-out-new-tao, text: "below a threshold (the claim of the 48th largest subnet) towards zero"}
+    - {page: appendix-b-key-numbers-with-dates, text: "the claim of the 48th largest subnet; about 0.6%"}
