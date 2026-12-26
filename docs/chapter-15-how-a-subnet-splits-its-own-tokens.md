@@ -25,9 +25,9 @@ The new tokens are divided between five destinations, which Bittensor calls slot
 Since October 2026, an owner can change this split, within limits:
 
 - the owner's share can be anywhere from 0 to 33%;
-- miners must receive at least 33%;
-- burn and recycle together can be at most 33%;
 - validators can receive at most 50%, and must always receive more than root's cut (below).
+
+Until December 2026, miners also had to receive at least 33%, and burn and recycle together could be at most 33%. Since 15 December, neither limit applies: an owner can burn or recycle all of the miners' share.[^code-withheld]
 
 In mid-November 2026 an owner could change the split at most once a week (50,400 blocks); a week later an upgrade cut the wait to 360 blocks, about 72 minutes, by default.[^code-split][^bt-releases] Owners can also give part of the split, up to 10% per target, to buying and destroying the tokens of other subnets, a feature called gamma shares (Chapter 18).
 
@@ -62,7 +62,7 @@ The miners' slot is divided according to Yuma Consensus (Chapter 21): roughly, e
 
 Two rules close the obvious loopholes:
 
-- if an owner points the miners' slot at their own key, those tokens are burned or recycled, and the subnet's share of new TAO falls in proportion (Chapter 14);
+- if an owner points the miners' slot at their own key, those tokens are burned or recycled; from June to December 2026, the subnet's share of new TAO also fell in proportion (Chapter 14);[^code-withheld]
 - if no miner earns anything in a given round, the validators receive the miners' slot as well.[^code-coinbase]
 
 A subnet that runs several competitions at once (Chapter 22) divides all three budgets, miners', validators' and root's, between them in the same proportions.[^code-mech]
@@ -92,7 +92,7 @@ In November 2026, 24 subnets had moved away from the default split. A few exampl
 
 - Every subnet creates one new token per block, 7,200 a day, on its own halving schedule.
 - The tokens are split between miners, validators, owner, burn and recycle; the default is 41 / 41 / 18 / 0 / 0.
-- Owners can change the split: owner 0–33%, miners at least 33%, burn and recycle at most 33% together, validators at most 50% and above root's cut.
+- Owners can change the split: owner 0–33%, validators at most 50% and above root's cut.
 - **Root's cut** = 41% × x ÷ (x + A), taken off the top of the validators' slot: nearly 41% on a brand-new subnet, about 20% at 1 million tokens issued, about 5% on the oldest. Owners cannot reduce it.
 - Miners are paid by Yuma Consensus; validators keep a take of 0–18% and pass the rest to stakers.
 
@@ -107,3 +107,5 @@ In November 2026, 24 subnets had moved away from the default split. A few exampl
 [^code-coinbase]: Subtensor (Bittensor's chain software), version 490, emission code: `coinbase/run_coinbase.rs`, `coinbase/subnet_emissions.rs`, `coinbase/block_emission.rs`. https://github.com/RaoFoundation/subtensor/tree/v490
 
 [^code-mech]: Subtensor version 490, `subnets/mechanism.rs` (several competitions per subnet); chain storage read 16 November 2026.
+
+[^code-withheld]: Subtensor version 506, `pallets/subtensor/src/coinbase/subnet_emissions.rs`, `get_shares` (withheld miners' pay "does not lower its share"; until version 502, `scale_price_shares_by_miner_burn` lowered it), https://github.com/RaoFoundation/subtensor/blob/v506/pallets/subtensor/src/coinbase/subnet_emissions.rs ; and `pallets/subtensor/src/subnets/emission_weights.rs`, `validate_subnet_emission_weights` (no lowest share for miners and no highest share for burn and recycle; version 502 had both), https://github.com/RaoFoundation/subtensor/blob/v506/pallets/subtensor/src/subnets/emission_weights.rs ; both unchanged on these points in version 602, which the chain ran at block 9,801,668. Chain: the runtime version is 502 at block 9,729,424 and 506 at block 9,729,425 (15 December 2026). Bittensor documentation, "Emissions" (https://www.bittensor.com/docs/concepts/emissions) and "Emission weights" (https://www.bittensor.com/docs/concepts/emission-weights), agrees; its guide "eTAO" (https://www.bittensor.com/docs/guides/etao) still gave the old limits. Read 25 December 2026.

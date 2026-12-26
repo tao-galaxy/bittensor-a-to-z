@@ -31,6 +31,9 @@
 # December 2026: BlockEmission read 1 TAO per block while the chain issued 0.5, and
 # ColdkeySwapAnnouncementDelay read 36,000 blocks while the code refused announcements.
 # Facts like these are checked against the code, not the chain.
+# So is this one: since version 506, withheld miners' pay (MinerBurned, still stored) no longer
+# lowers a subnet's share of new TAO, and the split has no minimum for miners
+# (subnet_emissions.rs, get_shares; emission_weights.rs, validate_subnet_emission_weights).
 
 - id: block-time
   kind: rule

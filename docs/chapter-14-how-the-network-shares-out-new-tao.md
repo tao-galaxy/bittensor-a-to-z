@@ -16,9 +16,9 @@ The network does not use the price of the moment. It uses a slow **moving averag
 - someone who buys a large amount of a token for a few hours to win more TAO gains almost nothing;
 - a subnet whose price rises and stays high sees its share grow gradually, over weeks.
 
-### A penalty for withholding miners' pay
+### Withheld miners' pay no longer counts
 
-The average price is then reduced in proportion to any share of miners' pay that the owner routed to their own keys (Chapter 8). The result is the subnet's **claim** on new TAO: a number that rises with its average price and falls if its owner withholds miners' pay. An owner who withholds half of what miners should earn sees their subnet's claim halved; an owner who withholds all of it receives no new TAO at all.[^code-coinbase]
+The average price sets the subnet's **claim** on new TAO: the higher the average, the larger the claim. From June to December 2026, the claim was also reduced in proportion to any share of miners' pay that the owner routed to their own keys (Chapter 15). An owner who withheld half of what miners should earn saw their subnet's claim halved; an owner who withheld all of it received no new TAO at all.[^code-coinbase] Since 15 December 2026, withholding miners' pay no longer lowers the claim.[^code-withheld]
 
 ### The gate: small subnets get little or nothing
 
@@ -43,11 +43,12 @@ A subnet also receives nothing unless all of the following are true:
 
 ### How the rule has changed
 
-This rule is recent, and it has changed three times in less than a year:
+This rule is recent, and it changed four times between November 2025 and mid-December 2026:
 
 - from November 2025, shares followed **net flows**: how much TAO people staked into a subnet minus how much they took out;
 - from 23 June 2026, shares followed the **average price**, reduced for withheld miners' pay;
-- from 27 July 2026, the **gate** was added.[^runtime]
+- from 27 July 2026, the **gate** was added;[^runtime]
+- from 15 December 2026, withheld miners' pay no longer reduced a subnet's share.[^code-withheld]
 
 A further change has been proposed: Const said in September 2026 that the network would start measuring buying from outside Bittensor and use it in sharing out TAO, and to "expect it in early 2027".[^keynote]
 
@@ -70,7 +71,7 @@ WeatherNet is still young, so its injection cap is high. All 18 TAO a day go int
 
 On 16 November 2026, sharing was highly concentrated:
 
-- 32 of the 128 subnets received no new TAO at all. At the same time, 25 subnets were withholding all of their miners' pay, which by itself drops a subnet's share to zero; this probably explains most of the 32;
+- 32 of the 128 subnets received no new TAO at all. At the same time, 25 subnets were withholding all of their miners' pay, which by itself dropped a subnet's share to zero under the rule of the time; this probably explains most of the 32;
 - the 10 largest recipients received 64.9% of new TAO, and the 20 largest 86.0%;
 - the largest recipient, Lium (subnet 51), received 16.4%.[^ts-subnets]
 
@@ -82,10 +83,10 @@ Across the network, only 28% of new TAO was added to pools by injection; the oth
 
 ### Summary
 
-- Each subnet's share of new TAO depends on a **slow moving average of its token's price**, reduced in proportion to any miners' pay the owner withholds.
+- Each subnet's share of new TAO depends on a **slow moving average of its token's price**. Since December 2026, miners' pay that the owner withholds no longer reduces it.
 - A **gate** pushes the share of subnets below a threshold (about 0.9% of combined claims) towards zero; the TAO taken goes to the others.
 - A subnet receives nothing unless it has started, accepts miners and has not been switched off by the administrators.
-- The rule changed three times between November 2025 and July 2026, and a further change is proposed for 2027.
+- The rule changed four times between November 2025 and mid-December 2026, and a further change is proposed for 2027.
 - Arriving TAO is either **injected** with new tokens (price unchanged, pool deeper) or used for a **chain buy** (price supported). Young subnets mostly inject; older ones mostly buy.
 
 [^runtime]: Taostats runtime history (software versions and their dates); Taostats documentation, "How emission works"; subtensor version 490, `coinbase/subnet_emissions.rs`.
@@ -98,3 +99,5 @@ Across the network, only 28% of new TAO was added to pools by injection; the oth
 
 [^keynote]: Jacob Steeves (Const), "Harness the Exploit, Fight the Cabal", keynote at Exploit 26, Montreal, 28 September 2026. Recording: https://stream.vidaio.io/vod.html?talk=agenda-50eab18502bea516b3b4422dcea635fa
 [^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first readings were on 22 and 23 December 2026, at blocks 9,779,626 to 9,785,183 (software versions 601 and 602). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral), `MechanismCountCurrent` (competitions) and `SubnetTAO` (the TAO in its pool). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.
+
+[^code-withheld]: Subtensor version 506, `pallets/subtensor/src/coinbase/subnet_emissions.rs`, `get_shares` (withheld miners' pay "does not lower its share"; until version 502, `scale_price_shares_by_miner_burn` lowered it), https://github.com/RaoFoundation/subtensor/blob/v506/pallets/subtensor/src/coinbase/subnet_emissions.rs ; and `pallets/subtensor/src/subnets/emission_weights.rs`, `validate_subnet_emission_weights` (no lowest share for miners and no highest share for burn and recycle; version 502 had both), https://github.com/RaoFoundation/subtensor/blob/v506/pallets/subtensor/src/subnets/emission_weights.rs ; both unchanged on these points in version 602, which the chain ran at block 9,801,668. Chain: the runtime version is 502 at block 9,729,424 and 506 at block 9,729,425 (15 December 2026). Bittensor documentation, "Emissions" (https://www.bittensor.com/docs/concepts/emissions) and "Emission weights" (https://www.bittensor.com/docs/concepts/emission-weights), agrees; its guide "eTAO" (https://www.bittensor.com/docs/guides/etao) still gave the old limits. Read 25 December 2026.
