@@ -38,7 +38,7 @@ After one year, a subnet's ownership can change hands without the owner's consen
 
 ### Death: removal
 
-Once its protection ends, a subnet can be removed whenever all places are taken and someone registers a new one. The network removes the unprotected subnet with the lowest average token price. Its pool is closed and the TAO in it is shared among its token holders, in proportion to their holdings and often at less than the last price (Chapter 13). Locked tokens are paid out like any others, but the conviction built on them is lost.[^docs-subnets]
+Once its protection ends, a subnet can be removed whenever all places are taken and someone registers a new one. The network removes the unprotected subnet with the lowest average token price. Its pool is closed and the TAO in it is shared among its token holders, in proportion to their holdings but not at the last price (Chapter 13). Locked tokens are paid out like any others, but the conviction built on them is lost.[^docs-subnets]
 
 A subnet can also be cut off without being removed: the network's administrators can switch off its TAO (Chapter 11). From June to December 2026, an owner who withheld all of miners' pay also received no new TAO (Chapter 14).
 

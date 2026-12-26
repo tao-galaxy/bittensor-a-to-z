@@ -255,6 +255,18 @@
     - {page: chapter-19-the-life-of-a-subnet, text: "142 of the 160 places were taken"}
     - {page: appendix-b-key-numbers-with-dates, text: "at most 160, a limit raised from 128 by 26 November 2026"}
 
+# The block after which a new subnet's own pool tokens count when it is removed. The code that
+# reads it: dissolution_counts_pool_alpha, in staking/remove_stake.rs (version 602).
+- id: removal-pool-tokens
+  kind: rule
+  label: Subnets whose pool tokens count at removal
+  read: {storage: SubtensorModule.TaoInRefundDeploymentBlock}
+  expect: 8334450
+  show: "registered after block {value:,.0f}"
+  book:
+    - {page: chapter-13-subnet-tokens-pools-and-prices, text: "For a subnet registered after 4 June 2026, they do"}
+    - {page: chapter-13-subnet-tokens-pools-and-prices, text: "usually less for a subnet registered after 4 June 2026"}
+
 # FeeRate is a share out of 65,535: 33 is about 0.05%. Each subnet's pool has its own.
 - id: trade-fee
   kind: rule
