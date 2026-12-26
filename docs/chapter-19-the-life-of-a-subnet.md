@@ -6,7 +6,7 @@ title: "Chapter 19. The life of a subnet"
 
 ### Birth: registration
 
-A subnet starts when someone pays its registration cost (Chapter 8). The cost moves with demand: it doubles each time anyone registers a subnet, then falls back steadily over the next four days (28,800 blocks). On 16 November 2026 it stood at about 136 TAO; the four registrations of 9 to 15 November had each paid about 86 TAO.[^ts-reg]
+A subnet starts when someone pays its registration cost (Chapter 8). The cost moves with demand: it doubles each time anyone registers a subnet, then falls steadily. If nobody else registers one, it is back to the last price paid after two days (14,400 blocks), and keeps falling from there, never below 1 TAO.[^code-reg-price] On 16 November 2026 it stood at about 136 TAO; the four registrations of 9 to 15 November had each paid about 86 TAO.[^ts-reg]
 
 The TAO paid becomes the first content of the new subnet's pool (Chapter 13). The owner receives no tokens for it. Until late November 2026 all 128 places were taken, so each registration also removed an existing subnet (below). In December 2026, 142 of the 160 places were taken, so a registration no longer removed one.[^ts-limit][^chain-weekly]
 
@@ -60,7 +60,7 @@ Between 4 October and 15 November 2026, 12 new subnets were registered, each rep
 
 ### Summary
 
-- Registration costs about 86–136 TAO (November 2026), doubling with each registration and falling back over four days; the TAO seeds the pool.
+- Registration costs about 86–136 TAO (November 2026), doubling with each registration and falling back over two days; the TAO seeds the pool.
 - A subnet earns nothing until its owner starts it.
 - For 60 days it cannot be removed; during that time root takes most of the validators' share, the owner's validator holds most of the influence, and its TAO deepens its pool.
 - As it issues more tokens, root's cut shrinks, independent validators gain weight, and more of its TAO buys its token.
@@ -84,3 +84,4 @@ Between 4 October and 15 November 2026, 12 new subnets were registered, each rep
 [^census]: Census of all 128 subnets, made during the research for this book on 18 November 2026 from each subnet's code, documentation and on-chain identity, and a Taostats snapshot of the same day. Classifications are judgements. Not published.
 [^ts-limit]: Chain storage `SubtensorModule.SubnetLimit` = 160, read through the Taostats RPC on 11 December 2026; Taostats subnet registrations (`/v1/subnets/registrations`), read 11 December 2026: subnets 129 to 136 registered from 26 November to 9 December 2026.
 [^chain-weekly]: Bittensor's chain, read by the book's weekly check in the month the text gives. The first readings were on 22 and 23 December 2026, at blocks 9,779,626 to 9,785,183 (software versions 601 and 602). Items read: `SubtensorModule.NetworksAdded` (the subnets, root not counted), `SubnetLimit`, `TotalIssuance`, and, for each subnet, `SubtokenEnabled` (started), `NetworkRegistrationAllowed`, `MaxAllowedUids` (slots), `ImmunityPeriod`, `MaxAllowedValidators` (validator permits), `Tempo` (round length), `CommitRevealWeightsEnabled`, `Yuma3On`, `LiquidAlphaOn`, `SubnetEpochConsensus` (Yuma or Null consensus), `CollateralLockShare` (collateral), `MechanismCountCurrent` (competitions) and `SubnetTAO` (the TAO in its pool). `facts/checks.yml` in the book's repository lists each sentence and the item it reads.
+[^code-reg-price]: Subtensor version 602, `pallets/subtensor/src/coinbase/root.rs`, `get_network_lock_cost` and `get_lock_reduction_interval` (the time stored on the chain is multiplied by the new TAO per block, so it halved with the first halving), https://github.com/RaoFoundation/subtensor/blob/v602/pallets/subtensor/src/coinbase/root.rs ; chain storage `SubtensorModule.NetworkLockReductionInterval` = 28,800 blocks and `SubtensorModule.NetworkMinLockCost` = 1 TAO, read 25 December 2026. Checked against the price the chain gave, after a registration at 184.4 TAO: 249.1 TAO at block 9,780,538 and 156.9 TAO at block 9,787,738, so half of 184.4 TAO in 7,200 blocks.
