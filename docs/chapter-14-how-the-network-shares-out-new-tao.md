@@ -47,7 +47,7 @@ A subnet also receives nothing unless all of the following are true:
 
 ### How the rule has changed
 
-This rule is recent, and it changed six times between November 2025 and December 2026:
+This rule is recent, and it changed at least six times between November 2025 and December 2026:
 
 - from November 2025, shares followed **net flows**: how much TAO people staked into a subnet minus how much they took out;
 - from 23 June 2026, shares followed the **average price**, reduced for withheld miners' pay;
@@ -92,7 +92,7 @@ Across the network, only 28% of new TAO was added to pools by injection; the oth
 - Each subnet's share of new TAO depends on a **moving average of its token's price**, which follows a lasting change within a day or two on all but young subnets. Since December 2026, recent purchases count for less, and miners' pay that the owner withholds no longer reduces the share.
 - A **gate** pushes the share of subnets below a threshold (the claim of the 48th largest subnet) towards zero; the TAO taken goes to the others.
 - A subnet receives nothing unless it has started, accepts miners and has not been switched off by the administrators.
-- The rule changed six times between November 2025 and December 2026, and a further change is proposed for 2027.
+- The rule changed at least six times between November 2025 and December 2026, and a further change is proposed for 2027.
 - Arriving TAO is either **injected** with new tokens (price unchanged, pool deeper) or used for a **chain buy** (price supported). Young subnets mostly inject; older ones mostly buy.
 
 [^runtime]: Taostats runtime history (software versions and their dates); Taostats documentation, "How emission works"; subtensor version 490, `coinbase/subnet_emissions.rs`.

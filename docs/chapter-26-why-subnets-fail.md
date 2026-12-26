@@ -49,7 +49,7 @@ Once protected time ends, the subnet with the lowest average price is removed at
 
 ### 9. The rules change under it
 
-The way TAO is shared changed four times between November 2025 and mid-December 2026 (Chapter 14), and the split of new tokens changed in October 2026 (Chapter 15). A subnet whose economics depended on the old rules can find them gone. Some of the falls above may owe as much to these changes, and to TAO's own fall in price, as to the subnets themselves.
+The way TAO is shared changed at least six times between November 2025 and December 2026 (Chapter 14), and the split of new tokens changed in October 2026 (Chapter 15). A subnet whose economics depended on the old rules can find them gone. Some of the falls above may owe as much to these changes, and to TAO's own fall in price, as to the subnets themselves.
 
 ### WeatherNet
 
