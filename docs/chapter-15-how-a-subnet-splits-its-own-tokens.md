@@ -62,7 +62,7 @@ The miners' slot is divided according to Yuma Consensus (Chapter 21): roughly, e
 
 Two rules close the obvious loopholes:
 
-- if an owner points the miners' slot at their own key, those tokens are burned or recycled, and the subnet's share of new TAO falls in proportion (Chapter 14);
+- if an owner points the miners' slot at their own key, those tokens are burned or recycled; from June to December 2026, the subnet's share of new TAO also fell in proportion (Chapter 14);[^code-withheld]
 - if no miner earns anything in a given round, the validators receive the miners' slot as well.[^code-coinbase]
 
 A subnet that runs several competitions at once (Chapter 22) divides all three budgets, miners', validators' and root's, between them in the same proportions.[^code-mech]
