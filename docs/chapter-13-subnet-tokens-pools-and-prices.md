@@ -59,7 +59,9 @@ No outside party can deposit funds to deepen a pool, as is common on other crypt
 
 ### What happens to the pool if the subnet is removed
 
-When a subnet is removed to make room for a new one (Chapter 8), its pool is closed. The TAO in the pool is shared among all holders of its tokens, in proportion to how many they hold. Most of a subnet's tokens are not in the pool: they are held by the miners, validators, owner and stakers who earned or bought them. The rate is the pool's TAO divided by all the subnet's tokens in existence, inside the pool and out, so holders can receive far less than the token's last price suggested.[^docs-subnets]
+When a subnet is removed to make room for a new one (Chapter 8), its pool is closed. The TAO in the pool is divided by the number of tokens that count, and each of those tokens receives the same amount. Tokens that people have staked count. So do the tokens the network itself has bought (Chapter 14). Burned tokens do not.
+
+Whether the tokens inside the pool count depends on when the subnet was registered. For a subnet registered after 4 June 2026, they do, and nobody receives their part. Holders then get less than the token's last price suggested, often far less. For an older subnet, the tokens in the pool do not count, so each holder's part is larger. It can even be more than the last price, if few tokens are staked compared with the TAO in the pool.[^docs-subnets][^code-dissolve]
 
 ### WeatherNet
 
@@ -80,7 +82,7 @@ On 16 November 2026, the tokens of all 128 subnets were worth a combined 4.87 mi
 - Every purchase raises the price and every sale lowers it; large trades in small pools suffer **slippage**.
 - Staking is a purchase from the pool; unstaking is a sale. Each trade pays about 0.05%.
 - A pool starts with the owner's registration TAO and changes through trades, the network's own additions and, since December 2026, loans and a yearly tax.
-- If a subnet is removed, its pool's TAO is shared among its holders, often at well below the last price.
+- If a subnet is removed, its pool's TAO is shared among its holders, but not at the last price: usually less for a subnet registered after 4 June 2026, sometimes more for an older one.
 
 [^docs-pools]: Bittensor documentation, "Money" (https://www.bittensor.com/docs/concepts/money), "Staking pools" (https://www.bittensor.com/docs/concepts/staking-pools) and "Advanced" (https://www.bittensor.com/docs/concepts/advanced); the 0.05% fee was confirmed by simulating a swap on the chain on 17 November 2026.
 
@@ -91,3 +93,5 @@ On 16 November 2026, the tokens of all 128 subnets were worth a combined 4.87 mi
 [^code-lending]: Bittensor release notes, version 503 (the lending module: shorts, loans of TAO, and buying longs, each with its own switch), https://www.bittensor.com/releases/v503-upgrade ; version 503 never ran on the chain, which went from 502 to 506; code: subtensor version 506, `pallets/lending/src/lib.rs` (the three switches) and `types.rs` (`ShortKind`: shorts take tokens from the pool unless root chooses minting; `Lending.ShortFunding` was `Lift` on 21 December), https://github.com/RaoFoundation/subtensor/tree/v506/pallets/lending ; documentation, "open-short" (https://www.bittensor.com/docs/tx/open-short) and "open-buy-long" (https://www.bittensor.com/docs/tx/open-buy-long); chain, version 506 live on 15 December 2026 from block 9,729,425, and storage of the `Lending` module: shorts on by block 9,729,834 the same day; shorts and buying longs on, loans of TAO off, 106 open positions and a longest duration of 2,628,000 blocks (the documentation gives 7 days, the code's default of 50,400 blocks; root raised it on 18 December, block 9,751,856), read 21 December 2026, blocks 9,770,526 and 9,770,571.
 
 [^code-pooltax]: Subtensor version 600, `pallets/subtensor/src/coinbase/pool_liquidity_tax.rs` (each block, every pool except root's loses the same fraction of its TAO and of its tokens, and nothing is paid to anyone), https://github.com/RaoFoundation/subtensor/blob/v600/pallets/subtensor/src/coinbase/pool_liquidity_tax.rs ; chain storage `PoolLiquidityTaxBps` (1,800, that is, 18% a year), set to 1,800 on 16 December 2026, block 9,737,500; the TAO is burned (`RemovalMode` = `Burn`) and the tokens recycled (`recycle_subnet_alpha` in `coinbase/alpha.rs`); read 21 December 2026, block 9,770,526.
+
+[^code-dissolve]: Subtensor version 602, `pallets/subtensor/src/staking/remove_stake.rs`, `dissolution_counts_pool_alpha` and `destroy_alpha_in_out_stakes_get_total_alpha_value` (the tokens that share the pool's TAO), https://github.com/RaoFoundation/subtensor/blob/v602/pallets/subtensor/src/staking/remove_stake.rs ; chain storage `SubtensorModule.TaoInRefundDeploymentBlock` (8,334,450, a block of 4 June 2026) and `NetworkRegisteredAt`, read 26 December 2026, block 9,807,197. The documentation's "Subnets" guide does not give the older subnets' rule; the code decides.
